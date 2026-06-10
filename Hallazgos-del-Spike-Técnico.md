@@ -1,5 +1,4 @@
 
----
 
 # Página: Hallazgos del Spike Técnico
 
