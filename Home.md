@@ -13,6 +13,7 @@ Esta Wiki documenta los resultados del Spike Técnico realizado sobre el reposit
 
 - [[Introducción]]
 - [[Guia de Instalación]]
+- [[Documento de Hallazgos]]
 - [[Arquitectura General]]
 - [[Frontend]]
 - [[Backend]]
