@@ -1,10 +1,10 @@
 
 
-## Arquitectura General
+##Arquitectura General
 
 La arquitectura de InvenTree está compuesta por múltiples servicios que trabajan conjuntamente.
 
-# *Componentes Principales*
+#### *Componentes Principales*
 
 - Frontend (React)
 - Backend (Django)
