@@ -1,8 +1,4 @@
 
-
-# Página: Hallazgos del Spike Técnico
-
-```markdown
 # Hallazgos del Spike Técnico
 
 ## Frontend
