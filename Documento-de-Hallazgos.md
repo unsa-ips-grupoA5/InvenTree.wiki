@@ -31,9 +31,7 @@ Backend Django
 Redis PostgreSQL 
 ```
 
-# Página: Frontend
 
-```markdown
 # Frontend
 
 ## Ubicación
