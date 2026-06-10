@@ -65,6 +65,9 @@ El frontend consume los servicios REST expuestos por el backend.
 
 # Backend
 
+<img width="240" height="240" alt="Python-logo-notext svg" src="https://github.com/user-attachments/assets/17c231f3-b7f9-4f77-a418-abaad04d499f" />
+<img width="240" height="240" alt="django" src="https://github.com/user-attachments/assets/0d01bec1-881f-41d3-96d6-3395f9fbf59d" />
+
 ## Ubicación
 
 src/backend/
