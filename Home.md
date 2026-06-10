@@ -18,4 +18,3 @@ Esta Wiki documenta los resultados del Spike Técnico realizado sobre el reposit
 - [[Docker y Despliegue]]
 - [[Flujo de Funcionamiento]]
 - [[Hallazgos del Spike Técnico]]
-- [[Referencias]]
