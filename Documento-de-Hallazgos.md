@@ -34,8 +34,8 @@ Redis PostgreSQL
 
 # Frontend
 
-<img width="240" height="360" alt="React-icon svg" src="https://github.com/user-attachments/assets/f90d49c0-1e3b-425d-877c-aef3fda170f4" />
-<img width="240" height="360" alt="Typescript_logo_2020 svg" src="https://github.com/user-attachments/assets/bd5d0486-d59f-4bde-b703-269b8c79a190" />
+<img width="240" height="240" alt="React-icon svg" src="https://github.com/user-attachments/assets/f90d49c0-1e3b-425d-877c-aef3fda170f4" />
+<img width="240" height="240" alt="Typescript_logo_2020 svg" src="https://github.com/user-attachments/assets/bd5d0486-d59f-4bde-b703-269b8c79a190" />
 
 ## Ubicación
 
