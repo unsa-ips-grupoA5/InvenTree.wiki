@@ -28,8 +28,9 @@ Backend Django
    │
  ┌─┴─┐
  ▼   ▼
-Redis PostgreSQL- [[Frontend]]
+Redis PostgreSQL
 
+- [[Frontend]]
 - [[Backend]]
 - [[Docker y Despliegue]]
 - [[Flujo de Funcionamiento]]
