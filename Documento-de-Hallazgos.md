@@ -102,6 +102,5 @@ Gestiona órdenes de compra y venta.
 
 Permite extender funcionalidades del sistema.
 
-- [[Docker y Despliegue]]
 - [[Flujo de Funcionamiento]]
 - [[Hallazgos del Spike Técnico]]
