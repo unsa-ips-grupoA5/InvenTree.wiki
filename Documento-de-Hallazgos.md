@@ -111,7 +111,7 @@ Permite extender funcionalidades del sistema.
 
 # Docker y Despliegue
 
-<img width="1067" height="771" alt="docker-icon" src="https://github.com/user-attachments/assets/d8e4d592-95f4-4877-aace-59e3d00bdc40" />
+<img width="280" height="250" alt="docker-icon" src="https://github.com/user-attachments/assets/d8e4d592-95f4-4877-aace-59e3d00bdc40" />
 
 ## Objetivo
 
