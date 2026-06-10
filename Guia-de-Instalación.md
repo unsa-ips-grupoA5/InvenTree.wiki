@@ -2,6 +2,7 @@
 Este documento detalla el procedimiento estándar para desplegar InvenTree en un entorno de desarrollo local. Utilizar la arquitectura recomendada (Dev Containers sobre el subsistema de Linux) garantiza un entorno aislado, estandarizado para todo el equipo y libre de problemas de compatibilidad en Windows.
 
 **Índice**
+
 [Fase 1: Preparación del Entorno (Requisitos Previos)](https://www.google.com/search?q=%23fase-1-preparaci%C3%B3n-del-entorno-requisitos-previos)
 
 [Fase 2: Descarga del Proyecto y Prevención de Errores Críticos](https://www.google.com/search?q=%23fase-2-descarga-del-proyecto-y-prevenci%C3%B3n-de-errores-cr%C3%ADticos)
