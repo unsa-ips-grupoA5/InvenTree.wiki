@@ -102,5 +102,35 @@ Gestiona órdenes de compra y venta.
 
 Permite extender funcionalidades del sistema.
 
-- [[Flujo de Funcionamiento]]
+# Docker y Despliegue
+
+## Objetivo
+
+Docker permite desplegar todos los componentes de InvenTree mediante contenedores.
+
+## Archivos relevantes
+
+### docker-compose.yml
+
+Define los servicios del sistema.
+
+### Dockerfile
+
+Construye la imagen principal de InvenTree.
+
+## Servicios identificados
+
+### InvenTree
+
+Aplicación principal.
+
+### PostgreSQL
+
+Base de datos relacional.
+
+### Redis
+
+Caché y procesamiento de tareas.
+
 - [[Hallazgos del Spike Técnico]]
+
