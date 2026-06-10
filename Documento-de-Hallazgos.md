@@ -60,7 +60,6 @@ Permite:
 
 El frontend consume los servicios REST expuestos por el backend.
 
-- [[Frontend]]
 - [[Backend]]
 - [[Docker y Despliegue]]
 - [[Flujo de Funcionamiento]]
