@@ -15,7 +15,7 @@ Este documento detalla el procedimiento estándar para desplegar InvenTree en un
 
 [Fase 6: Operaciones Diarias (Detener el servidor y apagar WSL)](https://www.google.com/search?q=%23fase-6-operaciones-diarias-detener-el-servidor-y-apagar-wsl)
 
-**Fase 1: Preparación del Entorno (Requisitos Previos)**
+# **Fase 1: Preparación del Entorno (Requisitos Previos)**
 Antes de clonar el código, es fundamental preparar la infraestructura de tu equipo.
 
 **1. Instalar WSL (Windows Subsystem for Linux)**
@@ -46,7 +46,7 @@ En VS Code, instala las siguientes extensiones obligatorias:
 * WSL (Microsoft)
 * Dev Containers (Microsoft)
 
-**Fase 2: Descarga del Proyecto y Prevención de Errores Críticos**
+# **Fase 2: Descarga del Proyecto y Prevención de Errores Críticos**
 [!WARNING]
 Peligro de Bloqueo por OneDrive / Google Drive
 Si clonas el proyecto dentro de carpetas sincronizadas en la nube desde Windows, el proceso fallará con un Exit code 1. OneDrive bloquea los archivos e impide que Docker los monte correctamente. El proyecto debe alojarse 100% dentro del entorno de Linux.
@@ -66,7 +66,7 @@ Ingresa a la carpeta del proyecto y ábrela en VS Code:
 `code .`
 (VS Code indicará "Abriendo Remoto". Esto es normal e indica la conexión local entre Windows y WSL).
 
-**Fase 3: Configuración del Contenedor y Solución de Errores**
+# **Fase 3: Configuración del Contenedor y Solución de Errores**
 Al abrir el proyecto, VS Code preguntará si deseas Reabrir en un contenedor (Reopen in Container). Acepta.
 
 [!NOTE]
@@ -83,7 +83,7 @@ Para solucionarlo:
 `wsl --shutdown`
 Vuelve a abrir Ubuntu, navega a ~/InvenTree, ejecuta code . y reconstruye el contenedor (Ctrl + Shift + P > Dev Containers: Rebuild Container).
 
-**Fase 4: Instalación de Dependencias (Biome y Linter)**
+# **Fase 4: Instalación de Dependencias (Biome y Linter)**
 Espera a que el contenedor termine de construirse (verás el mensaje: "Listo. Pulse cualquier tecla para cerrar el terminal").
 
 [!NOTE]
@@ -98,7 +98,7 @@ Para solucionarlo:
 `invoke install`
 Presiona Ctrl + Shift + P y ejecuta Developer: Reload Window (Recargar ventana). La extensión encontrará el binario correctamente.
 
-**Fase 5: Carga de Datos y Ejecución del Servidor**
+# **Fase 5: Carga de Datos y Ejecución del Servidor**
 No trabajes con un sistema vacío. Inyecta la base de datos de pruebas recomendada.
 
 1. Crear entorno de pruebas
@@ -117,7 +117,7 @@ Abre tu navegador web e ingresa a:
 👉 http://localhost:8000
 (El servidor escucha en 0.0.0.0, pero siempre debes navegar a localhost). El título "Demo Server" confirma que los datos de prueba se cargaron con éxito.
 
-**Fase 6: Operaciones Diarias (Detener el servidor y apagar WSL)**
+# **Fase 6: Operaciones Diarias (Detener el servidor y apagar WSL)**
 Es vital detener correctamente los servicios al terminar la jornada para no bloquear los puertos.
 
 ¿Cómo detener el servidor local?
