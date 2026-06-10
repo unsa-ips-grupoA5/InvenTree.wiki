@@ -1,6 +1,4 @@
 
-# Hallazgos del Spike Técnico
-
 ## Frontend
 
 Se identificó una aplicación SPA desarrollada con React y TypeScript.
