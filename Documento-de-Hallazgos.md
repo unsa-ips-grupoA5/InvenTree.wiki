@@ -1,6 +1,6 @@
 
 
-# Arquitectura General
+## Arquitectura General
 
 La arquitectura de InvenTree está compuesta por múltiples servicios que trabajan conjuntamente.
 
