@@ -28,7 +28,7 @@ Backend Django
    │
  ┌─┴─┐
  ▼   ▼
-Redis PostgreSQL ```
+Redis PostgreSQL ´´´
 
 - [[Frontend]]
 - [[Backend]]
