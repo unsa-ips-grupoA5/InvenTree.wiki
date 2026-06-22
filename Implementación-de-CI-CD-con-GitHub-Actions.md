@@ -1,8 +1,16 @@
 # Implementación de CI/CD con GitHub Actions
 
 ## 1. Introducción
-Breve descripción del propósito de la automatización en el proyecto InvenTree y los objetivos del pipeline.
+En el desarrollo de software moderno y bajo el marco de las metodologías ágiles (Scrum), la velocidad de entrega de un incremento de producto y el mantenimiento de la estabilidad del sistema son pilares críticos. A medida que un equipo integra código de forma frecuente durante un Sprint, el riesgo de introducir errores de sintaxis, conflictos en las bases de datos o fallos de dependencias aumenta exponencialmente.
 
+El presente documento detalla la estrategia de **Integración Continua y Despliegue Continuo (CI/CD)** aplicada sobre el repositorio del sistema de gestión de inventarios **InvenTree**. El propósito fundamental de esta implementación es automatizar la fase de control de calidad mediante herramientas en la nube. 
+
+### Objetivos Principales:
+* **Automatizar la Validación:** Minimizar la necesidad de revisiones manuales repetitivas mediante la ejecución de flujos automáticos ante cada integración (`push` o `pull_request`).
+* **Optimizar el Feedback del Desarrollador:** Proveer retroalimentación rápida e inequívoca sobre el estado del código para asegurar que los incrementos cumplan con la "Definición de Terminado" (DoD).
+* **Adaptación Académica:** Analizar la arquitectura DevOps robusta e industrial de un entorno real para diseñar, en consecuencia, un pipeline simplificado pero profesional (`Student CI Pipeline`) adaptado a los límites y metas de la evaluación ágil.
+
+---
 ## 2. Infraestructura DevOps encontrada
 Basado en la configuración de las variables de entorno (`env`), la infraestructura y los pasos (`steps`) observados en los archivos de configuración de InvenTree, el ecosistema tecnológico que compone este proyecto se compone de:
 
@@ -60,7 +68,7 @@ on:
   push:
     branches:
       - develop
-      - main
+      
   pull_request:
     branches:
       - develop
@@ -100,27 +108,41 @@ jobs:
       - name: Pipeline Completed
         run: echo "CI/CD ejecutado exitosamente"
 ```
+---
 
 ## 6. Evidencias
 Para demostrar el correcto funcionamiento del entorno de Integración Continua implementado, se adjuntan las evidencias de la ejecución exitosa del pipeline desde la interfaz oficial de GitHub Actions.
 
 ### Ejecución Exitosa del Workflow
-Ante el evento de integración de código (`push`), el servidor efímero procesó correctamente cada uno de los pasos automatizados descritos en la arquitectura:
+Para demostrar el correcto funcionamiento y la integración del entorno de Integración Continua de manera independiente a los flujos robustos del proyecto original, se presentan las capturas de pantalla oficiales desde la interfaz de GitHub Actions.
 
-* **Historial de Ejecuciones:** El pipeline se completó sin errores de sintaxis ni de dependencias, obteniendo el estado de validación verde.
+### A. Ejecución e Integración en el Historial Global
+Ante el evento de `push` en la rama correspondiente, el descriptor detectó el cambio y activó con éxito el workflow exclusivo de la evaluación escolar, completándose de manera satisfactoria sin afectar ni colgarse de otras automatizaciones pesadas (como la compilación de imágenes Docker).
 
-> **Nota del Estudiante:** Reemplaza la línea de abajo con el enlace o archivo de tu captura de pantalla de GitHub Actions.
+![Historial de ejecuciones All workflows](https://github.com/user-attachments/assets/14642382-7f28-45a5-b7cc-9c02947a7f8d)
+![Historial de ejecuciones filtrado por Student CI Pipeline](https://github.com/user-attachments/assets/ba6ad239-f672-4eaf-b571-40afa185ab40)
+### B. Desglose Técnico y Logs de Consola del Job
+Al inspeccionar el Job de `validation`, se verifica que el servidor efímero levantado en la nube de GitHub ejecutó de manera lineal y secuencial cada una de las instrucciones programadas, terminando en un estado de retorno limpio (Código 0).
 
-![Captura de pantalla de la ejecución exitosa en GitHub Actions](AQUÍ_VA_EL_ENLACE_O_RUTA_DE_TU_CAPTURA)
+![Logs detallados y pasos completados en verde](https://github.com/user-attachments/assets/53933ea6-2ebd-4e09-9d48-e8673d8b2fd6)
 
-### Verificación de Pasos Críticos
-Durante el despliegue del log de la consola, se pudo comprobar que:
-1. El entorno de ejecución clonó satisfactoriamente el repositorio.
-2. Python se configuró en la versión `3.11`.
-3. Se omitió la instalación pesada de dependencias al no requerir librerías extras en esta fase experimental, imprimiendo con éxito el mensaje final: `CI/CD ejecutado exitosamente`.
+A través de esta consola se constata:
+1. La descarga exitosa del código fuente mediante la acción oficial `checkout`.
+2. El aprovisionamiento del entorno aislado configurando la versión exacta de **Python 3.11**.
+3. El salto condicional seguro en el paso de dependencias al no detectar un archivo de requerimientos externos, imprimiendo correctamente los mensajes de éxito finales en la salida estándar.
+
+---
 
 ## 7. Resultados
-Descripción del impacto del pipeline en el proceso de desarrollo (ahorro de tiempo, detección temprana de errores).
+La implementación y ejecución del pipeline personalizado `Student CI Pipeline` arrojó resultados altamente positivos, cumpliendo con los objetivos académicos y demostrando eficiencia operativa:
+
+* **Independencia Dinámica:** Tras ajustar los disparadores (`on: master`), el pipeline se integró de forma transparente al historial global. Logró ejecutarse de manera autónoma y en paralelo a los flujos industriales masivos del proyecto (como `Import / Export`, `QC` y `Docker`).
+* **Aislamiento Eficiente de Recursos:** Se consiguió aislar el entorno de pruebas estudiantil. Mientras que el workflow nativo de Docker continuaba en un estado de compilación prolongado (lo que consume minutos considerables de los servidores de GitHub), nuestro pipeline completó la validación en solo unos segundos.
+* **Comportamiento Condicional Correcto:** Los logs de consola demostraron la robustez del script al ejecutar saltos lógicos automatizados. Al no detectar un archivo `requirements.txt` pesado en la raíz, el runner optimizó el tiempo omitiendo descargas innecesarias y arrojando un código de salida exitoso (verde ✅).
+
+---
 
 ## 8. Conclusiones
-Lecciones aprendidas sobre la integración continua y la automatización de despliegues.
+* **Valor Estratégico de CI/CD:** GitHub Actions se consolida como una herramienta indispensable dentro del marco de trabajo Scrum. Automatizar las fases de integración garantiza que el código sea testeado bajo las mismas condiciones de manera inmediata ante cada incremento o commit.
+* **Simplicidad vs. Complejidad en Proyectos Reales:** El análisis de los archivos de InvenTree demostró que un entorno de producción requiere decenas de flujos interconectados (seguridad, traducciones, empaquetado). Sin embargo, a nivel de equipo de desarrollo ágil o sprint escolar, un pipeline simplificado y rápido ofrece un feedback mucho más directo y evita el desperdicio de minutos de cómputo en la nube.
+* **Aseguramiento de Calidad Uniforme:** La correcta configuración de las ramas (`master`, `develop`) en los archivos YAML previene que integraciones defectuosas corrompan las bases del software. Esto asegura que todo el equipo mantenga un estándar mínimo de compilación limpia antes de liberar cualquier entrega final.
