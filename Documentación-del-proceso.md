@@ -71,12 +71,12 @@ Aterrizando la planificación a nuestra línea de tiempo real, así se desarroll
 
 ### Sprint 2: Seguridad, Accesos y Estructura MPTT (27 de mayo – 9 de junio)
 * **El Reto:** Simular la implementación del core del sistema (Roles y Categorías).
-* **Implementación:** El PO seleccionó las Historias PB-01, PB-02 y PB-03. El equipo se dividió las tareas técnicas.
+* **Implementación:** El PO seleccionó las Historias US-01, US-02 y US-03. El equipo se dividió las tareas técnicas.
 * **Ejecución:** En lugar de programar el login, auditamos cómo InvenTree maneja los tokens de autenticación. Generamos datos de prueba (*seeds*) creando grupos de usuarios (Administrador, Ventas, Almacén) y validamos que los permisos restringieran correctamente el acceso a las URLs de la API. Analizamos e hicimos pruebas sobre el modelo jerárquico de categorías (MPTT).
 * **Resultado:** Sistema con control de accesos funcional y la estructura de categorías de inventario probada y documentada.
 
 ### Sprint 3: Gestión Integral de Componentes (10 de junio – 23 de junio) [SPRINT ACTUAL]
 * **Estado Actual:** Nos encontramos en los últimos días de este Sprint. 
-* **El Reto:** Abordar el corazón del ERP: El catálogo de Partes y el Stock Físico (PB-04 a PB-07).
+* **El Reto:** Abordar el corazón del ERP: El catálogo de Partes y el Stock Físico (US-04 a US-07).
 * **Implementación en curso:** En nuestros Daily Scrums actuales, estamos reportando la validación del CRUD de Partes. Estamos simulando el ingreso de inventario inicial, creando ubicaciones físicas virtuales y generando etiquetas con códigos QR desde el sistema local.
 * **Pruebas:** Los *Developers* están escribiendo scripts automatizados y pruebas de integración propias para verificar que las transacciones atómicas de InvenTree no permitan stock negativo, empujando este código a nuestras ramas funcionales y observando cómo el CI/CD en GitHub las procesa.
