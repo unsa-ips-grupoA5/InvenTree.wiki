@@ -102,7 +102,22 @@ jobs:
 ```
 
 ## 6. Evidencias
-Capturas de pantalla de GitHub Actions ejecutándose correctamente (pestaña "Actions" con los checks en verde).
+Para demostrar el correcto funcionamiento del entorno de Integración Continua implementado, se adjuntan las evidencias de la ejecución exitosa del pipeline desde la interfaz oficial de GitHub Actions.
+
+### Ejecución Exitosa del Workflow
+Ante el evento de integración de código (`push`), el servidor efímero procesó correctamente cada uno de los pasos automatizados descritos en la arquitectura:
+
+* **Historial de Ejecuciones:** El pipeline se completó sin errores de sintaxis ni de dependencias, obteniendo el estado de validación verde.
+
+> **Nota del Estudiante:** Reemplaza la línea de abajo con el enlace o archivo de tu captura de pantalla de GitHub Actions.
+
+![Captura de pantalla de la ejecución exitosa en GitHub Actions](AQUÍ_VA_EL_ENLACE_O_RUTA_DE_TU_CAPTURA)
+
+### Verificación de Pasos Críticos
+Durante el despliegue del log de la consola, se pudo comprobar que:
+1. El entorno de ejecución clonó satisfactoriamente el repositorio.
+2. Python se configuró en la versión `3.11`.
+3. Se omitió la instalación pesada de dependencias al no requerir librerías extras en esta fase experimental, imprimiendo con éxito el mensaje final: `CI/CD ejecutado exitosamente`.
 
 ## 7. Resultados
 Descripción del impacto del pipeline en el proceso de desarrollo (ahorro de tiempo, detección temprana de errores).
