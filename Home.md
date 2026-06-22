@@ -15,3 +15,4 @@ Esta Wiki documenta los resultados del Spike Técnico realizado sobre el reposit
 
 - [[Guia de Instalación]]
 - [[Documento de Hallazgos]]
+- [[Manual de Usuario]]
