@@ -16,4 +16,5 @@ Esta Wiki documenta los resultados del Spike Técnico realizado sobre el reposit
 - [[Documentación del proceso]]
 - [[Documento de Hallazgos]]
 - [[Guia de Instalación]]
+- [[Implementación de CI/CD con GitHub Actions]]
 - [[Manual de Usuario]]
