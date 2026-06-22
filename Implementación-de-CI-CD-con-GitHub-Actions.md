@@ -122,7 +122,7 @@ La implementación técnica se llevó a cabo creando un archivo descriptor de fl
 ```yaml
 name: Student CI Pipeline
 
-# 1. Configuración de Disparadores (Triggers)
+#  Configuración de Disparadores (Triggers)
 on:
   push:
     branches:
