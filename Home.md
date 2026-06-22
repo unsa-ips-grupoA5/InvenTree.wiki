@@ -13,7 +13,7 @@ Esta Wiki documenta los resultados del Spike Técnico realizado sobre el reposit
 
 ## Contenido
 
-- [[Guia de Instalación]]
-- [[Documento de Hallazgos]]
-- [[Manual de Usuario]]
 - [[Documentación del proceso]]
+- [[Documento de Hallazgos]]
+- [[Guia de Instalación]]
+- [[Manual de Usuario]]
