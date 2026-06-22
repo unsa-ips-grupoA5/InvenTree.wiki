@@ -66,6 +66,56 @@ Tras una auditoría del código fuente del archivo, el equipo identificó las si
 ---
 
 ## 5. Implementación realizada
+
+## 5.1 Procedimiento de Implementación Paso a Paso
+
+### Paso 1: Análisis del repositorio original
+
+Se inspeccionó la carpeta `.github/workflows/` del proyecto InvenTree con el objetivo de identificar los pipelines industriales ya implementados por el equipo original del software. Se detectaron workflows relacionados con integración continua, compilación Docker, control de calidad, releases y seguridad.
+
+### Paso 2: Identificación de limitaciones académicas
+
+Durante la ejecución de workflows complejos como `docker.yaml`, se detectó la dependencia de credenciales privadas (`DOCKER_USERNAME`, `DOCKER_PASSWORD`) y herramientas externas avanzadas (`depot/setup-action`) que no estaban disponibles dentro del entorno académico del repositorio fork.
+
+### Paso 3: Diseño de un pipeline académico simplificado
+
+Con base en el análisis previo, se diseñó un pipeline propio denominado `Student CI/CD Pipeline`, orientado a validar automáticamente la estabilidad del repositorio sin consumir recursos excesivos ni requerir autenticación externa.
+
+### Paso 4: Creación del archivo YAML
+
+Se implementó el archivo:
+
+```text
+.github/workflows/student-ci.yml
+```
+
+dentro del repositorio GitHub siguiendo la sintaxis oficial de GitHub Actions.
+
+### Paso 5: Configuración de triggers
+
+Se configuraron eventos automáticos `push` y `pull_request` sobre las ramas principales (`develop`, `main`, `master`) para ejecutar el pipeline ante nuevas integraciones de código.
+
+### Paso 6: Configuración del entorno virtual
+
+El pipeline crea automáticamente un entorno Linux efímero (`ubuntu-latest`) y configura Python 3.11 mediante la acción oficial `actions/setup-python`.
+
+### Paso 7: Automatización de validaciones CI
+
+Se implementaron tareas automáticas de validación básica, instalación de dependencias y comprobación general del estado del repositorio.
+
+### Paso 8: Simulación académica de CD
+
+Se agregó una fase simplificada de CD utilizando Docker Buildx para demostrar el proceso de empaquetado automático del producto sin necesidad de publicar imágenes reales en Docker Hub.
+
+### Paso 9: Ejecución y verificación
+
+El workflow fue ejecutado desde GitHub Actions mediante commits reales al repositorio. Se verificó el correcto funcionamiento observando logs, jobs completados y estados exitosos (checks verdes).
+
+### Paso 10: Documentación y evidencias
+
+Finalmente, se documentó toda la arquitectura CI/CD, incluyendo capturas de pantalla, logs de ejecución y análisis técnico de resultados.
+
+## 5.2 Implementacion de codigo
 La implementación técnica se llevó a cabo creando un archivo descriptor de flujo en formato YAML dentro de la ruta estricta de automatizaciones de GitHub: `.github/workflows/student-ci.yml`.
 
 ### Código Fuente del Workflow (`student-ci.yml`)
