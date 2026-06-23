@@ -8,12 +8,12 @@ Implementar una simulación completa del marco Scrum sobre el proyecto InvenTree
 
 | Sprint | Fechas | Objetivo | Historias de Usuario | Entregables |
 |---------|---------|-----------|----------------------|-------------|
-| Sprint 1 | 13/05/2026 - 26/05/2026 | Configurar la infraestructura base y el entorno de desarrollo | US-00: Configuración del entorno<br>US-00.1: Despliegue local del sistema | Fork del repositorio, Docker configurado, entorno funcional, pipeline CI/CD inicial |
-| Sprint 2 | 27/05/2026 - 09/06/2026 | Implementar seguridad y estructura organizacional | US-01: Gestión de usuarios<br>US-02: Roles y permisos<br>US-03: Categorías de inventario | Autenticación validada, grupos de usuarios configurados, estructura MPTT documentada |
-| Sprint 3 | 10/06/2026 - 23/06/2026 | Gestionar partes y stock físico | US-04: Registro de partes<br>US-05: Gestión de stock<br>US-06: Ubicaciones de almacenamiento<br>US-07: Generación de códigos QR | CRUD de partes validado, stock inicial registrado, ubicaciones configuradas y etiquetas QR generadas |
-| Sprint 4 | 24/06/2026 - 07/07/2026 | Gestionar compras y proveedores | US-08: Gestión de proveedores<br>US-09: Órdenes de compra | Flujo de compras configurado, proveedores registrados y órdenes de compra validadas |
-| Sprint 5 | 08/07/2026 - 21/07/2026 | Implementar manufactura y ensamblaje | US-10: Lista de materiales (BOM)<br>US-11: Órdenes de fabricación | Procesos de manufactura configurados y flujo de ensamblaje documentado |
-| Sprint 6 | 22/07/2026 - 04/08/2026 | Generar reportes y cierre del proyecto | US-12: Reportes de inventario<br>US-13: Auditoría y documentación final | Reportes funcionales, documentación completa y presentación final del proyecto |
+| Sprint 1 | 13/05/2026 - 26/05/2026 | Preparación de infraestructura, despliegue local y configuración DevOps | Infraestructura Técnica (ST-101 a ST-104) | Fork del repositorio, PostgreSQL configurado, Docker y Docker Compose operativos, GitHub Actions configurado, documentación arquitectónica del sistema |
+| Sprint 2 | 27/05/2026 - 09/06/2026 | Configuración global, seguridad y gestión inicial del catálogo | US-01, US-02, US-03, US-04, US-05 | Dashboard funcional, gestión de usuarios y permisos, categorías MPTT implementadas, registro de partes y parámetros técnicos operativos |
+| Sprint 3 | 10/06/2026 - 23/06/2026 | Gestión integral del inventario físico | US-06, US-07, US-08, US-09 | Ubicaciones jerárquicas, ingreso de stock, transferencias entre ubicaciones y sistema completo de trazabilidad |
+| Sprint 4 | 24/06/2026 - 07/07/2026 | Gestión de proveedores y abastecimiento | US-10, US-11, US-12, US-13 | Gestión de proveedores, catálogo de partes de proveedor, órdenes de compra y recepción automatizada de mercancía |
+| Sprint 5 | 08/07/2026 - 21/07/2026 | Manufactura y planificación de producción | US-14, US-15, US-16 | Listas de materiales (BOM), órdenes de fabricación y asignación de stock para producción |
+| Sprint 6 | 22/07/2026 - 04/08/2026 | Producción final, ventas y automatización CI/CD | US-17, US-18, US-19, US-20, US-21, US-22 | Fabricación completada, gestión de clientes, órdenes de venta, despachos, pruebas continuas automatizadas y construcción automática de imágenes Docker |
 
 ---
 
@@ -34,21 +34,21 @@ Implementar una simulación completa del marco Scrum sobre el proyecto InvenTree
 
 ```text
 Mayo 2026
-├── Sprint 1: Infraestructura Base
-└── Sprint 2: Seguridad y Categorías
+├── Sprint 1: Infraestructura y CI/CD
+└── Sprint 2: Seguridad y Gestión de Partes
 
 Junio 2026
-├── Sprint 3: Partes y Stock
+├── Sprint 3: Inventario y Trazabilidad
 └── Sprint 4: Compras y Proveedores
 
 Julio 2026
 ├── Sprint 5: Manufactura
-└── Sprint 6: Reportes y Cierre
+└── Sprint 6: Ventas y Automatización
 
 Agosto 2026
-└── Entrega Final del Proyecto
+└── Cierre y Presentación Final
 ```
 
 ## Resultado Esperado
 
-Al finalizar los seis Sprints se contará con una implementación funcional de InvenTree desplegada localmente, con los módulos principales analizados, configurados y documentados, además de un flujo de trabajo Scrum completo soportado por GitHub Projects, GitHub Actions y prácticas de Integración Continua (CI/CD).
+Al finalizar los seis Sprints se contará con una implementación funcional de InvenTree desplegada localmente, con los módulos de inventario, compras, manufactura, ventas y trazabilidad completamente configurados y documentados. Además, el proyecto dispondrá de un flujo de Integración Continua y Entrega Continua (CI/CD) basado en GitHub Actions y Docker, permitiendo validar automáticamente la calidad del software y generar artefactos listos para despliegue.
