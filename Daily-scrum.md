@@ -1,5 +1,5 @@
 <details>
-<summary><h1> SPRINT 1 </h1></summary>
+<summary><h1> SPRINT 1: Preparación de infraestructura, despliegue local y configuración DevOps </h1></summary>
 
 ## 1. Información General del Sprint
 *   **Duración:** 14 días calendario (10 días laborables de desarrollo).
@@ -153,8 +153,8 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 ---
 </details>
 
-
-# SPRINT 2: Configuración global, seguridad y gestión inicial del catálogo
+<details>
+<summary><h1> SPRINT 2: Configuración global, seguridad y gestión inicial del catálogo </h1></summary>
 
 ## 1. Información General del Sprint
 * Duración: 15 días calendario (10 días laborables de desarrollo).
@@ -295,9 +295,12 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 > Captura que muestra las historias de usuario de seguridad y categorías en la columna Done.
 
 ---
+</details>
 
 
-# SPRINT 3: Gestión integral del inventario físico
+
+<details>
+<summary><h1> SPRINT 3: Gestión integral del inventario físico </h1></summary>
 
 ## 1. Información General del Sprint
 * Duración: 15 días calendario (10 días laborables de desarrollo).
@@ -437,10 +440,10 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 > Captura que exhibe las historias de ubicaciones, ingresos, movimientos y trazabilidad en estado Done.
 
 ---
+</details>
 
-
-
-# SPRINT 4: Gestión de proveedores y abastecimiento
+<details>
+<summary><h1> SPRINT 4: Gestión de proveedores y abastecimiento </h1></summary>
 
 ## 1. Información General del Sprint
 * Duración: 15 días calendario (10 días laborables de desarrollo).
@@ -580,9 +583,10 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 > Captura real del cierre de ciclo que evidencia la migración exitosa de todas las historias técnicas de aprovisionamiento a la columna Done.
 
 ---
+</details>
 
-
-# SPRINT 5: Manufactura y planificación de producción
+<details>
+<summary><h1> SPRINT 5: Manufactura y planificación de producción </h1></summary>
 
 ## 1. Información General del Sprint
 * Duración: 15 días calendario (10 días laborables de desarrollo).
@@ -722,10 +726,10 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 > Captura que sitúa las historias de listas de materiales, creación de órdenes e inmovilización de insumos en la columna Done.
 
 ---
+</details>
 
-
-
-# SPRINT 6: Producción final, ventas y automatización CI/CD
+<details>
+<summary><h1> SPRINT 6: Producción final, ventas y automatización CI/CD </h1></summary>
 
 ## 1. Información General del Sprint
 * Duración: 15 días calendario (10 días laborables de desarrollo).
@@ -865,3 +869,4 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 > Captura final que sitúa la totalidad de historias del ERP y de infraestructura DevOps en la columna definitiva Done.
 
 ---
+</details>
