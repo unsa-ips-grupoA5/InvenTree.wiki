@@ -245,8 +245,6 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 
 A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
 
-## 🎯 2. Sprint Backlog (Historias y Tareas)
-
 | ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
 |---|---|---|---|---|
 | **ST-501** | Modelos Base y Máquina de Estados para Órdenes de Compra | 10 horas | Grande | - Definir modelo PurchaseOrder<br>- Crear PurchaseOrderLineItem<br>- Calcular precios por SupplierPriceBreak<br>- Implementar máquina de estados<br>- Crear API CRUD de órdenes |
@@ -278,13 +276,13 @@ Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora con
 
 * * *
 
-# 🏃‍♂️ SPRINT 6: [Nombre del Sprint]
+# 🏃‍♂️ SPRINT 6:
 
 ## 📋 1. Información General del Sprint
 *   **Duración:** 15 días calendario (10 días laborables de desarrollo).
-*   **Fecha de Inicio:** DD/MM/2026  
-*   **Fecha de Fin:** DD/MM/2026
-*   **Objetivo del Sprint:** [Ejemplo: Configuración global, seguridad de accesos y estructura base del catálogo]
+*   **Fecha de Inicio:** 22/07/2026  
+*   **Fecha de Fin:** 04/08/2026
+*   **Objetivo del Sprint:** Producción final, ventas y automatización CI/CD
 
 ---
 
@@ -293,13 +291,13 @@ Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora con
 A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
 
 | ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
-| :--- | :--- | :--- | :--- | :--- |
-| **ST-X01** | [Título de la Tarea Técnica vinculada] | X horas | Mediano | <ul><li>Tarea técnica backend</li><li>Tarea técnica frontend</li></ul> |
-| **ST-X02** | [Título de la Tarea Técnica vinculada] | X horas | Pequeño | <ul><li>Diseñar componente UI</li><li>Escribir pruebas unitarias</li></ul> |
-
-> 📷 **Vista del Backlog en GitHub Projects:**
-> ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
-> *Captura que muestra el mapeo de Historias de Usuario y Tareas Técnicas dentro del proyecto.*
+|---|---|---|---|---|
+| **ST-601** | Modelo de Órdenes de Fabricación (Build Orders) y Endpoint de Análisis de Viabilidad | 10 horas | Grande | - Crear modelo BuildOrder<br>- Implementar endpoint feasibility<br>- Calcular viabilidad cruzando BOM vs StockItem<br>- Clasificar componentes (completo/parcial/faltante)<br>- Estructurar respuesta JSON |
+| **ST-602** | Interfaz de Detalle de Producción con Barra de Progreso y Alertas de Faltantes | 6 horas | Mediano | - Diseñar layout de BuildOrder detail<br>- Crear barra de progreso de materiales<br>- Mostrar alertas de faltantes<br>- Integrar enlaces a compras |
+| **ST-603** | Modelo BuildItem y Flujo Wizard de Reserva de Stock (Allocate) | 8 horas | Grande | - Crear modelo BuildItem<br>- Validar cantidades reservadas<br>- Ajustar stock disponible lógico<br>- Endpoint lectura de código de barras<br>- Crear wizard FIFO en React |
+| **ST-604** | Procesamiento de Cierre de Fabricación y Trazabilidad de Consumo | 8 horas | Grande | - Crear endpoint complete build<br>- Implementar transacción atomic<br>- Consumir StockItem por BuildItem<br>- Crear producto final en StockItem<br>- Registrar StockItemTracking<br>- Cambiar estado a Complete |
+| **ST-605** | Módulo de Clientes y Órdenes de Venta (Sales Orders) | 8 horas | Grande | - Reutilizar Company como Customer<br>- Crear modelo Address<br>- Crear SalesOrder y SalesOrderLineItem<br>- Validar productos is_salable<br>- UI creación SO con cálculos dinámicos |
+| **ST-606** | Gestión de Envíos y Generación de Packing Slip | 10 horas | Grande | - Crear SalesOrderShipment<br>- Crear SalesOrderAllocation<br>- Endpoint ship shipment<br>- Descontar StockItem<br>- Cerrar SalesOrder a Shipped<br>- Generar Packing Slip PDF |
 
 ---
 
