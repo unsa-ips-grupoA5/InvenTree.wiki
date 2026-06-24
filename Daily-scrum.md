@@ -22,7 +22,7 @@
 
 **Dinámica del Daily Scrum (08:30 AM):** Enfocamos las reuniones matutinas en reportar el progreso sobre la lectura de la documentación oficial, el aislamiento de dependencias locales, la creación del archivo de variables de entorno .env y la solución de errores de emparejamiento de puertos al levantar la base de datos PostgreSQL y Django mediante Docker.
 
-* **Día 1**
+- **Día 1**
     * Sincronización del Equipo:
     * Desarrollador Backend:
         * ¿Qué hice ayer? Planificación del Sprint y asignación de tareas en GitHub Projects.
