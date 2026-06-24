@@ -95,3 +95,875 @@ Agosto 2026
 
 ## 4. Ejecución del Cronograma: Del Fork a la Actualidad
 
+<details>
+<summary><h1> SPRINT 1: Preparación de infraestructura, despliegue local y configuración DevOps </h1></summary>
+
+## 1. Información General del Sprint
+*   **Duración:** 14 días calendario (10 días laborables de desarrollo).
+*   **Fecha de Inicio:** 13/04/2026  
+*   **Fecha de Fin:** 26/04/2026
+*   **Objetivo del Sprint:** Preparación de infraestructura, despliegue local y configuración DevOps
+
+---
+
+## 2. Sprint Backlog (Historias y Tareas)
+
+A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
+
+| ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
+| :--- | :--- | :--- | :--- | :--- |
+| **ST-101** | [Configuración del entorno de desarrollo local y base de datos] | 5 horas | Largo | - Clonar el repositorio del proyecto.<br>- Configurar el entorno virtual de Python (venv) e instalar las dependencias de requirements.txt<br>- Crear el archivo .env configurando las variables de acceso a PostgreSQL local<br>- Ejecutar el comando python manage.py migrate para generar el esquema de la base de datos<br>- Crear el superusuario administrador inicial (createsuperuser). |
+| **ST-102** | [Configuración de Docker y Docker Compose para entornos] | 8 horas | Largo | - Crear o adaptar el Dockerfile para la imagen de backend (Django).<br>- Construir el archivo docker-compose.yml declarando los servicios: web (Django), db (PostgreSQL) y redis (Caché/Workers).<br>- Mapear los volúmenes para asegurar la persistencia de datos de PostgreSQL y los archivos estáticos/multimedia (media/, static/).<br>- Configurar el puente de red (network) entre contenedores. |
+| **ST-103** | [Configuración del pipeline CI/CD en GitHub Actions] | 5 horas | Mediano | - Crear la estructura de directorios .github/workflows/.<br>- Escribir el archivo ci.yml configurando los triggers para push y pull_request hacia la rama main.<br>- Añadir los pasos (steps) para levantar un servicio de PostgreSQL efímero en la ejecución del Action.<br>- Configurar el paso de ejecución de pruebas unitarias (pytest) y verificación de estilo (flake8 / black).<br>- Configurar en los ajustes del repositorio de GitHub la regla de bloqueo de merge si el Action falla. |
+| **ST-104** | [Análisis arquitectónico y documentación de API y React] | 3 horas | Pequeño | - Analizar el registro de URLs raíz del backend para identificar la versión y base de la API REST (/api/v1/...).<br>- Documentar en la Wiki del proyecto la estructura de los ModelSerializers utilizados en Django REST Framework.<br>- Identificar y documentar el punto de entrada y enrutamiento del frontend en React (react-router-dom).<br>- Generar un pequeño diagrama o lista de directrices técnicas para los desarrolladores. |
+
+---
+
+
+
+
+
+---
+
+## 3. Seguimiento Diario: Daily Scrum (10 Días)
+
+**Dinámica del Daily Scrum (08:30 AM):** Enfocamos las reuniones matutinas en reportar el progreso sobre la lectura de la documentación oficial, el aislamiento de dependencias locales, la creación del archivo de variables de entorno .env y la solución de errores de emparejamiento de puertos al levantar la base de datos PostgreSQL y Django mediante Docker.
+
+> Vista del Backlog en GitHub Projects:
+> ![Evidencia del Backlog en GitHub](https://github.com/user-attachments/assets/80a72e96-4032-4004-b3b3-78df76af5db9)
+> Captura inicial que muestra las tareas de infraestructura técnica en la columna Sprint Backlog.
+
+* **Día 1**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Planificación del Sprint y asignación de tareas en GitHub Projects.
+        * ¿Qué haré hoy? Ejecutar el fork del repositorio oficial de InvenTree y configurar el acceso del equipo.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Planificación inicial de la interfaz y revisión de la estructura del proyecto clonado.
+        * ¿Qué haré hoy? Apoyar en la revisión técnica de las dependencias base de Node.js en el proyecto original.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 2**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Finalizar el fork del repositorio y habilitar las ramas de trabajo para el equipo.
+        * ¿Qué haré hoy? Instalar el motor de base de datos PostgreSQL local e inicializar los parámetros de conexión.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Identificar componentes base del frontend del ERP y preparar variables locales.
+        * ¿Qué haré hoy? Analizar el flujo de llamadas de red del frontend hacia el entorno de desarrollo local.
+        * ¿Tengo algún bloqueo? Dependiendo de que la base de datos local responda correctamente.
+
+* **Día 3**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Configurar PostgreSQL local y validar que reciba conexiones del sistema.
+        * ¿Qué haré hoy? Ejecutar las migraciones iniciales de Django para validar la estructura del esquema.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Revisar archivos de configuración de entorno del cliente web.
+        * ¿Qué haré hoy? Modificar los archivos locales del frontend para apuntar a la dirección del servidor de desarrollo.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 4**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Aplicar las migraciones de base de datos y crear el superusuario administrador inicial.
+        * ¿Qué haré hoy? Iniciar con el diseño del Dockerfile multi-etapa para empaquetar el backend.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Colaborar en las pruebas del panel de administración nativo de Django.
+        * ¿Qué haré hoy? Analizar la containerización de la capa del frontend dentro del entorno unificado.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 5**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Validar el Dockerfile independiente para la aplicación de servidor.
+        * ¿Qué haré hoy? Escribir el archivo docker-compose.yml declarando los servicios de web, db y redis.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Estructurar la configuración del servidor de desarrollo de React en ambiente local.
+        * ¿Qué haré hoy? Integrar el servicio web del frontend dentro del archivo de orquestación de Docker Compose.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 6**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Configurar la persistencia de datos mediante volúmenes para PostgreSQL.
+        * ¿Qué haré hoy? Probar el levantamiento del ecosistema completo con el comando docker-compose up.
+        * ¿Tengo algún bloqueo? Un fallo aleatorio de sincronización en la carga inicial del contenedor de base de datos.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Vincular la red interna de contenedores para asegurar el acceso a la API del backend.
+        * ¿Qué haré hoy? Validar el intercambio de peticiones HTTP entre el contenedor cliente y el servidor.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 7**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Solucionar el desfase de tiempo de espera de PostgreSQL agregando un script de verificación.
+        * ¿Qué haré hoy? Crear el directorio de flujos de trabajo e iniciar el archivo para GitHub Actions.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Comprobar que el sistema es accesible de extremo a extremo en el navegador web local.
+        * ¿Qué haré hoy? Diseñar las suites de pruebas básicas de integración que correrán en el flujo automatizado.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 8**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Estructurar los triggers de push y pull_request dirigidos a la rama principal en el archivo YAML.
+        * ¿Qué haré hoy? Configurar un servicio efímero de base de datos relacional dentro del contenedor del runner de GitHub.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Documentar la arquitectura técnica y el mapeo de carpetas en la Wiki corporativa.
+        * ¿Qué haré hoy? Agregar los comandos de ejecución de validaciones de estilo y linters en el pipeline de CI.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 9**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Acoplar los comandos de Pytest para la ejecución de pruebas unitarias automatizadas.
+        * ¿Qué haré hoy? Establecer reglas estrictas de protección en el repositorio para impedir fusiones si el build falla.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Completar la adición de linters de código para asegurar estándares homogéneos.
+        * ¿Qué haré hoy? Provocar un fallo intencional de sintaxis en una rama alterna para validar las restricciones del pipeline.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 10**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Verificar la efectividad del bloqueo automático ante el Pull Request con fallas de sintaxis.
+        * ¿Qué haré hoy? Compilar la documentación final y liberar el incremento del Sprint de infraestructura.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Corregir el fallo provocado y certificar el paso limpio de todas las pruebas en GitHub Actions.
+        * ¿Qué haré hoy? Cerrar las actividades remanentes del backlog y preparar la sesión de demostración.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+> Estado Final del Tablero (Día 10):
+> ![Tablero Sprint 1 - Done](https://github.com/user-attachments/assets/f043ae71-f707-474f-b524-3b5a2061690a)
+> Captura que muestra las tareas ST-101, ST-102, ST-103 y ST-104 en la columna Done.
+
+---
+</details>
+
+<details>
+<summary><h1> SPRINT 2: Configuración global, seguridad y gestión inicial del catálogo </h1></summary>
+
+## 1. Información General del Sprint
+* Duración: 15 días calendario (10 días laborables de desarrollo).
+* Fecha de Inicio: 27/05/2026
+* Fecha de Fin: 09/06/2026
+* Objetivo del Sprint: Despliegue de los módulos esenciales de seguridad, dashboard corporativo y la taxonomía base de productos.
+
+---
+
+## 2. Sprint Backlog (Historias y Tareas)
+
+
+
+
+
+---
+
+## 3. Seguimiento Diario: Daily Scrum (10 Días)
+
+**Dinámica del Daily Scrum (08:30 AM):** Enfocamos las reuniones matutinas en el flujo seguro de tokens de inicio de sesión, la interceptación backend de rutas prohibidas y el desarrollo del árbol recursivo MPTT para evitar la degradación del rendimiento de la base de datos al renderizar categorías.
+
+> Vista del Backlog en GitHub Projects:
+> ![Evidencia del Backlog en GitHub](https://github.com/user-attachments/assets/7643626d-d0e3-4905-b4f2-a5ede502ddf9)
+> Captura que muestra las historias US-01, US-02 y US-03 asignadas a la columna de progreso actual.
+
+* **Día 1**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Planificación del Sprint 2 y análisis de dependencias del modelo de autenticación.
+        * ¿Qué haré hoy? Implementar el endpoint REST de autenticación y la emisión de tokens de seguridad en Django.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Modelado preliminar de la pantalla de Login y estructura de componentes reutilizables.
+        * ¿Qué haré hoy? Desarrollar el formulario de inicio de sesión capturando credenciales del usuario.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 2**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Configurar la validación de credenciales en el servidor y el retorno de errores 401.
+        * ¿Qué haré hoy? Extender el sistema de grupos de Django para soportar roles granulares de acceso.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Conectar la interfaz de Login con la API y resguardar los tokens en el almacenamiento de sesión.
+        * ¿Qué haré hoy? Configurar un interceptor HTTP global para inyectar automáticamente las cabeceras de autorización.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 3**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Crear un script de migración para inyectar los roles predeterminados en la base de datos.
+        * ¿Qué haré hoy? Programar los decoradores de control de acceso en las clases de vista de Django REST Framework.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Acoplar guards en las rutas del navegador para impedir accesos anónimos.
+        * ¿Qué haré hoy? Desarrollar la lógica de renderizado condicional en la barra de navegación según permisos de usuario.
+        * ¿Tengo algún bloqueo? Dependiendo de los endpoints de consulta de privilegios del usuario activo.
+
+* **Día 4**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Culminar las validaciones del backend para denegar peticiones no autorizadas con código 403.
+        * ¿Qué haré hoy? Diseñar un endpoint unificado que consolide las métricas globales para la pantalla principal.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Ocultar componentes visuales y botones del menú lateral según el perfil decodificado.
+        * ¿Qué haré hoy? Maquetar el layout principal del dashboard utilizando cuadrículas dinámicas responsivas.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 5**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Agrupar consultas utilizando funciones de agregación del ORM para el resumen analítico.
+        * ¿Qué haré hoy? Implementar mecanismos de caché en el controlador del dashboard para optimizar tiempos de respuesta.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Crear componentes visuales individuales en forma de tarjetas para el despliegue de indicadores.
+        * ¿Qué haré hoy? Enlazar los componentes de tarjetas con las variables devueltas por el endpoint analítico.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 6**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Probar los tiempos de respuesta del caché, manteniéndolos por debajo de los límites estipulados.
+        * ¿Qué haré hoy? Habilitar los parámetros de navegación cruzada en la respuesta JSON para guiar al frontend.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Renderizar la información real de stock, órdenes y manufactura en los widgets del dashboard.
+        * ¿Qué haré hoy? Añadir rutas de redirección dinámica al hacer clic sobre los widgets analíticos.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 7**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Finalizar las pruebas globales sobre las historias US-01 y US-02.
+        * ¿Qué haré hoy? Incorporar la biblioteca django-mptt en el backend para gestionar el árbol jerárquico de categorías.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Validar el comportamiento responsivo del dashboard en resoluciones de pantalla reducidas.
+        * ¿Qué haré hoy? Estructurar la arquitectura visual para la gestión de taxonomías en el panel de inventario.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 8**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Definir el modelo PartCategory heredando de MPTTModel y configurando claves foráneas recursivas.
+        * ¿Qué haré hoy? Programar los validadores de borrado condicional para rechazar eliminaciones de nodos con subcategorías activas.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Maquetar el formulario de creación de categorías incluyendo el selector de nodo raíz o padre.
+        * ¿Qué haré hoy? Diseñar el componente visual interactivo de árbol expandible para desplegar la jerarquía.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 9**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Escribir el serializador recursivo en el backend para empaquetar toda la jerarquía en una sola llamada.
+        * ¿Qué haré hoy? Configurar las restricciones de unicidad de nombre de categoría acotados al mismo nivel del árbol.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Conectar la interfaz de árbol con los datos jerárquicos suministrados por la API.
+        * ¿Qué haré hoy? Programar las acciones de colapsar y expandir elementos de forma dinámica en la interfaz de usuario.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 10**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Validar que los errores de restricción ProtectedError lancen códigos legibles al cliente.
+        * ¿Qué haré hoy? Ejecutar un barrido integral de pruebas de integración y documentar el incremento.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Probar el flujo de bloqueo visual al intentar eliminar nodos padre que posean dependencias activas.
+        * ¿Qué haré hoy? Consolidar el código funcional en el repositorio principal y dar por cerrado el alcance del sprint.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+> Estado Final del Tablero (Día 10):
+> ![Tablero Sprint 2 - Done](https://github.com/user-attachments/assets/798a3772-0062-4798-a046-e263dafbeee9)
+> Captura que muestra las historias de usuario de seguridad y categorías en la columna Done.
+
+---
+</details>
+
+
+
+<details>
+<summary><h1> SPRINT 3: Gestión integral del inventario físico </h1></summary>
+
+## 1. Información General del Sprint
+* Duración: 15 días calendario (10 días laborables de desarrollo).
+* Fecha de Inicio: 10/06/2026
+* Fecha de Fin: 23/06/2026
+* Objetivo del Sprint: Habilitar el catálogo de artículos, definición de parámetros técnicos, mapeo geográfico de almacenes y transacciones de control físico básico.
+
+---
+
+## 2. Sprint Backlog (Historias y Tareas)
+
+
+
+
+---
+
+## 3. Seguimiento Diario: Daily Scrum (10 Días)
+
+**Dinámica del Daily Scrum (08:30 AM):** Monitoreamos el modelado del StockItem frente a la definición abstracta de Partes, la automatización del renderizado de imágenes, la inmutabilidad de los registros de auditoría mediante Django Signals y la segregación atómica al ejecutar movimientos fragmentados de piezas.
+
+> Vista del Backlog en GitHub Projects:
+> ![Evidencia del Backlog en GitHub](https://github.com/user-attachments/assets/91daa3b3-4902-4dd7-b822-e1602aa8f0b7)
+> Captura que muestra el conjunto de historias vinculadas a la gestión física de existencias en el backlog activo.
+
+* **Día 1**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Planificación del Sprint 3 y definición de los esquemas relacionales para el inventario físico.
+        * ¿Qué haré hoy? Diseñar el modelo jerárquico StockLocation extendiendo la estructura MPTT aplicada previamente.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Definición de interfaces para el control geográfico de ubicaciones del almacén.
+        * ¿Qué haré hoy? Estructurar la vista de árbol de almacenes permitiendo anidar pasillos, estantes y contenedores.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 2**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Culminar el modelo de localizaciones e incorporar un motor backend para la exportación de etiquetas QR.
+        * ¿Qué haré hoy? Programar los métodos ORM recursivos para consolidar las sumas de existencias alojadas en subniveles.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Conectar la vista jerárquica de ubicaciones con los endpoints del servidor.
+        * ¿Qué haré hoy? Integrar botones de descarga para la obtención directa de archivos PDF con códigos QR generados.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 3**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Afinar la respuesta de generación de archivos de etiquetas QR sin impactar la memoria del servidor.
+        * ¿Qué haré hoy? Desarrollar el modelo principal de almacenamiento StockItem vinculado a Partes y Ubicaciones.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Validar las llamadas de impresión de etiquetas QR en el navegador.
+        * ¿Qué haré hoy? Diseñar el formulario de ingreso de stock permitiendo asociar partes, volúmenes y destinos físicos.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 4**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Escribir restricciones a nivel de base de datos para impedir bajo cualquier circunstancia cantidades menores a cero.
+        * ¿Qué haré hoy? Incorporar soporte técnico para campos opcionales inyectables como números de serie o de lote.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Incorporar validaciones del lado del cliente para bloquear la digitación de valores de cantidad negativos.
+        * ¿Qué haré hoy? Adaptar el formulario para habilitar dinámicamente inputs de series si el artículo lo demanda.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 5**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Asegurar los métodos transaccionales para que el contador global de partes varíe de forma consistente.
+        * ¿Qué haré hoy? Construir la API atómica encargada de las reubicaciones y transferencias de artículos entre almacenes.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Validar la inserción manual de registros sencillos de existencias desde la pantalla de almacén.
+        * ¿Qué haré hoy? Maquetar el componente modal destinado al movimiento de mercancías e insumos.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 6**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Programar el algoritmo de segregación de existencias para transferencias parciales creando nuevas instancias si se requiere.
+        * ¿Qué haré hoy? Consolidar las fusiones de lotes homólogos cuando coinciden en un mismo destino físico.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Conectar los selectores de origen y destino en el modal de movimientos del inventario.
+        * ¿Qué haré hoy? Vincular la interfaz para soportar la especificación de reubicaciones de forma fraccionada.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 7**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Garantizar la seguridad transaccional usando bloques transaction.atomic para blindar operaciones incompletas.
+        * ¿Qué haré hoy? Modelar la entidad inmutable StockItemTracking para el resguardo permanente de auditorías.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Implementar alertas informativas cuando se completa satisfactoriamente una reubicación masiva.
+        * ¿What haré hoy? Maquetar una línea de tiempo o sección de auditoría interna dentro de la ficha de existencias.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 8**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Estructurar señales post_save y pre_save de Django para interceptar escrituras físicas del inventario.
+        * ¿Qué haré hoy? Forzar que las señales extraigan de forma automatizada el usuario, la estampa de tiempo y la acción ejecutada.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Conectar la tabla histórica de auditoría con los endpoints de solo lectura provistos.
+        * ¿Qué haré hoy? Bloquear accesos visuales de edición o borrado de bitácoras basándose en privilegios del token.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 9**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Restringir a nivel de enrutador que ningún método HTTP PUT, POST o DELETE altere la bitácora inmutable.
+        * ¿Qué haré hoy? Iniciar pruebas globales cruzadas recreando fallas de comunicación a mitad de transferencias.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Validar el correcto ordenamiento cronológico de las acciones del log de trazabilidad.
+        * ¿Qué haré hoy? Probar la persistencia de datos visuales ante caídas simuladas de conexión del servidor.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 10**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Certificar que las operaciones interrumpidas ejecuten un rollback completo sin corromper índices físicos.
+        * ¿Qué haré hoy? Unificar los entregables en la rama principal y consolidar la documentación del sprint.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Verificar la actualización en tiempo real de las existencias visibles en las vistas de árbol.
+        * ¿Qué haré hoy? Apoyar en el cierre general y participar en el aseguramiento de la calidad del incremento de software.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+> Estado Final del Tablero (Día 10):
+> ![Tablero Sprint 3 - Done](https://github.com/user-attachments/assets/2ab398b5-52e4-4276-81dc-e8a2a8c9f61a)
+> Captura que exhibe las historias de ubicaciones, ingresos, movimientos y trazabilidad en estado Done.
+
+---
+</details>
+
+<details>
+<summary><h1> SPRINT 4: Gestión de proveedores y abastecimiento </h1></summary>
+
+## 1. Información General del Sprint
+* Duración: 15 días calendario (10 días laborables de desarrollo).
+* Fecha de Inicio: 24/06/2026
+* Fecha de Fin: 07/07/2026
+* Objetivo del Sprint: Integrar el ecosistema de compras, enlazando el catálogo con proveedores externos, control de cotizaciones escalonadas y recepción masiva en almacén.
+
+---
+
+## 2. Sprint Backlog (Historias y Tareas)
+
+
+
+---
+
+## 3. Seguimiento Diario: Daily Scrum (10 Días)
+
+**Dinámica del Daily Scrum (08:30 AM):** Conducimos las revisiones sobre el uso del modelo unificado de compañías, el cálculo algorítmico de costos basados en volumen (Price Breaks), el ciclo de vida rígido de los documentos de adquisición y la automatización del alta de ítems de stock al confirmar recepciones de mercadería.
+
+> Vista del Backlog en GitHub Projects:
+> ![Evidencia del Backlog en GitHub](https://github.com/user-attachments/assets/500d74b9-232d-4fd1-9642-235922026c9d)
+> Captura real del estado inicial que refleja la asignación formal de las historias del módulo comercial en la planeación del sprint.
+
+
+* **Día 1**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Planificación del Sprint 4 y diseño lógico de las entidades del módulo de compras.
+        * ¿Qué haré hoy? Extender el modelo Company incorporando la bandera Is Supplier y estructurar la tabla de contactos.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Bocetar interfaces para la gestión de directorios de proveedores y contactos corporativos.
+        * ¿Qué haré hoy? Desarrollar el formulario CRUD para la creación y manipulación de perfiles de proveedores.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 2**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Completar los controladores de empresas e inyectar cálculos estadísticos de órdenes asociadas en la respuesta.
+        * ¿Qué haré hoy? Diseñar el modelo cruzado SupplierPart para asociar códigos SKU externos con partes del catálogo central.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Acoplar los listados dinámicos de empresas proveedoras y la visualización de contactos anidados.
+        * ¿Qué haré hoy? Diseñar la sección de equivalencias de catálogos dentro de la ficha detallada de componentes.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 3**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Implementar el modelo SupplierPriceBreak para dar soporte al almacenamiento de costos escalonados por volumen.
+        * ¿Qué haré hoy? Escribir las funciones de serialización que comparan de forma tabulada cotizaciones de múltiples proveedores.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Conectar la interfaz de registro de SKUs de proveedores con los servicios backend de vinculación.
+        * ¿Qué haré hoy? Maquetar la grilla interactiva que despliega los rangos de precios de compra según las cantidades.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 4**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Validar que la API resuelva eficientemente el costo unitario correspondiente según el volumen consultado.
+        * ¿Qué haré hoy? Estructurar los modelos relacionales PurchaseOrder y PurchaseOrderLineItem para el control de adquisiciones.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Finalizar las vistas de catálogos de proveedores y validaciones de datos monetarios.
+        * ¿Qué haré hoy? Maquetar el formulario maestro-detalle destinado a la confección de nuevas órdenes de compra.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 5**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Programar restricciones de integridad para asegurar que las líneas pertenezcan estrictamente al portafolio del proveedor elegido.
+        * ¿Qué haré hoy? Implementar la máquina de estados lógicos para restringir las transiciones de documentos (Draft, Placed, Received, Canceled).
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Integrar selectores dinámicos en las líneas que filtran automáticamente las piezas válidas del proveedor.
+        * ¿Qué haré hoy? Incorporar el refresco automático de importes parciales y totales calculados dinámicamente en el cliente.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 6**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Acoplar el motor WeasyPrint para compilar vistas HTML estructuradas en documentos PDF oficiales de órdenes.
+        * ¿Qué haré hoy? Habilitar los endpoints de descarga e impresión de comprobantes de compras autorizadas.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Bloquear campos de edición en la interfaz cuando el estado del documento muta a Placed (Emitido).
+        * ¿Qué haré hoy? Añadir botones de exportación y enlace directo de previsualización de archivos PDF de la orden.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 7**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Desarrollar el endpoint específico de recepción masiva de materiales en almacén (receive_po).
+        * ¿Qué haré hoy? Programar algoritmos de verificación para contrastar las piezas arribadas contra el balance remanente de la orden.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Diseñar la interfaz de inventariado rápido para mercancías entrantes en muelle de recepción.
+        * ¿Qué haré hoy? Conectar los formularios de recepción masiva vinculando destinos físicos y cantidades reales.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 8**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Forzar que la confirmación de arribo genere de forma automática instancias StockItem en las locaciones dadas.
+        * ¿Qué haré hoy? Programar el disparador automático de cambio de estado de la orden global a Received cuando se cubre el total de líneas.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Acoplar entradas de datos para la especificación optativa de lotes o series durante desembarques.
+        * ¿Qué haré hoy? Validar alertas de interfaz si el operario ingresa volúmenes que superan el saldo pendiente de recepción.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 9**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Escribir restricciones lógicas severas para bloquear segundas recepciones sobre líneas marcadas como cerradas.
+        * ¿Qué haré hoy? Efectuar ejecuciones automatizadas de pruebas de concurrencia sobre recepciones simultáneas de un mismo ítem.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Comprobar la respuesta dinámica del sistema al procesar ingresos parciales de insumos.
+        * ¿Qué haré hoy? Ajustar componentes de renderizado de estados de orden en el historial del módulo comercial.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 10**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Certificar el incremento de stock y el registro automático de trazabilidad indexado al documento de compra de origen.
+        * ¿Qué haré hoy? Integrar todas las ramificaciones funcionales, correr suite de tests en el CI y dar por cerrado el alcance.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Validar que las órdenes completadas cambien su iconografía de estado de forma reactiva en las pantallas principales.
+        * ¿Qué haré hoy? Apoyar en la demostración general del incremento liberado para control de compras.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+> Estado Final del Tablero (Día 10):
+> ![Tablero Sprint 4 - Done](https://github.com/user-attachments/assets/891988b7-3c41-4cd3-b887-07cdd818b658)
+> Captura real del cierre de ciclo que evidencia la migración exitosa de todas las historias técnicas de aprovisionamiento a la columna Done.
+
+---
+</details>
+
+<details>
+<summary><h1> SPRINT 5: Manufactura y planificación de producción </h1></summary>
+
+## 1. Información General del Sprint
+* Duración: 15 días calendario (10 días laborables de desarrollo).
+* Fecha de Inicio: 08/07/2026
+* Fecha de Fin: 21/07/2026
+* Objetivo del Sprint: Desplegar los componentes de ingeniería de producto, listas de materiales (BOM), lanzamiento de órdenes de fabricación y reserva anticipada de recursos.
+
+---
+
+## 2. Sprint Backlog (Historias y Tareas)
+
+
+
+
+---
+
+## 3. Seguimiento Diario: Daily Scrum (10 Días)
+
+**Dinámica del Daily Scrum (08:30 AM):** Orientamos las discusiones técnicas diarias al control recursivo de estructuras acíclicas en las listas de ensambles, la verificación de viabilidad de existencias versus demandas netas y la retención lógica de ítems de stock (Allocated) para asegurar la exclusividad en líneas de ensamble.
+
+> Vista del Backlog en GitHub Projects:
+> ![Evidencia del Backlog en GitHub](https://github.com/user-attachments/assets/c410f8d8-d9d6-445f-8b93-02eb9aa4b468)
+> Captura inicial del tablero listando las historias del módulo industrial preparadas para ejecución en el backlog del equipo.
+
+* **Día 1**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Planificación del Sprint 5 y análisis funcional de algoritmos de árboles dirigidos para manufactura.
+        * ¿Qué haré hoy? Definir el modelo BomItem relacionando componentes e insumos subordinados con un artículo padre ensamble.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Diseñar prototipos de pantallas para la composición de recetas de ensambles industriales.
+        * ¿Qué haré hoy? Desarrollar el panel de edición de listas de materiales permitiendo enlistar consumos específicos por unidad.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 2**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Codificar las restricciones estructurales básicas para el modelo de listas de materiales.
+        * ¿Qué haré hoy? Programar el validador recursivo en el backend para rechazar de raíz referencias circulares infinitas en el BOM.
+        * ¿Tengo algún bloqueo? El algoritmo demanda un análisis profundo de rendimiento ante árboles masivos de materiales.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Integrar validaciones de coeficientes de consumo y unidades de medida en el panel cliente.
+        * ¿Qué haré hoy? Incorporar módulos de carga e importación directa de listas estructuradas mediante archivos CSV.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 3**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Optimizar la recursividad del validador acíclico restringiendo su ejecución al evento de guardado.
+        * ¿Qué haré hoy? Modelar la entidad central de manufactura Build para comandar órdenes de fabricación individuales.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Conectar los mecanismos de importación de listas de materiales por archivos planos y reportar errores de mapeo.
+        * ¿Qué haré hoy? Diseñar la interfaz de creación de órdenes de fabricación especificando volúmenes y fechas compromiso.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 4**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Configurar atributos clave en el modelo Build acoplando estados lógicos iniciales de tipo Pendiente.
+        * ¿Qué haré hoy? Desarrollar el endpoint analítico de viabilidad que contrasta demandas teóricas vs existencias libres reales.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Acoplar los listados principales de control de órdenes de taller vigentes.
+        * ¿Qué haré hoy? Enlazar las respuestas de viabilidad del servidor para pintar medidores gráficos de disponibilidad de recursos.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 5**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Afinar las consultas agregadas para arrojar con precisión la cantidad faltante exacta por cada componente del BOM.
+        * ¿Qué haré hoy? Modelar la entidad BuildItem para administrar el apartado preventivo de materiales reales de inventario.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Desplegar advertencias de color críticas en la interfaz si la orden carece de insumos suficientes para iniciar.
+        * ¿Qué haré hoy? Maquetar el asistente paso a paso enfocado en guiar la asignación y reserva de ítems físicos.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 6**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Escribir métodos de negocio para alterar el estado interno del stock reservado, reduciendo su disponibilidad general.
+        * ¿Qué haré hoy? Diseñar algoritmos que sugieran de forma inteligente locaciones óptimas de recolección de piezas.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Conectar las pantallas del asistente de asignación con los servicios de sugerencias del servidor.
+        * ¿Qué haré hoy? Añadir compatibilidad con flujos de captura por hardware lector para agilizar confirmaciones de loteado.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 7**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Restringir mediante lógica estricta que un mismo StockItem específico pueda ser sobre-asignado a dos órdenes paralelas.
+        * ¿Qué haré hoy? Escribir los tests unitarios enfocados en validar el bloqueo de existencias bajo escenarios de alta concurrencia.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Conectar los manejadores de eventos del escáner en los modales de reserva de taller.
+        * ¿Qué haré hoy? Pulir las vistas resumidas de órdenes detallando el porcentaje neto de materiales ya resguardados en anaquel.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 8**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Estabilizar las pruebas de concurrencia inyectando bloqueos selectivos a nivel de base de datos.
+        * ¿Qué haré hoy? Desarrollar endpoints para la liberación o cancelación de reservas de materiales devolviendo ítems a stock libre.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Probar el flujo de cancelación manual de asignaciones recuperando la disponibilidad visual.
+        * ¿Qué haré hoy? Realizar una revisión integral de la usabilidad del módulo industrial junto al equipo.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 9**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Integrar el control integral de permisos granulares para resguardar la manipulación de recetas de ingeniería.
+        * ¿Qué haré hoy? Correr verificaciones completas de integración de software dentro de contenedores limpios del ambiente local.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Subanar detalles menores de desalineación gráfica en las tablas de visualización del BOM.
+        * ¿Qué haré hoy? Validar el comportamiento del pipeline de integración de código ejecutando confirmaciones experimentales.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 10**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Validar el paso limpio de todas las comprobaciones mecánicas de calidad de software en GitHub.
+        * ¿Qué haré hoy? Firmar el incremento funcional y preparar la documentación técnica del sprint para su entrega.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Asegurar que las interfaces de planta muestren estados de reserva congruentes con los saldos relacionales.
+        * ¿Qué haré hoy? Cerrar las actividades remanentes del sprint y alistar la demostración final ante los interesados.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+> Estado Final del Tablero (Día 10):
+> ![Tablero Sprint 5 - Done](https://github.com/user-attachments/assets/281cfba0-3ef5-439a-bb82-30f658951d54)
+> Captura que sitúa las historias de listas de materiales, creación de órdenes e inmovilización de insumos en la columna Done.
+
+---
+</details>
+
+<details>
+<summary><h1> SPRINT 6: Producción final, ventas y automatización CI/CD </h1></summary>
+
+## 1. Información General del Sprint
+* Duración: 15 días calendario (10 días laborables de desarrollo).
+* Fecha de Inicio: 22/07/2026
+* Fecha de Fin: 04/08/2026
+* Objetivo del Sprint: Completar el ciclo de vida de producción, incorporar el módulo de colocación de órdenes de venta, salida y empaque de productos, y perfeccionar los pipelines avanzados de automatización DevOps.
+
+---
+
+## 2. Sprint Backlog (Historias y Tareas)
+
+
+
+
+---
+
+## 3. Seguimiento Diario: Daily Scrum (10 Días)
+
+**Dinámica del Daily Scrum (08:30 AM):** Monitoreamos las transacciones de baja e ingreso simultáneo en planta, la parametrización de múltiples direcciones comerciales por empresa compradora, el control logístico de empaques fragmentados y la automatización del empaquetado de imágenes Docker al detectar hitos estables de software.
+
+> Vista del Backlog en GitHub Projects:
+> ![Evidencia del Backlog en GitHub](https://github.com/user-attachments/assets/beaadb2f-f817-4720-9bf1-4030fb40727e)
+> Captura inicial que muestra el backlog cargado con las historias finales que concretan el flujo completo del ERP y las automatizaciones estables.
+
+* **Día 1**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Planificación del Sprint 6 y diseño transaccional para la declaración de cierres de producción.
+        * ¿Qué haré hoy? Escribir la lógica transaccional de consumo definitivo para dar de baja los componentes apartados e ingresar la pieza padre terminada.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Estructurar layouts finales de planta y vistas comerciales de despacho.
+        * ¿Qué haré hoy? Diseñar la interfaz de declaración de cierres de manufactura solicitando locaciones destino para el ensamble final.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 2**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Consolidar el commit atómico de cierre de órdenes, forzando reversiones completas si falla la creación del ítem final.
+        * ¿Qué haré hoy? Extender la reutilización del modelo de compañías adaptando filtros para catalogar registros de Clientes.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Conectar las interfaces de consumición de planta y validar el refresco de stocks en vivo.
+        * ¿Qué haré hoy? Adaptar los formularios de creación corporativa para asimilar registros calificados como clientes del ERP.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 3**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Modelar la estructura de direcciones comerciales permitiendo anexar múltiples locaciones de despacho y facturación por cliente.
+        * ¿Qué haré hoy? Modelar las entidades de transacciones comerciales de salida SalesOrder y SalesOrderLineItem.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Conectar la captura gráfica de múltiples direcciones vinculadas a fichas individuales de clientes.
+        * ¿Qué haré hoy? Diseñar el formulario maestro-detalle enfocado a la captura de cotizaciones y pedidos formales de venta.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 4**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Configurar la máquina de estados de venta y restringir el catálogo elegible a artículos previamente marcados como vendibles.
+        * ¿Qué haré hoy? Estructurar los modelos logísticos SalesOrderShipment y la tabla cruzada de reservas de envíos.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Incorporar el cálculo en tiempo real de subtotales y adición de ítems en la grilla de pedidos de venta.
+        * ¿Qué haré hoy? Maquetar el módulo de despacho logístico y preparación de cajones de embarque parciales o totales.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 5**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Programar el disparador atómico que rebaja físicamente las existencias asignadas al envío al ejecutar la acción de despacho.
+        * ¿Qué haré hoy? Programar algoritmos de cierre de pedidos de venta para cambiar estados a Shipped si las entregas cubren la demanda.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Conectar los controladores de selección de ítems específicos de inventario vinculados a guías de remisión.
+        * ¿Qué haré hoy? Acoplar los servicios backend de WeasyPrint para posibilitar descargas directas de hojas de empaque en PDF.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 6**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Asegurar que la bitácora inmutable de trazabilidad capture con precisión el destino final y el cliente del despacho.
+        * ¿Qué haré hoy? Revisar e integrar las pruebas funcionales avanzadas que simulan el ciclo de negocio completo en el entorno local.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Validar la previsualización gráfica estable de los PDFs de hojas de empaque en la interfaz web.
+        * ¿Qué haré hoy? Apoyar en la unificación y estabilización general de la interfaz de usuario en todas sus pestañas.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 7**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Finalizar el cierre de todas las historias de negocio del sprint en el backend y pasar a control DevOps.
+        * ¿Qué haré hoy? Expandir los flujos de GitHub Actions agregando ejecuciones intensivas de pruebas de integración ante cualquier merge formal.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Completar pruebas cruzadas de usabilidad sobre navegadores web alternos resolviendo inconsistencias tipográficas.
+        * ¿Qué haré hoy? Colaborar en el ajuste de validaciones estáticas de interfaz acopladas en los workflows de CI.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 8**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Garantizar el reporte pormenorizado de éxitos o fallas de compilación directo en la pestaña Actions de GitHub.
+        * ¿Qué haré hoy? Escribir las directrices del workflow de entrega continua para compilar automáticamente imágenes de Docker.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Validar que todas las llamadas asíncronas de red manejen adecuadamente los estados de carga visual de cara al cliente.
+        * ¿Qué haré hoy? Documentar exhaustivamente las guías operativas finales dentro del espacio Wiki del proyecto.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 9**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Configurar credenciales y accesos en el repositorio para posibilitar el envío de contenedores terminados a un registro seguro.
+        * ¿Qué haré hoy? Restringir la automatización de empaquetado de imágenes Docker para que actúe únicamente ante fusiones estables validadas sobre main.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Culminar la redacción de instructivos operativos detallando flujos de planta y canales de venta.
+        * ¿Qué haré hoy? Efectuar auditorías finales sobre la consistencia de las traducciones gráficas de la aplicación.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+* **Día 10**
+    * Sincronización del Equipo:
+    * Desarrollador Backend:
+        * ¿Qué hice ayer? Certificar la exitosa publicación automatizada de la imagen Docker en ambientes remotos tras pasar la suite completa de pruebas.
+        * ¿Qué haré hoy? Consolidar las marcas de cierre en el repositorio, congelar versiones y dar por finalizada la simulación del proyecto.
+        * ¿Tengo algún bloqueo? Ninguno.
+    * Desarrollador Frontend:
+        * ¿Qué hice ayer? Comprobar que los entornos levantados desde la imagen Docker recién generada repliquen con total exactitud las funcionalidades deseadas.
+        * ¿Qué haré hoy? Participar activamente en la sesión final de demostración integral de cierre de operaciones ágiles.
+        * ¿Tengo algún bloqueo? Ninguno.
+
+> Estado Final del Tablero (Día 10):
+> ![Tablero Sprint 6 - Done](https://github.com/user-attachments/assets/22e7474a-1595-4c20-b6eb-227e1e835a85)
+> Captura final que sitúa la totalidad de historias del ERP y de infraestructura DevOps en la columna definitiva Done.
+
+---
+</details>
