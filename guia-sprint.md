@@ -231,7 +231,7 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 
 ---
 
-# 🏃‍♂️ SPRINT 5: [Nombre del Sprint]
+# 🏃‍♂️ SPRINT 5
 
 ## 📋 1. Información General del Sprint
 *   **Duración:** 15 días calendario (10 días laborables de desarrollo).
@@ -255,26 +255,8 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 | **ST-504** | Modelo BOM y Validación de Ciclos (DAG) | 8 horas | Grande | - Crear modelo BomItem<br>- Validación de grafos acíclicos<br>- Prevenir referencias circulares<br>- UI tabla BOM en frontend |
 | **ST-505** | Importación y Exportación de BOM en CSV | 6 horas | Mediano | - Endpoint export CSV<br>- Endpoint import CSV<br>- Transacción atómica<br>- Integrar validador ST-504<br>- UI carga/descarga archivos |
 
-> 📷 **Vista del Backlog en GitHub Projects:**
-> ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
-> *Captura que muestra el mapeo de Historias de Usuario y Tareas Técnicas dentro del proyecto.*
-
 ---
 
-## 🎯 2. Sprint Backlog (Historias y Tareas)
-
-A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
-
-| ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
-| :--- | :--- | :--- | :--- | :--- |
-| **ST-X01** | [Título de la Tarea Técnica vinculada] | X horas | Mediano | <ul><li>Tarea técnica backend</li><li>Tarea técnica frontend</li></ul> |
-| **ST-X02** | [Título de la Tarea Técnica vinculada] | X horas | Pequeño | <ul><li>Diseñar componente UI</li><li>Escribir pruebas unitarias</li></ul> |
-
-> 📷 **Vista del Backlog en GitHub Projects:**
-> ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
-> *Captura que muestra el mapeo de Historias de Usuario y Tareas Técnicas dentro del proyecto.*
-
----
 
 ## 🔄 3. Seguimiento Diario: Daily Scrum (10 Días)
 
