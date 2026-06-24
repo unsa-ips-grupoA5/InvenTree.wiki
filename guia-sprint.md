@@ -231,19 +231,33 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 
 ---
 
-## 🧠 5. Sprint Retrospective (Retrospectiva)
-
-Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora continua:
-
-* * *
-
 # 🏃‍♂️ SPRINT 5: [Nombre del Sprint]
 
 ## 📋 1. Información General del Sprint
 *   **Duración:** 15 días calendario (10 días laborables de desarrollo).
-*   **Fecha de Inicio:** DD/MM/2026  
-*   **Fecha de Fin:** DD/MM/2026
-*   **Objetivo del Sprint:** [Ejemplo: Configuración global, seguridad de accesos y estructura base del catálogo]
+*   **Fecha de Inicio:** 08/07/2026  
+*   **Fecha de Fin:** 21/07/2026
+*   **Objetivo del Sprint:** Manufactura y planificación de producción
+
+---
+
+## 🎯 2. Sprint Backlog (Historias y Tareas)
+
+A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
+
+## 🎯 2. Sprint Backlog (Historias y Tareas)
+
+| ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
+|---|---|---|---|---|
+| **ST-501** | Modelos Base y Máquina de Estados para Órdenes de Compra | 10 horas | Grande | - Definir modelo PurchaseOrder<br>- Crear PurchaseOrderLineItem<br>- Calcular precios por SupplierPriceBreak<br>- Implementar máquina de estados<br>- Crear API CRUD de órdenes |
+| **ST-502** | Generación de PDF de Órdenes de Compra | 6 horas | Mediano | - Integrar WeasyPrint<br>- Diseñar plantilla HTML<br>- Crear endpoint PDF<br>- Botón en frontend |
+| **ST-503** | Recepción Masiva de Stock desde Purchase Order | 8 horas | Grande | - Crear endpoint receive_po<br>- Validar cantidades recibidas<br>- Transacción atómica<br>- Actualizar StockItem<br>- Actualizar estado PO<br>- Registrar StockItemTracking |
+| **ST-504** | Modelo BOM y Validación de Ciclos (DAG) | 8 horas | Grande | - Crear modelo BomItem<br>- Validación de grafos acíclicos<br>- Prevenir referencias circulares<br>- UI tabla BOM en frontend |
+| **ST-505** | Importación y Exportación de BOM en CSV | 6 horas | Mediano | - Endpoint export CSV<br>- Endpoint import CSV<br>- Transacción atómica<br>- Integrar validador ST-504<br>- UI carga/descarga archivos |
+
+> 📷 **Vista del Backlog en GitHub Projects:**
+> ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
+> *Captura que muestra el mapeo de Historias de Usuario y Tareas Técnicas dentro del proyecto.*
 
 ---
 
