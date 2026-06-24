@@ -22,7 +22,7 @@
 
 **Dinámica del Daily Scrum (08:30 AM):** Enfocamos las reuniones matutinas en reportar el progreso sobre la lectura de la documentación oficial, el aislamiento de dependencias locales, la creación del archivo de variables de entorno .env y la solución de errores de emparejamiento de puertos al levantar la base de datos PostgreSQL y Django mediante Docker.
 
-- **Día 1**
+* **Día 1**
     * Sincronización del Equipo:
     * Desarrollador Backend:
         * ¿Qué hice ayer? Planificación del Sprint y asignación de tareas en GitHub Projects.
@@ -133,7 +133,7 @@
         * ¿Tengo algún bloqueo? Ninguno.
 
 > Estado Final del Tablero (Día 10):
-> ![Tablero Sprint 1 - Done](ruta_imagen_fin_sprint1.jpg)
+> ![Tablero Sprint 1 - Done](https://github.com/user-attachments/assets/f043ae71-f707-474f-b524-3b5a2061690a)
 > Captura que muestra las tareas ST-101, ST-102, ST-103 y ST-104 en la columna Done.
 
 ---
