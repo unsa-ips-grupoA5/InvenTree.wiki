@@ -99,7 +99,7 @@ Agosto 2026
 <summary><h1> SPRINT 1: Preparación de infraestructura, despliegue local y configuración DevOps </h1></summary>
 
 ## 1. Información General del Sprint
-*   **Duración:** 14 días calendario (10 días laborables de desarrollo).
+*   **Duración:** 15 días calendario (10 días laborables de desarrollo).
 *   **Fecha de Inicio:** 13/04/2026  
 *   **Fecha de Fin:** 26/04/2026
 *   **Objetivo del Sprint:** Preparación de infraestructura, despliegue local y configuración DevOps
