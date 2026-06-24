@@ -10,7 +10,6 @@
 | ST-102 | Configurar PostgreSQL y ejecutar migraciones iniciales |
 | ST-103 | Configurar Docker y Docker Compose |
 | ST-104 | Configurar GitHub Actions para CI/CD |
-| ST-105 | Elaborar documentacion arquitectonica del sistema |
 
 ### Entregables
 
