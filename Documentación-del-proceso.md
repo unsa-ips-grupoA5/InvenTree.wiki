@@ -284,7 +284,7 @@ El equipo de desarrollo se reunió para analizar la dinámica de trabajo interna
 * **Curva de Aprendizaje con Docker/Django MPTT:** Algunos desarrolladores experimentaron contratiempos menores instalando dependencias nativas del sistema operativo antes de transicionar por completo a los contenedores Docker.
 * **Subestimación del Tiempo en Redes de Docker:** La configuración inicial de los puentes de red y volúmenes persistentes en Docker Compose tomó un par de horas más de lo proyectado originalmente.
 
-### 🛠️ Plan de Acción / Compromisos de Mejora para el Próximo Sprint
+### Plan de Acción / Compromisos de Mejora para el Próximo Sprint
 
 | Categoría | Acción / Compromiso Específico | Responsable | Seguimiento |
 | :--- | :--- | :--- | :--- |
@@ -445,6 +445,54 @@ El equipo de desarrollo se reunió para analizar la dinámica de trabajo interna
 > Captura que muestra las historias de usuario de seguridad y categorías en la columna Done.
 
 ---
+
+## 4. Sprint Review (Revisión del Sprint)
+
+La reunión de Sprint Review se llevó a cabo al finalizar la iteración para evaluar los avances frente al Objetivo del Sprint, enfocándose en la capa de seguridad, la visualización de datos y el pilar taxonómico del sistema.
+
+### Logros y Entregables Demostrados
+* **Seguridad y Persistencia de Sesión:** Se validó el flujo completo de inicio de sesión seguro en el cliente React. El token se almacena en el almacenamiento local y se adjunta de forma automática en todas las cabeceras HTTP mediante interceptores de Axios.
+* **Control de Acceso Granular:** Se demostró el aislamiento de perfiles mediante la creación de grupos (Administrador, Compras, Producción). La interfaz reacciona ocultando dinámicamente secciones del menú según los permisos asignados por Django.
+* **Métricas Operativas en Dashboard:** Se presentó el Dashboard inicial en React con tarjetas informativas interactivas que consumen endpoints optimizados mediante agregaciones del ORM y almacenamiento en caché.
+* **Taxonomía Jerárquica del Catálogo:** Se expuso de forma interactiva la estructura jerárquica infinita de categorías de partes a través de un árbol visual (TreeView), impidiendo con éxito eliminaciones accidentales gracias a las restricciones `ProtectedError`.
+
+### Estado de los Elementos del Backlog
+
+| ID Elemento | Título de la Tarea | Estado Scrum | Resultado de la Revisión |
+| :--- | :--- | :--- | :--- |
+| **ST-201** | Implementación de inicio de sesión y gestión de tokens | **Done** | **Aceptado:** Autenticación fluida y tokenización de endpoints completada. |
+| **ST-202** | Configuración de roles y validación de permisos granulares | **Done** | **Aceptado:** Los permisos del backend bloquean llamadas API y controlan la UI. |
+| **ST-203** | Desarrollo y optimización de widgets para el Dashboard | **Done** | **Aceptado:** Componentes UI maquetados y optimizados con caché. |
+| **ST-204** | Implementación de modelo jerárquico (MPTT) para Categorías | **Done** | **Aceptado:** Estructura en árbol funcional y serialización recursiva validada. |
+
+* **Métricas de Cumplimiento:** 100% de las tareas planificadas fueron completadas con éxito, consolidando las bases de seguridad e inventario antes de iniciar el procesamiento físico de partes en el Sprint 3.
+
+---
+
+## 5. Sprint Retrospective (Retrospectiva del Sprint)
+
+El equipo de desarrollo analizó la velocidad de entrega, los contratiempos con la lógica de árboles recursivos y la sincronización de la seguridad entre el backend y frontend.
+
+### 🟢 ¿Qué salió bien durante el Sprint?
+* **Robustez en los Permisos:** El uso de las directivas nativas de `DjangoModelPermissions` agilizó la lógica de control de accesos en la API sin necesidad de escribir código personalizado repetitivo.
+* **Sincronización API-UI:** Los interceptores automatizados de Axios evitaron tener que gestionar manualmente las cabeceras en cada componente, reduciendo errores en el código del frontend.
+* **Estructura del Código:** El desacoplamiento de los widgets del Dashboard permitió trabajar de forma paralela en la interfaz mientras se afinaban las consultas ORM.
+
+### 🔴 ¿Qué problemas surgieron y qué no salió tan bien?
+* **Complejidad con Serializadores Recursivos:** La serialización del árbol MPTT en Django REST Framework generó un cuello de botella de diseño que requirió pruebas exhaustivas para evitar consultas circulares.
+* **Pruebas de Roles Manuales:** Validar visualmente el comportamiento de la UI para tres roles diferentes de forma simultánea consumió más tiempo del planificado en la fase de control de calidad.
+
+### Plan de Acción / Compromisos de Mejora para el Próximo Sprint
+
+| Categoría | Acción / Compromiso Específico | Responsable | Seguimiento |
+| :--- | :--- | :--- | :--- |
+| **Técnico** | Utilizar fixtures o scripts automáticos de inicialización de base de datos para simular usuarios de prueba con diferentes roles rápidamente. | Backend / QA | Sprint 3 |
+| **Proceso** | Diseñar la estructura de los endpoints anidados con antelación a fin de agilizar las tareas que utilicen datos con relaciones de herencia o árboles (como en el caso de las Ubicaciones). | Arquitecto / Frontend | Sprint Planning 3 |
+| **Calidad** | Implementar pruebas unitarias básicas para los serializadores recursivos antes de conectarlos a la capa visual del cliente. | Equipo Backend | Sprint 3 |
+
+---
+
+
 </details>
 
 
@@ -597,6 +645,53 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 > Captura que exhibe las historias de ubicaciones, ingresos, movimientos y trazabilidad en estado Done.
 
 ---
+
+## 4. Sprint Review (Revisión del Sprint)
+
+La reunión de Sprint Review se llevó a cabo al finalizar la iteración para evaluar los avances frente al Objetivo del Sprint, centrándose en la habilitación del catálogo maestro, la especificación de atributos dinámicos, el mapeo de almacenes y el control de inventario físico.
+
+### Logros y Entregables Demostrados
+* **Catálogo Maestro Informatizado:** Se validó el funcionamiento del CRUD de Partes, demostrando que el sistema procesa correctamente las banderas operativas y realiza el redimensionamiento automático de imágenes en el servidor.
+* **Flexibilidad en Fichas Técnicas:** Se expuso el sistema dinámico de clave-valor para parámetros, permitiendo añadir especificaciones personalizadas a las piezas y realizar búsquedas filtradas complejas sin alterar la base de datos.
+* **Control de Almacén Geográfico y QR:** Se mostró el árbol de ubicaciones recursivo (MPTT) en la UI y se validó la descarga asíncrona de documentos PDF con códigos QR únicos listos para etiquetado físico.
+* **Trazabilidad y Lógica Transaccional:** Se comprobó el ingreso manual de `StockItems` con soporte para lotes y números de serie, verificando que los validadores bloquean cantidades negativas y recalculan instantáneamente los saldos globales de la parte afectada.
+
+### Estado de los Elementos del Backlog
+
+| ID Elemento | Título de la Tarea | Estado Scrum | Resultado de la Revisión |
+| :--- | :--- | :--- | :--- |
+| **ST-301** | Implementación de Modelo, Serializador y Formulario de Registro de Partes | **Done** | **Aceptado:** CRUD completo y vista por pestañas en React totalmente operativa. |
+| **ST-302** | Configuración de Plantillas y Gestión de Parámetros Técnicos de Partes | **Done** | **Aceptado:** API anidada funcional y esquema de parámetros dinámicos validado. |
+| **ST-303** | Estructuración del Árbol de Ubicaciones (Stock Locations) y Generación de QR | **Done** | **Aceptado:** Navegación en árbol fluida y generación correcta de PDFs con QR. |
+| **ST-304** | Registro e Ingreso de Nuevo Stock (Stock Items) | **Done** | **Aceptado:** Backend transaccional bloquea inconsistencias y actualiza los totales. |
+
+* **Métricas de Cumplimiento:** 100% de los elementos del Sprint Backlog fueron completados y validados con éxito. El **Objetivo del Sprint** se ha alcanzado plenamente, dejando el núcleo del control de existencias físicas listo para producción.
+
+---
+
+## 5. Sprint Retrospective (Retrospectiva del Sprint)
+
+El equipo de desarrollo se reunió para inspeccionar los procesos internos de trabajo, analizar la gestión de datos binarios (imágenes/PDFs) y plantear mejoras continuas para el flujo de desarrollo del proyecto.
+
+### 🟢 ¿Qué salió bien durante el Sprint?
+* **Paralelismo Eficiente:** Diseñar con antelación el contrato de la API anidada para parámetros permitió que Frontend y Backend avanzaran en paralelo sin bloquearse mutuamente.
+* **Modularidad del Frontend:** La maquetación de la vista de detalles de partes utilizando una arquitectura basada en pestañas independientes facilitó la organización y legibilidad del código en React.
+* **Calidad del Incremento:** La inclusión de validadores estrictos en el backend previno la inyección de datos corruptos (como stocks negativos) directamente desde las pruebas iniciales.
+
+### 🔴 ¿Qué problemas surgieron y qué no salió tan bien?
+* **Procesamiento de Archivos e Imágenes:** Configurar correctamente el almacenamiento de medios (`MEDIA_ROOT`) en los entornos contenerizados de Docker generó problemas temporales de permisos de escritura que retrasaron la tarea ST-301.
+* **Rendimiento en Consultas Recursivas:** El cálculo en tiempo real de los saldos consolidados a través del árbol de ubicaciones MPTT mostró una ligera degradación del rendimiento al simular un gran volumen de datos, requiriendo optimización de queries.
+
+### Plan de Acción / Compromisos de Mejora para el Próximo Sprint
+
+| Categoría | Acción / Compromiso Específico | Responsable | Seguimiento |
+| :--- | :--- | :--- | :--- |
+| **Técnico** | Estandarizar la configuración de volúmenes compartidos en Docker Compose para cualquier módulo futuro que involucre carga de archivos persistentes. | DevOps / Backend | Sprint 4 |
+| **Calidad** | Implementar pruebas de integración automatizadas para simular transacciones de inventario concurrentes y asegurar la atomicidad de la base de datos. | Equipo QA | Sprint 4 |
+| **Optimización** | Aplicar técnicas de selección dirigida (`select_related` y `prefetch_related`) en el ORM de Django para acelerar las consultas jerárquicas complejas. | Equipo Backend | Daily Scrum |
+
+---
+
 </details>
 
 <details>
@@ -748,6 +843,54 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 > Captura real del cierre de ciclo que evidencia la migración exitosa de todas las historias técnicas de aprovisionamiento a la columna Done.
 
 ---
+
+## 4. Sprint Review (Revisión del Sprint)
+
+La reunión de Sprint Review se llevó a cabo al finalizar la iteración para evaluar los incrementos del producto frente al Objetivo del Sprint, enfocándose en la integración de la lógica transaccional de inventario, la trazabilidad automatizada y la cimentación del ecosistema de proveedores externos y abastecimiento.
+
+### Logros y Entregables Demostrados
+* **Transacciones de Almacén Robustas:** Se validó con éxito el motor de transferencias en lote mediante operaciones atómicas en el backend. El sistema procesa de forma segura divisiones de stock (Splits) ante traslados parciales y consolida de forma automática lotes idénticos en destino (Fusión).
+* **Control Visual de Movimientos:** Se presentó la interfaz interactiva en React que habilita selecciones masivas a través de casillas de verificación, abriendo un modal dinámico con buscador de localizaciones físicas y adaptabilidad de cantidades en tiempo real.
+* **Auditoría Automatizada Inalterable:** Se demostró la activación del registro cronológico mediante señales de Django (`post_save`). El sistema intercepta cualquier manipulación física sobre los artículos, captura el usuario operante y expone el historial en una pestaña dedicada.
+* **Maestro de Proveedores y Precios Escalonados:** Se expuso el módulo CRUD de Empresas y Contactos anidados, enlazado directamente a las partes internas a través de SKUs de compra y matrices relacionales de quiebres de precios en función al volumen de abastecimiento.
+
+### Estado de los Elementos del Backlog
+
+| ID Elemento | Título de la Tarea | Estado Scrum | Resultado de la Revisión |
+| :--- | :--- | :--- | :--- |
+| **ST-401** | Desarrollo de transacciones atómicas para transferencias y divisiones | **Done** | **Aceptado:** Lógica atómica implementada; evita corrupción ante fallos de red. |
+| **ST-402** | Modal de Transferencias e Interfaz de Movimientos en Lote | **Done** | **Aceptado:** Flujo visual intuitivo; llamadas Axios integradas sin bloqueos. |
+| **ST-403** | Implementación de Señales para Automatizar el Historial | **Done** | **Aceptado:** Tracking automatizado en el backend expuesto nítidamente en la UI. |
+| **ST-404** | Desarrollo del Módulo de Empresas (CRUD de Proveedores) | **Done** | **Aceptado:** Interfaz de perfiles de proveedores y contactos aprobada. |
+| **ST-405** | Vinculación de Partes con SKUs y Precios de Proveedores | **Done** | **Aceptado:** Estructura de quiebre de precios escalonada funcional y responsive. |
+
+* **Métricas de Cumplimiento:** 100% de los elementos del Sprint Backlog fueron completados y validados formalmente. El **Objetivo del Sprint** se ha consolidado en su totalidad, habilitando las bases transaccionales para compras y flujos de cadena de suministro complejos.
+
+---
+
+## 5. Sprint Retrospective (Retrospectiva del Sprint)
+
+El equipo de desarrollo inspeccionó colectivamente los procesos de desarrollo interno, la manipulación de flujos de datos complejos asíncronos y los mecanismos de comunicación durante el Sprint 4.
+
+### 🟢 ¿Qué salió bien durante el Sprint?
+* **Seguridad Transaccional Inmejorable:** El uso del decorador `@transaction.atomic` garantizó una consistencia absoluta del inventario, evitando registros huérfanos durante las fases de pruebas rigurosas de división y fusión de lotes.
+* **Automatización Desacoplada:** El uso de Django Signals facilitó que el historial de auditoría (`StockItemTracking`) se registre de forma pasiva e independiente, liberando a los controladores de la API de esa carga lógica.
+* **Fluidez del UX en Lote:** El uso de componentes controlados y states limpios en React permitió que la selección de múltiples filas y el cálculo del modal transaccional respondieran instantáneamente en el navegador.
+
+### 🔴 ¿Qué problemas surgieron y qué no salió tan bien?
+* **Pérdida de Contexto de Usuario en Señales:** Dado que las señales de Django (`post_save`) operan a nivel de modelo de base de datos y no tienen acceso nativo al objeto `request` de HTTP, asociar el usuario logueado al log de auditoría requirió la implementación de un middleware utilitario de hilos (thread-local), extendiendo el tiempo de la tarea ST-403.
+* **Modelado Concurrente de Precios:** Estructurar las restricciones lógicas para evitar solapamientos en los rangos mínimos de precios escalonados de proveedores generó debates técnicos complejos que dilataron el cierre de la arquitectura de la base de datos.
+
+### Plan de Acción / Compromisos de Mejora para el Próximo Sprint
+
+| Categoría | Acción / Compromiso Específico | Responsable | Seguimiento |
+| :--- | :--- | :--- | :--- |
+| **Arquitectura** | Documentar el middleware de contexto de usuario en la Wiki para que cualquier otra señal futura que requiera auditoría técnica use el mismo estándar reutilizable. | Líder Backend | Sprint 5 |
+| **Proceso** | Realizar sesiones de preventa técnica de base de datos (Pre-planning de 15 min) antes de estructurar modelos complejos con restricciones matemáticas (como lógica de costos o finanzas). | Todo el Equipo | Sprint Planning 5 |
+| **Testing** | Automatizar pruebas unitarias de estrés simulando concurrencia extrema en los endpoints de transferencias de stock para asegurar que no ocurran interbloqueos (*deadlocks*). | Equipo QA | Sprint 5 |
+
+---
+
 </details>
 
 <details>
@@ -900,6 +1043,55 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 > Captura que sitúa las historias de listas de materiales, creación de órdenes e inmovilización de insumos en la columna Done.
 
 ---
+
+## 4. Sprint Review (Revisión del Sprint)
+
+La reunión de Sprint Review se llevó a cabo al finalizar la iteración para evaluar los incrementos del producto frente al Objetivo del Sprint, enfocándose en el despliegue de las reglas de ingeniería de producto, el motor transaccional de abastecimiento por órdenes de compra y los algoritmos de validación estructural para listas de materiales (BOM).
+
+### Logros y Entregables Demostrados
+* **Ciclo de Compras Controlado:** Se validó la máquina de estados estricta en el modelo `PurchaseOrder`, demostrando que el backend restringe transiciones ilógicas y calcula automáticamente los precios unitarios basándose en las reglas escalonadas del proveedor.
+* **Reportabilidad de Abastecimiento:** Se integró el motor de exportación a PDF para las órdenes de compra, permitiendo a los usuarios emitir de forma asíncrona y con un solo clic documentos formales con validez fiscal y sumatorias consolidadas desde la UI.
+* **Recepción Automatizada en Almacén:** Se demostró el endpoint masivo de recepción, el cual valida saldos pendientes de órdenes, genera automáticamente registros de tipo `StockItem` en una transacción atómica y enlaza el origen de la mercancía con el historial de trazabilidad.
+* **Ingeniería de Producto y Listas de Materiales (BOM):** Se expuso la interfaz interactiva de composición de ensambles y el algoritmo de grafos acíclicos directos (DAG), garantizando que el sistema bloquee en tiempo real cualquier intento de generar referencias circulares.
+* **Interoperabilidad Masiva:** Se validó la carga y descarga de estructuras BOM mediante archivos CSV, ejecutando las validaciones lógicas del sistema en bloque y asegurando la atomicidad completa del proceso de importación.
+
+### Estado de los Elementos del Backlog
+
+| ID Elemento | Título de la Tarea | Estado Scrum | Resultado de la Revisión |
+| :--- | :--- | :--- | :--- |
+| **ST-501** | Modelos Base y Máquina de Estados para Órdenes de Compra | **Done** | **Aceptado:** Restricciones de transición y cálculo escalonado validados. |
+| **ST-502** | Integración de Motor de Plantillas y Exportación de PO a PDF | **Done** | **Aceptado:** Descarga de reportes en PDF funcional con diseño responsive. |
+| **ST-503** | Endpoint para Recepción Masiva y Transacciones desde PO | **Done** | **Aceptado:** Transacción en bloque exitosa; actualiza estados y tracking. |
+| **ST-504** | Definición de BOM y Algoritmo Validador de Referencias Circulares | **Done** | **Aceptado:** Algoritmo de detección de grafos recursivos bloquea colisiones. |
+| **ST-505** | Importación y Exportación de BOMs mediante Archivos CSV | **Done** | **Aceptado:** Carga masiva atómica y parseo de IPN validados por completo. |
+
+* **Métricas de Cumplimiento:** 100% de las tareas comprometidas fueron finalizadas con éxito, alcanzando el **Objetivo del Sprint** y consolidando el núcleo de planificación y compras requerido por el ERP de manufactura.
+
+---
+
+## 5. Sprint Retrospective (Retrospectiva del Sprint)
+
+El equipo de desarrollo analizó los flujos matemáticos y algorítmicos implementados durante el Sprint 5, identificando prácticas exitosas y oportunidades de mejora en el proceso de desarrollo.
+
+### 🟢 ¿Qué salió bien durante el Sprint?
+* **Prevención de Errores Críticos de Datos:** El algoritmo validador de grafos circulares evitó con éxito la corrupción de las dependencias lógicas del catálogo de partes durante las fases iniciales de pruebas de ingeniería.
+* **Centralización de Reglas de Negocio:** Incrustar el cálculo automático de quiebres de precios directamente en el flujo de líneas de la orden de compra simplificó significativamente la manipulación del estado en el cliente React.
+* **Consistencia Operativa:** El procesamiento de recepciones masivas envuelto en entornos atómicos evitó desfases entre las cantidades registradas en el almacén físico y los estados de los documentos comerciales.
+
+### 🔴 ¿Qué problemas surgieron y qué no salió tan bien?
+* **Sobrecarga Computacional en Árboles Profundos:** El algoritmo de inspección recursiva de grafos (`DAG`) para verificar ciclos en la BOM incrementó la latencia de respuesta en registros con más de 5 niveles de anidamiento, lo que exigirá una optimización de la lógica del árbol en el corto plazo.
+* **Parseo de Formatos en la Importación CSV:** La validación de tipos de datos y caracteres especiales durante la lectura masiva de archivos planos generó excepciones de codificación inesperadas que ralentizaron el cierre de la tarea ST-505.
+
+### Plan de Acción / Compromisos de Mejora para el Próximo Sprint
+
+| Categoría | Acción / Compromiso Específico | Responsable | Seguimiento |
+| :--- | :--- | :--- | :--- |
+| **Optimización** | Refactorizar el algoritmo validador de grafos para almacenar en caché de sesión las jerarquías de partes ya inspeccionadas, reduciendo la cantidad de llamadas recursivas. | Líder Backend | Sprint 6 |
+| **Proceso** | Proveer y documentar en la wiki una plantilla CSV estándar oficial de importación para los usuarios de pruebas, minimizando errores de formateo externos. | Product Owner / QA | Sprint 6 |
+| **Calidad** | Incrementar las pruebas automatizadas agregando archivos CSV corruptos e intencionalmente mal estructurados para blindar la resiliencia del parser del servidor. | Equipo Backend | Sprint 6 |
+
+---
+
 </details>
 
 <details>
@@ -1052,4 +1244,54 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 > Captura final que sitúa la totalidad de historias del ERP y de infraestructura DevOps en la columna definitiva Done.
 
 ---
+
+## 4. Sprint Review (Revisión del Sprint)
+
+La reunión de Sprint Review se llevó a cabo al finalizar la iteración para evaluar los incrementos finales del producto frente al Objetivo del Sprint, enfocándose en el cierre del ciclo de vida de producción (manufactura), la integración del módulo de órdenes de venta, los despachos físicos y el empaquetado de productos terminados.
+
+### Logros y Entregables Demostrados
+* **Análisis Automático de Viabilidad:** Se validó el algoritmo de grafos y viabilidad de fabricación (`/feasibility/`), demostrando que el backend calcula al instante la cantidad neta de insumos requeridos en base a la BOM y los contrasta con el inventario real para alertar sobre faltantes críticos.
+* **Reserva Física Asistida (Allocate):** Se expuso la lógica del modelo `BuildItem` y el asistente visual (Wizard) en React que sugiere la extracción de insumos siguiendo la regla de rotación industrial FIFO, restando el stock lógico disponible sin alterar físicamente la estantería de origen hasta el cierre de la orden.
+* **Cierre Atómico de Manufactura:** Se demostró la finalización transaccional de órdenes de fabricación. El sistema consume de forma definitiva los insumos reservados, da de alta automáticamente el nuevo producto terminado en su ubicación final y escribe las filas de auditoría en `StockItemTracking`.
+* **Módulo de Ventas y Despachos (Sales Orders):** Se presentó la interfaz completa para gestionar clientes, direcciones múltiples de envío y líneas de venta (`SalesOrderLineItem`), restringiendo la inserción a ítems explícitamente vendibles.
+* **Logística de Salida y Packing Slip:** Se validó el endpoint de envíos masivos parciales o totales y la exportación asíncrona a formato PDF de la Lista de Empaque (`Packing Slip`), actualizando de forma automática el estado de la orden a "Shipped" al satisfacer la demanda.
+
+### Estado de los Elementos del Backlog
+
+| ID Elemento | Título de la Tarea | Estado Scrum | Resultado de la Revisión |
+| :--- | :--- | :--- | :--- |
+| **ST-601** | Modelo de Órdenes de Fabricación y Endpoint de Viabilidad | **Done** | **Aceptado:** Algoritmo calcula déficits e insumos exactos correctamente. |
+| **ST-602** | Interfaz de Detalle de Producción y Alertas de Faltantes | **Done** | **Aceptado:** Barra de progreso y enlaces de reabastecimiento funcionales. |
+| **ST-603** | Modelo BuildItem y Wizard para la Reserva Física de Stock | **Done** | **Aceptado:** Flujo estructurado basado en FIFO y simulación de lector aprobados. |
+| **ST-604** | Procesamiento de Cierre de Fabricación y Trazabilidad | **Done** | **Aceptado:** Ejecución atómica destruye insumos y da de alta el ensamble final. |
+| **ST-605** | Módulo de Clientes e Interfaz para Órdenes de Venta (SO) | **Done** | **Aceptado:** Validación del flag `is_salable` y cálculo de subtotales correctos. |
+| **ST-606** | Gestión de Envíos, Despacho y Exportación de Packing Slip | **Done** | **Aceptado:** Emisión de PDFs de empaque y reducción irreversible de existencias. |
+
+* **Métricas de Cumplimiento:** 100% de los elementos comprometidos para este cierre de ciclo fueron completados y validados formalmente. El **Objetivo del Sprint** se cumplió con éxito, dejando cerrado el flujo integral del ERP (Compras, Inventario, Manufactura y Ventas).
+
+---
+
+## 5. Sprint Retrospective (Retrospectiva del Sprint)
+
+El equipo de desarrollo se reunió en la sesión de cierre para inspeccionar las interacciones del equipo, la complejidad técnica de los flujos de salida y consolidar los aprendizajes del ciclo de vida del proyecto.
+
+### 🟢 ¿Qué salió bien durante el Sprint?
+* **Simulación Hardware Exitosa:** La integración del buscador por strings para simular la lectura de códigos de barras (pistolas lectoras) funcionó de manera fluida y añade alto valor de usabilidad al almacén.
+* **Modularidad en Modelos de Empresa:** Reutilizar el modelo unificado `Company` mediante banderas lógicas booleanas (`is_supplier` / `is_customer`) ahorró una cantidad considerable de código en el backend y simplificó las migraciones.
+* **Robustez del UX en Procesos Complejos:** El uso de un asistente por pasos (Wizard) para la reserva física redujo drásticamente el margen de error humano en las operaciones de planta de la interfaz gráfica.
+
+### 🔴 ¿Qué problemas surgieron y qué no salió tan bien?
+* **Sincronización del Estado Global de Disponibilidad:** La lógica para restar el stock reservado de la visualización global antes de consumirlo definitivamente generó colisiones de renderizado en React que requirieron la refactorización de los selectores de estado.
+* **Complejidad en Envíos Parciales:** Manejar múltiples entregas (`SalesOrderShipment`) vinculadas a una misma orden de venta incrementó la complejidad de las consultas en el backend para validar el estado de cierre final ("Shipped").
+
+### Plan de Acción / Compromisos de Mejora para el Próximo Sprint (Mantenimiento / Fase Post-Lanzamiento)
+
+| Categoría | Acción / Compromiso Específico | Responsable | Seguimiento |
+| :--- | :--- | :--- | :--- |
+| **Rendimiento** | Implementar índices compuestos en la base de datos sobre las llaves foráneas de `BuildItem` y `SalesOrderAllocation` para acelerar las transacciones bajo alta carga masiva. | Equipo Backend | Post-Sprint |
+| **Automatización** | Configurar en el pipeline de GitHub Actions una suite de pruebas de regresión enfocada exclusivamente en los endpoints que usan `@transaction.atomic`. | DevOps / QA | Próxima Iteración |
+| **Frontend** | Modularizar el componente de tablas con checkboxes de selección masiva en un custom hook reutilizable para futuros módulos del sistema. | Equipo Frontend | Refactorización |
+
+---
+
 </details>
