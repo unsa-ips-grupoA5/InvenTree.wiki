@@ -298,15 +298,17 @@
 ## 2. Sprint Backlog (Historias y Tareas)
 
 
-> Vista del Backlog en GitHub Projects:
-> ![Evidencia del Backlog en GitHub](ruta_imagen_inicio_sprint3.jpg)
-> Captura que muestra el conjunto de historias vinculadas a la gestión física de existencias en el backlog activo.
+
 
 ---
 
 ## 3. Seguimiento Diario: Daily Scrum (10 Días)
 
 **Dinámica del Daily Scrum (08:30 AM):** Monitoreamos el modelado del StockItem frente a la definición abstracta de Partes, la automatización del renderizado de imágenes, la inmutabilidad de los registros de auditoría mediante Django Signals y la segregación atómica al ejecutar movimientos fragmentados de piezas.
+
+> Vista del Backlog en GitHub Projects:
+> ![Evidencia del Backlog en GitHub](https://github.com/user-attachments/assets/91daa3b3-4902-4dd7-b822-e1602aa8f0b7)
+> Captura que muestra el conjunto de historias vinculadas a la gestión física de existencias en el backlog activo.
 
 * **Día 1**
     * Sincronización del Equipo:
@@ -419,7 +421,7 @@
         * ¿Tengo algún bloqueo? Ninguno.
 
 > Estado Final del Tablero (Día 10):
-> ![Tablero Sprint 3 - Done](ruta_imagen_fin_sprint3.jpg)
+> ![Tablero Sprint 3 - Done](https://github.com/user-attachments/assets/2ab398b5-52e4-4276-81dc-e8a2a8c9f61a)
 > Captura que exhibe las historias de ubicaciones, ingresos, movimientos y trazabilidad en estado Done.
 
 ---
