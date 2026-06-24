@@ -141,7 +141,6 @@
 ---
 
 
----
 
 # SPRINT 2: Configuración global, seguridad y gestión inicial del catálogo
 
