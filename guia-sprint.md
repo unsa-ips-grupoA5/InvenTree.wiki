@@ -1,4 +1,4 @@
-## 🏃‍♂️ SPRINT 1: [Nombre del Sprint]
+# 🏃‍♂️ SPRINT 1: [Nombre del Sprint]
 
 ## 📋 1. Información General del Sprint
 *   **Duración:** 15 días calendario (10 días laborables de desarrollo).
