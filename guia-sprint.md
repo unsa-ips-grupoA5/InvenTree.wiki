@@ -14,7 +14,6 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 
 | ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
 | :--- | :--- | :--- | :--- | :--- |
-| **US-0X** | [Título de la Historia de Usuario] | X Story Points | Grande | <ul><li>Subtarea de negocio 1</li><li>Subtarea de negocio 2</li></ul> |
 | **ST-X01** | [Título de la Tarea Técnica vinculada] | X horas | Mediano | <ul><li>Tarea técnica backend</li><li>Tarea técnica frontend</li></ul> |
 | **ST-X02** | [Título de la Tarea Técnica vinculada] | X horas | Pequeño | <ul><li>Diseñar componente UI</li><li>Escribir pruebas unitarias</li></ul> |
 
