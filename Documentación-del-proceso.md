@@ -19,7 +19,7 @@ Adaptamos el framework Scrum estrictamente a nuestro contexto estudiantil, respe
 * **Developers (Equipo de Desarrollo):** 
   > * Desarrollador 1: [Jhon Deyvis Cuyo Ccapa] - Frontend
   > * Desarrollador 2: [Diego Sebastian Santa Cruz Villa] - Backend
-  > * Desarrollador 3: [Wilber Jesus Guerra Pilco] - Tester
+  > * Desarrollador 3: [Wilber Jesus Guerra Pilco] - Tester <br>
   > Somos los responsables de construir el Incremento. Tomamos las Historias de Usuario, las desglosamos en tareas técnicas, configuramos los entornos, escribimos los tests y aseguramos la integración continua.
 
 
