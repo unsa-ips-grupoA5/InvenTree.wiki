@@ -20,11 +20,6 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 | **ST-104** | [Análisis arquitectónico y documentación de API y React] | 3 horas | Pequeño | - Analizar el registro de URLs raíz del backend para identificar la versión y base de la API REST (/api/v1/...).<br>- Documentar en la Wiki del proyecto la estructura de los ModelSerializers utilizados en Django REST Framework.<br>- Identificar y documentar el punto de entrada y enrutamiento del frontend en React (react-router-dom).<br>- Generar un pequeño diagrama o lista de directrices técnicas para los desarrolladores. |
 
 
-
-> 📷 **Vista del Backlog en GitHub Projects:**
-> ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
-> *Captura que muestra el mapeo de Historias de Usuario y Tareas Técnicas dentro del proyecto.*
-
 ---
 
 ## 🔄 3. Seguimiento Diario: Daily Scrum (10 Días)
@@ -125,10 +120,6 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 | **ST-203** | [Desarrollo y optimización de widgets para el Dashboard] | 5 horas |  Mediano  | - Crear una vista de API específica para el dashboard que recupere métricas (usando métodos como Count() o aggregate() de Django ORM).<br>- Optimizar la consulta agregando caché (@method_decorator(cache_page)) si los cálculos de agregación resultan pesados.<br>- Maquetar la interfaz del dashboard en React utilizando tarjetas (Cards) estilizadas para mostrar los números retornados por la API.<br>- Añadir redirección (Links de react-router-dom) en cada widget para navegar a las listas detalladas. |
 | **ST-204** | [Implementación de modelo jerárquico (MPTT) para Categorías] | 8 horas |  Largo | - Instalar e integrar la librería django-mptt.<br>- Crear el modelo PartCategory heredando de MPTTModel, configurando el campo parent como ForeignKey a sí mismo (recursivo).<br>- Definir el comportamiento en cascada estricto (utilizando ProtectedError) para impedir borrado de categorías con subcategorías activas.<br>- Crear un serializador recursivo en DRF que permita devolver la estructura de árbol completa o los descendientes de un nodo en una sola petición.<br>- Implementar el componente visual de árbol (Tree View interactivo expandible) en la interfaz gráfica. |
 
-
-> 📷 **Vista del Backlog en GitHub Projects:**
-> ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
-> *Captura que muestra el mapeo de Historias de Usuario y Tareas Técnicas dentro del proyecto.*
 
 ---
 
