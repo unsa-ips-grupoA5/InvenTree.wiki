@@ -1,4 +1,4 @@
-# 🏃‍♂️ SPRINT 1: [Nombre del Sprint]
+# 🏃‍♂️ SPRINT 1
 
 ## 📋 1. Información General del Sprint
 *   **Duración:** 15 días calendario (10 días laborables de desarrollo).
@@ -100,7 +100,7 @@ Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora con
 
 * * *
 
-# 🏃‍♂️ SPRINT 2: [Nombre del Sprint]
+# 🏃‍♂️ SPRINT 2
 
 ## 📋 1. Información General del Sprint
 *   **Duración:** 15 días calendario (10 días laborables de desarrollo).
