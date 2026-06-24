@@ -231,9 +231,9 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 
 ---
 
-# 🏃‍♂️ SPRINT 5
+#  SPRINT 5
 
-## 📋 1. Información General del Sprint
+##  1. Información General del Sprint
 *   **Duración:** 15 días calendario (10 días laborables de desarrollo).
 *   **Fecha de Inicio:** 08/07/2026  
 *   **Fecha de Fin:** 21/07/2026
@@ -241,7 +241,7 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 
 ---
 
-## 🎯 2. Sprint Backlog (Historias y Tareas)
+##  2. Sprint Backlog (Historias y Tareas)
 
 A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
 
@@ -256,29 +256,29 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 ---
 
 
-## 🔄 3. Seguimiento Diario: Daily Scrum (10 Días)
+##  3. Seguimiento Diario: Daily Scrum (10 Días)
 
 *Nota: Al ser un sprint de 15 días con fines académicos/simulación, se excluyen los fines de semana, documentando los 10 días hábiles de stand-ups.*
 
 
 ---
 
-## 👀 4. Sprint Review (Revisión)
+##  4. Sprint Review (Revisión)
 *   **Resultados:** Se lograron completar exitosamente las Historias de Usuario planificadas para este ciclo. El incremento de software cumple con la definición de terminado (DoD).
 *   **Entregable Demostrado:** [Ejemplo: Panel inicial operativo con simulación de métricas e inicio de sesión seguro].
 *   **Feedback del Product Owner / Stakeholders:** Funcionalidad aprobada. Se sugiere priorizar mejoras visuales menores en el próximo ciclo.
 
 ---
 
-## 🧠 5. Sprint Retrospective (Retrospectiva)
+##  5. Sprint Retrospective (Retrospectiva)
 
 Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora continua:
 
 * * *
 
-# 🏃‍♂️ SPRINT 6:
+#  SPRINT 6:
 
-## 📋 1. Información General del Sprint
+##  1. Información General del Sprint
 *   **Duración:** 15 días calendario (10 días laborables de desarrollo).
 *   **Fecha de Inicio:** 22/07/2026  
 *   **Fecha de Fin:** 04/08/2026
@@ -286,7 +286,7 @@ Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora con
 
 ---
 
-## 🎯 2. Sprint Backlog (Historias y Tareas)
+##  2. Sprint Backlog (Historias y Tareas)
 
 A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
 
@@ -301,21 +301,21 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 
 ---
 
-## 🔄 3. Seguimiento Diario: Daily Scrum (10 Días)
+##  3. Seguimiento Diario: Daily Scrum (10 Días)
 
 *Nota: Al ser un sprint de 15 días con fines académicos/simulación, se excluyen los fines de semana, documentando los 10 días hábiles de stand-ups.*
 
 
 ---
 
-## 👀 4. Sprint Review (Revisión)
+##  4. Sprint Review (Revisión)
 *   **Resultados:** Se lograron completar exitosamente las Historias de Usuario planificadas para este ciclo. El incremento de software cumple con la definición de terminado (DoD).
 *   **Entregable Demostrado:** [Ejemplo: Panel inicial operativo con simulación de métricas e inicio de sesión seguro].
 *   **Feedback del Product Owner / Stakeholders:** Funcionalidad aprobada. Se sugiere priorizar mejoras visuales menores en el próximo ciclo.
 
 ---
 
-## 🧠 5. Sprint Retrospective (Retrospectiva)
+##  5. Sprint Retrospective (Retrospectiva)
 
 Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora continua:
 
