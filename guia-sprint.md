@@ -12,11 +12,11 @@
 
 A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
 
-| ID Elemento | Tipo | Descripción / Título | Estimación | Estado Final |
+| ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
 | :--- | :--- | :--- | :--- | :--- |
-| **US-0X** | `User Story` | [Título de la Historia de Usuario] | X Story Points | Completado |
-| **ST-X01** | `Task` | [Título de la Tarea Técnica vinculada] | X horas | Completado |
-| **ST-X02** | `Task` | [Título de la Tarea Técnica vinculada] | X horas | Completado |
+| **US-0X** | [Título de la Historia de Usuario] | X Story Points | Grande | <ul><li>Subtarea de negocio 1</li><li>Subtarea de negocio 2</li></ul> |
+| **ST-X01** | [Título de la Tarea Técnica vinculada] | X horas | Mediano | <ul><li>Tarea técnica backend</li><li>Tarea técnica frontend</li></ul> |
+| **ST-X02** | [Título de la Tarea Técnica vinculada] | X horas | Pequeño | <ul><li>Diseñar componente UI</li><li>Escribir pruebas unitarias</li></ul> |
 
 > 📷 **Vista del Backlog en GitHub Projects:**
 > ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
