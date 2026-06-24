@@ -107,10 +107,10 @@ Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora con
 # 🏃‍♂️ SPRINT 2
 
 ## 📋 1. Información General del Sprint
-*   **Duración:** 15 días calendario (10 días laborables de desarrollo).
-*   **Fecha de Inicio:** DD/MM/2026  
-*   **Fecha de Fin:** DD/MM/2026
-*   **Objetivo del Sprint:** [Ejemplo: Configuración global, seguridad de accesos y estructura base del catálogo]
+*   **Duración:** 14 días calendario (10 días laborables de desarrollo).
+*   **Fecha de Inicio:** 27/04/2026  
+*   **Fecha de Fin:** 09/05/2026
+*   **Objetivo del Sprint:** Configuración global, seguridad y gestión inicial del catálogo
 
 ---
 
