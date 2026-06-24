@@ -13,7 +13,7 @@
 
 
 > Vista del Backlog en GitHub Projects:
-> ![Evidencia del Backlog en GitHub](ruta_imagen_inicio_sprint1.jpg)
+> ![Evidencia del Backlog en GitHub](https://github.com/user-attachments/assets/80a72e96-4032-4004-b3b3-78df76af5db9)
 > Captura inicial que muestra las tareas de infraestructura técnica en la columna Sprint Backlog.
 
 ---
