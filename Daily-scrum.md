@@ -156,15 +156,17 @@
 
 
 
-> Vista del Backlog en GitHub Projects:
-> ![Evidencia del Backlog en GitHub](ruta_imagen_inicio_sprint2.jpg)
-> Captura que muestra las historias US-01, US-02 y US-03 asignadas a la columna de progreso actual.
+
 
 ---
 
 ## 3. Seguimiento Diario: Daily Scrum (10 Días)
 
 **Dinámica del Daily Scrum (08:30 AM):** Enfocamos las reuniones matutinas en el flujo seguro de tokens de inicio de sesión, la interceptación backend de rutas prohibidas y el desarrollo del árbol recursivo MPTT para evitar la degradación del rendimiento de la base de datos al renderizar categorías.
+
+> Vista del Backlog en GitHub Projects:
+> ![Evidencia del Backlog en GitHub](https://github.com/user-attachments/assets/7643626d-d0e3-4905-b4f2-a5ede502ddf9)
+> Captura que muestra las historias US-01, US-02 y US-03 asignadas a la columna de progreso actual.
 
 * **Día 1**
     * Sincronización del Equipo:
@@ -277,14 +279,11 @@
         * ¿Tengo algún bloqueo? Ninguno.
 
 > Estado Final del Tablero (Día 10):
-> ![Tablero Sprint 2 - Done](ruta_imagen_fin_sprint2.jpg)
+> ![Tablero Sprint 2 - Done](https://github.com/user-attachments/assets/798a3772-0062-4798-a046-e263dafbeee9)
 > Captura que muestra las historias de usuario de seguridad y categorías en la columna Done.
 
 ---
 
-
----
----
 
 # SPRINT 3: Gestión integral del inventario físico
 
