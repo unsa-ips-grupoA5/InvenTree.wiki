@@ -1,4 +1,5 @@
-# SPRINT 1: Preparación de infraestructura, despliegue local y configuración DevOps
+<details>
+<summary># SPRINT 1: Preparación de infraestructura, despliegue local y configuración DevOps</summary>
 
 ## 1. Información General del Sprint
 * Duración: 15 días calendario (10 días laborables de desarrollo).
@@ -139,7 +140,7 @@
 > Captura que muestra las tareas ST-101, ST-102, ST-103 y ST-104 en la columna Done.
 
 ---
-
+</details>
 
 
 # SPRINT 2: Configuración global, seguridad y gestión inicial del catálogo
