@@ -89,7 +89,7 @@ Julio 2026
 
 Agosto 2026
 └── Cierre y Presentación Final
-´´´ 
+```
 
 ---
 
