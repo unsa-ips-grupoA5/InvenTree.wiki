@@ -1,0 +1,100 @@
+# 🏃‍♂️ SPRINT X: [Nombre del Sprint]
+
+## 📋 1. Información General del Sprint
+*   **Duración:** 15 días calendario (10 días laborables de desarrollo).
+*   **Fecha de Inicio:** DD/MM/2026  
+*   **Fecha de Fin:** DD/MM/2026
+*   **Objetivo del Sprint:** [Ejemplo: Configuración global, seguridad de accesos y estructura base del catálogo]
+
+---
+
+## 🎯 2. Sprint Backlog (Historias y Tareas)
+
+A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
+
+| ID Elemento | Tipo | Descripción / Título | Estimación | Estado Final |
+| :--- | :--- | :--- | :--- | :--- |
+| **US-0X** | `User Story` | [Título de la Historia de Usuario] | X Story Points | Completado |
+| **ST-X01** | `Task` | [Título de la Tarea Técnica vinculada] | X horas | Completado |
+| **ST-X02** | `Task` | [Título de la Tarea Técnica vinculada] | X horas | Completado |
+
+> 📷 **Vista del Backlog en GitHub Projects:**
+> ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
+> *Captura que muestra el mapeo de Historias de Usuario y Tareas Técnicas dentro del proyecto.*
+
+---
+
+## 🔄 3. Seguimiento Diario: Daily Scrum (10 Días)
+
+*Nota: Al ser un sprint de 15 días con fines académicos/simulación, se excluyen los fines de semana, documentando los 10 días hábiles de stand-ups.*
+
+### 📅 Día 1: [Fecha]
+*   **Evidencia de Tablero:** ![Tablero Día 1](ruta_imagen_tablero_dia1.jpg)
+*   **Sincronización del Equipo:**
+    *   **Desarrollador Backend:**
+        *   🗣️ *¿Qué hice ayer?* Planificación del Sprint y asignación de tareas en GitHub.
+        *   🗣️ *¿Qué haré hoy?* Iniciar con la tarea ST-X01 en el backend.
+        *   ⚠️ *¿Tengo algún bloqueo?* Ninguno.
+    *   **Desarrollador Frontend:**
+        *   🗣️ *¿Qué hice ayer?* Planificación inicial de la interfaz.
+        *   🗣️ *¿Qué haré hoy?* Crear la estructura de carpetas base.
+        *   ⚠️ *¿Tengo algún bloqueo?* Ninguno.
+
+### 📅 Día 2: [Fecha]
+*   **Evidencia de Tablero:** ![Tablero Día 2](ruta_imagen_tablero_dia2.jpg)
+*   **Sincronización del Equipo:**
+    *   **Desarrollador Backend:** ... *(Responder las 3 preguntas)*
+    *   **Desarrollador Frontend:** ...
+
+### 📅 Día 3: [Fecha]
+*   **Evidencia de Tablero:** ...
+*   **Sincronización del Equipo:** ...
+
+### 📅 Día 4: [Fecha]
+*   **Evidencia de Tablero:** ...
+*   **Sincronización del Equipo:** ...
+
+### 📅 Día 5: [Fecha]
+*   **Evidencia de Tablero:** ...
+*   **Sincronización del Equipo:** ...
+
+### 📅 Día 6: [Fecha]
+*   **Evidencia de Tablero:** ...
+*   **Sincronización del Equipo:** ...
+
+### 📅 Día 7: [Fecha]
+*   **Evidencia de Tablero:** ...
+*   **Sincronización del Equipo:** ...
+
+### 📅 Día 8: [Fecha]
+*   **Evidencia de Tablero:** ...
+*   **Sincronización del Equipo:** ...
+
+### 📅 Día 9: [Fecha]
+*   **Evidencia de Tablero:** ...
+*   **Sincronización del Equipo:** ...
+
+### 📅 Día 10: [Fecha]
+*   **Evidencia de Tablero:** ![Tablero Final](ruta_a_tu_imagen_o_referencia_a_imagen_5e34a6.jpg)
+*   **Sincronización del Equipo:**
+    *   **Desarrollador Backend:**
+        *   🗣️ *¿Qué hice ayer?* Finalizar los Pull Requests de las últimas tareas técnicas y pasar a revisión.
+        *   🗣️ *¿Qué haré hoy?* Desplegar en el entorno de pruebas para la Review.
+        *   ⚠️ *¿Tengo algún bloqueo?* Ninguno.
+    *   **Desarrollador Frontend:**
+        *   🗣️ *¿Qué hice ayer?* Pruebas de integración del frontend con los endpoints integrados.
+        *   🗣️ *¿Qué haré hoy?* Apoyar en la preparación del entregable final.
+        *   ⚠️ *¿Tengo algún bloqueo?* Ninguno.
+
+---
+
+## 👀 4. Sprint Review (Revisión)
+*   **Resultados:** Se lograron completar exitosamente las Historias de Usuario planificadas para este ciclo. El incremento de software cumple con la definición de terminado (DoD).
+*   **Entregable Demostrado:** [Ejemplo: Panel inicial operativo con simulación de métricas e inicio de sesión seguro].
+*   **Feedback del Product Owner / Stakeholders:** Funcionalidad aprobada. Se sugiere priorizar mejoras visuales menores en el próximo ciclo.
+
+---
+
+## 🧠 5. Sprint Retrospective (Retrospectiva)
+
+Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora continua:
