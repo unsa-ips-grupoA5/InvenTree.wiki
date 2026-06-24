@@ -10,12 +10,7 @@
 
 ## 2. Sprint Backlog (Historias y Tareas)
 
-| ID Elemento | Tipo | Descripción / Título | Estimación | Estado Final |
-| :--- | :--- | :--- | :--- | :--- |
-| ST-101 | Task | Fork del repositorio oficial de InvenTree | 4 horas | Completado |
-| ST-102 | Task | Configuración de PostgreSQL local | 6 horas | Completado |
-| ST-103 | Task | Despliegue con Docker y Docker Compose | 6 horas | Completado |
-| ST-104 | Task | Configuración de GitHub Actions base | 5 horas | Completado |
+
 
 > Vista del Backlog en GitHub Projects:
 > ![Evidencia del Backlog en GitHub](ruta_imagen_inicio_sprint1.jpg)
@@ -143,15 +138,7 @@
 
 ---
 
-## 4. Sprint Review (Revisión)
-* Resultados: Se despliega con éxito el entorno base. Los contenedores de Docker corren estables y el pipeline automatiza las revisiones de código de forma obligatoria.
-* Entregable Demostrado: Repositorio forkeado, archivo docker-compose operativo y flujo de GitHub Actions bloqueando modificaciones erróneas.
 
-## 5. Sprint Retrospective (Retrospectiva)
-* Qué salió bien: Se logra un entorno homogéneo rápido gracias a Docker Compose, reduciendo variaciones entre computadores de desarrollo.
-* Qué se puede mejorar: La integración inicial de la base de datos en el servidor de pruebas de GitHub Actions toma más tiempo del estimado por configuraciones de red internas.
-
----
 ---
 
 # SPRINT 2: Configuración global, seguridad y gestión inicial del catálogo
@@ -166,11 +153,7 @@
 
 ## 2. Sprint Backlog (Historias y Tareas)
 
-| ID Elemento | Tipo | Descripción / Título | Estimación | Estado Final |
-| :--- | :--- | :--- | :--- | :--- |
-| US-01 | User Story | Visualización del dashboard principal | 3 Story Points | Completado |
-| US-02 | User Story | Gestión de roles y permisos de usuarios | 5 Story Points | Completado |
-| US-03 | User Story | Crear jerarquía de categorías de partes | 5 Story Points | Completado |
+
 
 > Vista del Backlog en GitHub Projects:
 > ![Evidencia del Backlog en GitHub](ruta_imagen_inicio_sprint2.jpg)
@@ -298,13 +281,6 @@
 
 ---
 
-## 4. Sprint Review (Revisión)
-* Resultados: Se integran con éxito las mecánicas de seguridad y roles jerárquicos. El dashboard interactúa en tiempo real y la taxonomía de categorías opera eficientemente sin sobrecargar las consultas SQL.
-* Entregable Demostrado: Sistema de login seguro con tokens, ocultamiento automático de módulos restringidos y árbol de categorías con validación anti-borrado.
-
-## 5. Sprint Retrospective (Retrospectiva)
-* Qué salió bien: El uso de django-mptt agilizó enormemente la construcción estructural del árbol jerárquico de categorías.
-* Qué se puede mejorar: La lógica de serialización recursiva del frontend requirió ajustes adicionales de rendimiento para evitar renderizados dobles de nodos.
 
 ---
 ---
@@ -321,12 +297,6 @@
 
 ## 2. Sprint Backlog (Historias y Tareas)
 
-| ID Elemento | Tipo | Descripción / Título | Estimación | Estado Final |
-| :--- | :--- | :--- | :--- | :--- |
-| US-04 | User Story | Definir ubicaciones jerárquicas de almacén | 5 Story Points | Completado |
-| US-05 | User Story | Registro e ingreso manual de stock | 5 Story Points | Completado |
-| US-06 | User Story | Transferencia de stock entre ubicaciones | 8 Story Points | Completado |
-| US-07 | User Story | Trazabilidad e historial de movimientos | 3 Story Points | Completado |
 
 > Vista del Backlog en GitHub Projects:
 > ![Evidencia del Backlog en GitHub](ruta_imagen_inicio_sprint3.jpg)
@@ -454,13 +424,6 @@
 
 ---
 
-## 4. Sprint Review (Revisión)
-* Resultados: El sistema gestiona eficazmente la distribución física de los almacenes. Los ingresos y movimientos parciales operan de forma atómica y las bitácoras inmutables capturan con precisión toda manipulación de stock.
-* Entregable Demostrado: Árbol interactivo de localizaciones con QR, transacciones de transferencia seguras y logs inalterables de auditoría de existencias.
-
-## 5. Sprint Retrospective (Retrospectiva)
-* Qué salió bien: Las señales automáticas de Django blindaron el registro de auditoría, eliminando la necesidad de escribir llamadas manuales de log en cada controlador.
-* Qué se puede mejorar: La gestión transaccional de divisiones parciales de stock aumentó la complejidad del backend, requiriendo un refactor de pruebas unitarias.
 
 ---
 ---
@@ -477,12 +440,6 @@
 
 ## 2. Sprint Backlog (Historias y Tareas)
 
-| ID Elemento | Tipo | Descripción / Título | Estimación | Estado Final |
-| :--- | :--- | :--- | :--- | :--- |
-| US-08 | User Story | Registro y gestión de empresas proveedoras | 3 Story Points | Completado |
-| US-09 | User Story | Catálogo de partes y vinculación de SKUs de proveedor | 5 Story Points | Completado |
-| US-10 | User Story | Creación y emisión de órdenes de compra | 8 Story Points | Completado |
-| US-11 | User Story | Recepción automatizada de órdenes de compra | 8 Story Points | Completado |
 
 > Vista del Backlog en GitHub Projects:
 > ![Evidencia del Backlog en GitHub](image_5e3460.jpg)
@@ -610,13 +567,6 @@
 
 ---
 
-## 4. Sprint Review (Revisión)
-* Resultados: Se consolida con éxito la cadena de suministros. El sistema asocia catálogos externos, emite documentos formales de adquisición en formato PDF y automatiza las recepciones de inventario sin intervención manual redundante.
-* Entregable Demostrado: Directorio de proveedores, cotizaciones escalonadas vinculadas, exportador de órdenes de compra a PDF y módulo de recepción masiva en muelle con alta automática de stock.
-
-## 5. Sprint Retrospective (Retrospectiva)
-* Qué salió bien: Se logró un flujo maestro-detalle robusto que calcula costos unitarios exactos en tiempo real basándose en los rangos de volumen contratados.
-* Qué se puede mejorar: La máquina de estados de las órdenes requirió una capa de validación adicional para resguardar la consistencia cuando se cancelan recepciones parciales en curso.
 
 ---
 ---
@@ -633,11 +583,6 @@
 
 ## 2. Sprint Backlog (Historias y Tareas)
 
-| ID Elemento | Tipo | Descripción / Título | Estimación | Estado Final |
-| :--- | :--- | :--- | :--- | :--- |
-| US-12 | User Story | Definición de listas de materiales (BOM) | 8 Story Points | Completado |
-| US-13 | User Story | Creación de órdenes de fabricación (Build Orders) | 5 Story Points | Completado |
-| US-14 | User Story | Asignación y reserva de stock para producción | 8 Story Points | Completado |
 
 > Vista del Backlog en GitHub Projects:
 > ![Evidencia del Backlog en GitHub](ruta_imagen_inicio_sprint5.jpg)
@@ -765,13 +710,6 @@
 
 ---
 
-## 4. Sprint Review (Revisión)
-* Resultados: Se despliega exitosamente el núcleo de manufactura. El sistema modela recetas complejas previniendo bucles infinitos, evalúa con precisión déficits de componentes y permite apartar inventario de forma segura aislándolo de colisiones operativas.
-* Entregable Demostrado: Módulo de ingeniería BOM con importador CSV, generador de órdenes de fabricación con analizador automático de stock y asistente de reserva física por escaneo de etiquetas.
-
-## 5. Sprint Retrospective (Retrospectiva)
-* Qué salió bien: El algoritmo de verificación acíclica de materiales previno con éxito fallos lógicos graves al estructurar recetas anidadas de producción.
-* Qué se puede mejorar: La lógica de reserva en lote requirió bloqueos de registros a nivel de base de datos para impedir que operarios paralelos apartaran el mismo lote disponible.
 
 ---
 ---
@@ -788,14 +726,6 @@
 
 ## 2. Sprint Backlog (Historias y Tareas)
 
-| ID Elemento | Tipo | Descripción / Título | Estimación | Estado Final |
-| :--- | :--- | :--- | :--- | :--- |
-| US-15 | User Story | Cierre de fabricación y consumo de materiales | 5 Story Points | Completado |
-| US-16 | User Story | Registro y gestión de perfiles de clientes | 2 Story Points | Completado |
-| US-17 | User Story | Creación y control de órdenes de venta | 5 Story Points | Completado |
-| US-18 | User Story | Despacho logístico y rebaja automática de existencias | 8 Story Points | Completado |
-| US-19 | User Story | Ejecución automatizada continua de pruebas avanzadas | 5 Story Points | Completado |
-| US-20 | User Story | Construcción y publicación automática de imágenes Docker | 5 Story Points | Completado |
 
 > Vista del Backlog en GitHub Projects:
 > ![Evidencia del Backlog en GitHub](ruta_imagen_inicio_sprint6.jpg)
@@ -922,11 +852,3 @@
 > Captura final que sitúa la totalidad de historias del ERP y de infraestructura DevOps en la columna definitiva Done.
 
 ---
-
-## 4. Sprint Review (Revisión)
-* Resultados: Se concreta exitosamente el alcance final del ERP de extremo a extremo. El módulo de manufactura consume materiales de forma atómica, las ventas rebajan los stocks coordinadamente con despachos logísticos parciales y la infraestructura DevOps automatiza las pruebas masivas y la entrega de imágenes en contenedores listos para uso productivo.
-* Entregable Demostrado: Ciclo cerrado de fabricación y ventas, generador automático de hojas de remisión PDF, suite avanzada de tests CI activa y publicación automatizada de artefactos en el registro de contenedores Docker.
-
-## 5. Sprint Retrospective (Retrospectiva)
-* Qué salió bien: Se logró un flujo empresarial cohesionado e integrado, respaldado por un riguroso pipeline automatizado que valida la estabilidad y empaqueta el software de manera consistente.
-* Qué se puede mejorar: La orquestación simultánea de transacciones comerciales y mecánicas industriales elevó la carga cognitiva inicial del equipo de desarrollo, demandando sesiones más exhaustivas de revisión de arquitectura.
