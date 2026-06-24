@@ -427,8 +427,6 @@
 ---
 
 
----
----
 
 # SPRINT 4: Gestión de proveedores y abastecimiento
 
@@ -443,15 +441,17 @@
 ## 2. Sprint Backlog (Historias y Tareas)
 
 
-> Vista del Backlog en GitHub Projects:
-> ![Evidencia del Backlog en GitHub](image_5e3460.jpg)
-> Captura real del estado inicial que refleja la asignación formal de las historias del módulo comercial en la planeación del sprint.
 
 ---
 
 ## 3. Seguimiento Diario: Daily Scrum (10 Días)
 
 **Dinámica del Daily Scrum (08:30 AM):** Conducimos las revisiones sobre el uso del modelo unificado de compañías, el cálculo algorítmico de costos basados en volumen (Price Breaks), el ciclo de vida rígido de los documentos de adquisición y la automatización del alta de ítems de stock al confirmar recepciones de mercadería.
+
+> Vista del Backlog en GitHub Projects:
+> ![Evidencia del Backlog en GitHub](https://github.com/user-attachments/assets/500d74b9-232d-4fd1-9642-235922026c9d)
+> Captura real del estado inicial que refleja la asignación formal de las historias del módulo comercial en la planeación del sprint.
+
 
 * **Día 1**
     * Sincronización del Equipo:
@@ -564,14 +564,11 @@
         * ¿Tengo algún bloqueo? Ninguno.
 
 > Estado Final del Tablero (Día 10):
-> ![Tablero Sprint 4 - Done](image_5e34a6.jpg)
+> ![Tablero Sprint 4 - Done](https://github.com/user-attachments/assets/891988b7-3c41-4cd3-b887-07cdd818b658)
 > Captura real del cierre de ciclo que evidencia la migración exitosa de todas las historias técnicas de aprovisionamiento a la columna Done.
 
 ---
 
-
----
----
 
 # SPRINT 5: Manufactura y planificación de producción
 
@@ -586,15 +583,17 @@
 ## 2. Sprint Backlog (Historias y Tareas)
 
 
-> Vista del Backlog en GitHub Projects:
-> ![Evidencia del Backlog en GitHub](ruta_imagen_inicio_sprint5.jpg)
-> Captura inicial del tablero listando las historias del módulo industrial preparadas para ejecución en el backlog del equipo.
+
 
 ---
 
 ## 3. Seguimiento Diario: Daily Scrum (10 Días)
 
 **Dinámica del Daily Scrum (08:30 AM):** Orientamos las discusiones técnicas diarias al control recursivo de estructuras acíclicas en las listas de ensambles, la verificación de viabilidad de existencias versus demandas netas y la retención lógica de ítems de stock (Allocated) para asegurar la exclusividad en líneas de ensamble.
+
+> Vista del Backlog en GitHub Projects:
+> ![Evidencia del Backlog en GitHub](https://github.com/user-attachments/assets/c410f8d8-d9d6-445f-8b93-02eb9aa4b468)
+> Captura inicial del tablero listando las historias del módulo industrial preparadas para ejecución en el backlog del equipo.
 
 * **Día 1**
     * Sincronización del Equipo:
@@ -707,14 +706,12 @@
         * ¿Tengo algún bloqueo? Ninguno.
 
 > Estado Final del Tablero (Día 10):
-> ![Tablero Sprint 5 - Done](ruta_imagen_fin_sprint5.jpg)
+> ![Tablero Sprint 5 - Done](https://github.com/user-attachments/assets/281cfba0-3ef5-439a-bb82-30f658951d54)
 > Captura que sitúa las historias de listas de materiales, creación de órdenes e inmovilización de insumos en la columna Done.
 
 ---
 
 
----
----
 
 # SPRINT 6: Producción final, ventas y automatización CI/CD
 
@@ -729,15 +726,17 @@
 ## 2. Sprint Backlog (Historias y Tareas)
 
 
-> Vista del Backlog en GitHub Projects:
-> ![Evidencia del Backlog en GitHub](ruta_imagen_inicio_sprint6.jpg)
-> Captura inicial que muestra el backlog cargado con las historias finales que concretan el flujo completo del ERP y las automatizaciones estables.
+
 
 ---
 
 ## 3. Seguimiento Diario: Daily Scrum (10 Días)
 
 **Dinámica del Daily Scrum (08:30 AM):** Monitoreamos las transacciones de baja e ingreso simultáneo en planta, la parametrización de múltiples direcciones comerciales por empresa compradora, el control logístico de empaques fragmentados y la automatización del empaquetado de imágenes Docker al detectar hitos estables de software.
+
+> Vista del Backlog en GitHub Projects:
+> ![Evidencia del Backlog en GitHub](https://github.com/user-attachments/assets/beaadb2f-f817-4720-9bf1-4030fb40727e)
+> Captura inicial que muestra el backlog cargado con las historias finales que concretan el flujo completo del ERP y las automatizaciones estables.
 
 * **Día 1**
     * Sincronización del Equipo:
@@ -850,7 +849,7 @@
         * ¿Tengo algún bloqueo? Ninguno.
 
 > Estado Final del Tablero (Día 10):
-> ![Tablero Sprint 6 - Done](ruta_imagen_fin_sprint6.jpg)
+> ![Tablero Sprint 6 - Done](https://github.com/user-attachments/assets/22e7474a-1595-4c20-b6eb-227e1e835a85)
 > Captura final que sitúa la totalidad de historias del ERP y de infraestructura DevOps en la columna definitiva Done.
 
 ---
