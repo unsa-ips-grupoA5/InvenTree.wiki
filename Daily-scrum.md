@@ -12,15 +12,17 @@
 
 
 
-> Vista del Backlog en GitHub Projects:
-> ![Evidencia del Backlog en GitHub](https://github.com/user-attachments/assets/80a72e96-4032-4004-b3b3-78df76af5db9)
-> Captura inicial que muestra las tareas de infraestructura técnica en la columna Sprint Backlog.
+
 
 ---
 
 ## 3. Seguimiento Diario: Daily Scrum (10 Días)
 
 **Dinámica del Daily Scrum (08:30 AM):** Enfocamos las reuniones matutinas en reportar el progreso sobre la lectura de la documentación oficial, el aislamiento de dependencias locales, la creación del archivo de variables de entorno .env y la solución de errores de emparejamiento de puertos al levantar la base de datos PostgreSQL y Django mediante Docker.
+
+> Vista del Backlog en GitHub Projects:
+> ![Evidencia del Backlog en GitHub](https://github.com/user-attachments/assets/80a72e96-4032-4004-b3b3-78df76af5db9)
+> Captura inicial que muestra las tareas de infraestructura técnica en la columna Sprint Backlog.
 
 * **Día 1**
     * Sincronización del Equipo:
