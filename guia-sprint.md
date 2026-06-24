@@ -143,87 +143,98 @@ Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora con
 
 * * *
 
-# 🏃‍♂️ SPRINT 3: [Nombre del Sprint]
+# SPRINT 3: Gestión integral del inventario físico
 
-## 📋 1. Información General del Sprint
+## 1. Información General del Sprint
 *   **Duración:** 15 días calendario (10 días laborables de desarrollo).
-*   **Fecha de Inicio:** DD/MM/2026  
-*   **Fecha de Fin:** DD/MM/2026
-*   **Objetivo del Sprint:** [Ejemplo: Configuración global, seguridad de accesos y estructura base del catálogo]
+*   **Fecha de Inicio:** 10/06/2026
+*   **Fecha de Fin:** 23/06/2026
+*   **Objetivo del Sprint:** Gestión integral del inventario físico
 
 ---
 
-## 🎯 2. Sprint Backlog (Historias y Tareas)
+## 2. Sprint Backlog (Historias y Tareas)
 
 A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
 
 | ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
 | :--- | :--- | :--- | :--- | :--- |
-| **ST-X01** | [Título de la Tarea Técnica vinculada] | X horas | Mediano | <ul><li>Tarea técnica backend</li><li>Tarea técnica frontend</li></ul> |
-| **ST-X02** | [Título de la Tarea Técnica vinculada] | X horas | Pequeño | <ul><li>Diseñar componente UI</li><li>Escribir pruebas unitarias</li></ul> |
+| **ST-301** | Implementación de Modelo, Serializador y Formulario de Registro de Partes | 10 horas | Extra Grande | - Crear el modelo Part en la base de datos de Django junto con su ModelSerializer en la API de DRF.<br>- Incorporar los campos requeridos en el formulario: Nombre, IPN (Internal Part Number), Descripción y Categoría.<br>- Agregar los atributos booleanos del modelo: Es Ensamblaje, Es Componente, Es Comprable y Es Vendible.<br>- Implementar la lógica de validación condicional en el serializador para rechazar IPNs duplicados si la restricción global está activa.<br>- Desarrollar la lógica de backend para la subida y redimensionado automático de las imágenes cargadas de la parte.<br>- Diseñar el componente en React para la vista de detalle de la Parte estructurado a través de pestañas: Parámetros, Stock, BOM y Proveedores. |
+| **ST-302** | Configuración de Plantillas y Gestión de Parámetros Técnicos de Partes | 6 horas | Mediano | - Definir los modelos relacionales PartParameterTemplate y PartParameter para estructurar el esquema dinámico de clave-valor.<br>- Desarrollar una API anidada en DRF para dar soporte a la consulta y registro de parámetros técnicos directamente bajo la URL de detalle de la parte.<br>- Implementar los filtros de búsqueda avanzada en el backend de la lista de partes basados en los parámetros técnicos asignados.<br>- Adaptar la interfaz del frontend para desplegar los parámetros asignados a la parte en formato de tabla dentro de su pestaña dedicada. |
+| **ST-303** | Estructuración del Árbol de Ubicaciones (Stock Locations) y Generación de QR | 8 horas | Grande | - Desarrollar el modelo StockLocation en Django heredando directamente de la clase MPTTModel.<br>- Implementar métodos o propiedades recursivas en el modelo para calcular dinámicamente cuántos ítems físicos se contienen desde una ubicación raíz hacia abajo.<br>- Integrar una librería de renderizado gráfico en el backend para generar un archivo PDF que contenga el código QR o de barras de la localización física.<br>- Diseñar y estructurar la vista de interfaz en React para mostrar el árbol navegable e interactivo (expandir/colapsar) de las localizaciones. |
+| **ST-304** | Registro e Ingreso de Nuevo Stock (Stock Items) | 8 horas | Grande | - Definir el modelo StockItem configurando las claves foráneas obligatorias hacia Part y StockLocation.<br>- Incorporar campos opcionales para control avanzado de almacén: número de serie (serial_number) o número de lote (batch_number).<br>- Programar validadores y reglas lógicas en el modelo backend para impedir de forma estricta el registro de cantidades negativas o menores a cero.<br>- Desarrollar el endpoint específico en el API para la recepción manual de stock independiente de los flujos de órdenes de compra.<br>- Configurar la lógica transaccional para que el conteo consolidado disponible en la cabecera de la Parte se incremente de manera automática tras un registro exitoso. |
 
-> 📷 **Vista del Backlog en GitHub Projects:**
+> **Vista del Backlog en GitHub Projects:**
 > ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
 > *Captura que muestra el mapeo de Historias de Usuario y Tareas Técnicas dentro del proyecto.*
 
 ---
 
-## 🔄 3. Seguimiento Diario: Daily Scrum (10 Días)
+## 3. Seguimiento Diario: Daily Scrum (10 Días)
 
 *Nota: Al ser un sprint de 15 días con fines académicos/simulación, se excluyen los fines de semana, documentando los 10 días hábiles de stand-ups.*
 
 
 ---
 
-## 👀 4. Sprint Review (Revisión)
+## 4. Sprint Review (Revisión)
 *   **Resultados:** Se lograron completar exitosamente las Historias de Usuario planificadas para este ciclo. El incremento de software cumple con la definición de terminado (DoD).
 *   **Entregable Demostrado:** [Ejemplo: Panel inicial operativo con simulación de métricas e inicio de sesión seguro].
 *   **Feedback del Product Owner / Stakeholders:** Funcionalidad aprobada. Se sugiere priorizar mejoras visuales menores en el próximo ciclo.
 
 ---
 
-## 🧠 5. Sprint Retrospective (Retrospectiva)
+## 5. Sprint Retrospective (Retrospectiva)
 
 Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora continua:
 
 * * *
 
-# 🏃‍♂️ SPRINT 4: [Nombre del Sprint]
+# SPRINT 4: Gestión de proveedores y abastecimiento
 
-## 📋 1. Información General del Sprint
+## 1. Información General del Sprint
 *   **Duración:** 15 días calendario (10 días laborables de desarrollo).
-*   **Fecha de Inicio:** DD/MM/2026  
-*   **Fecha de Fin:** DD/MM/2026
-*   **Objetivo del Sprint:** [Ejemplo: Configuración global, seguridad de accesos y estructura base del catálogo]
+*   **Fecha de Inicio:** 24/06/2026
+*   **Fecha de Fin:** 07/07/2026
+*   **Objetivo del Sprint:** Gestión de proveedores y abastecimiento
 
 ---
 
-## 🎯 2. Sprint Backlog (Historias y Tareas)
+## 2. Sprint Backlog (Historias y Tareas)
 
 A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
 
 | ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
 | :--- | :--- | :--- | :--- | :--- |
-| **ST-X01** | [Título de la Tarea Técnica vinculada] | X horas | Mediano | <ul><li>Tarea técnica backend</li><li>Tarea técnica frontend</li></ul> |
-| **ST-X02** | [Título de la Tarea Técnica vinculada] | X horas | Pequeño | <ul><li>Diseñar componente UI</li><li>Escribir pruebas unitarias</li></ul> |
+| **ST-401** | Desarrollo de transacciones atómicas para transferencias y divisiones de stock | 10 horas | Extra Grande | - Implementar el endpoint POST /api/stock/transfer/ estructurado para recibir un listado de IDs de StockItems y una ubicación destino.<br>- Programar validaciones en el backend para verificar que la cantidad solicitada a mover sea menor o igual a la cantidad disponible en el registro original.<br>- Aplicar el decorador @transaction.atomic de Django para envolver el flujo crítico de transferencia.<br>- Desarrollar la lógica de división (Split): si el movimiento es parcial, restar la cantidad del StockItem original y crear una nueva instancia en el destino.<br>- Incorporar la lógica de fusión automática: si en la ubicación destino ya existe un lote idéntico (misma Parte y mismo número de lote), consolidar las cantidades en un único registro. |
+| **ST-402** | Modal de Transferencias e Interfaz de Movimientos de Stock en Lote | 6 horas | Mediano | - Habilitar columnas con casillas de selección (Checkboxes) en la tabla principal de visualización de StockItems en React.<br>- Diseñar el componente de interfaz Modal para transferencias, el cual debe incluir un buscador dinámico de ubicaciones físicas destino y un selector de cantidad.<br>- Vincular el estado del formulario para que detecte si el movimiento de un ítem es total o parcial, modificando dinámicamente los campos de entrada de datos.<br>- Conectar el envío del formulario con el endpoint transaccional del backend mediante Axios u otro cliente HTTP del proyecto. |
+| **ST-403** | Implementación de Señales (Signals) para Automatizar el Historial de Movimientos | 8 horas | Grande | - Definir el modelo StockItemTracking con campos estrictos de solo lectura: Fecha, Usuario (Foreign Key), Acción (Ingreso, Movimiento, Ajuste, Retiro) y Notas.<br>- Implementar un receptor de señal (post_save) vinculado al modelo StockItem para detectar automáticamente cambios en las columnas de cantidad o localización.<br>- Asegurar que el método de la señal extraiga el contexto del usuario actual que realiza la petición HTTP para asociarlo correctamente al log.<br>- Crear una vista de API (ReadOnlyModelViewSet) para servir el historial filtrado por el ID del ítem de stock en la ruta /api/stock/<id>/tracking/.<br>- Maquetar la pestaña "Tracking" dentro de la vista detallada del componente de inventario en el frontend para renderizar la tabla cronológica de movimientos. |
+| **ST-404** | Desarrollo del Módulo de Empresas (CRUD de Proveedores y Contactos) | 6 horas | Mediano | - Crear el modelo unificado Company en Django con atributos para Nombre, Descripción, Sitio Web, Teléfono, Email y un flag booleano crucial is_supplier.<br>- Desarrollar el modelo secundario Contact ligado mediante una llave foránea de uno a muchos (Many-to-One) hacia el modelo Company.<br>- Configurar los endpoints CRUD tradicionales en el backend y habilitar filtros para la discriminación exclusiva de registros marcados como proveedores.<br>- Desarrollar los formularios dinámicos en React para permitir el registro de datos básicos de la empresa y la adición en línea de múltiples personas de contacto.<br>- Maquetar tarjetas informativas de resumen estadístico dentro de la cabecera del perfil del proveedor (ej. Órdenes abiertas de compra). |
+| **ST-405** | Vinculación de Partes Internas con SKUs y Estructura de Precios de Proveedores | 8 horas | Grande | - Definir el modelo intermedio SupplierPart para acoplar un registro de Part con un registro de Company (Proveedor), añadiendo campos de SKU, descripción externa y enlace web.<br>- Crear el modelo dependiente SupplierPriceBreak para almacenar los quiebres de precio escalonados (campos: Cantidad Mínima y Precio Unitario).<br>- Programar lógica de ordenamiento en el backend para asegurar que las consultas de precios siempre retornen las filas ordenadas de menor a mayor cantidad.<br>- Diseñar y estructurar un componente en el frontend tipo "Tabla Comparativa de Abastecimiento" ubicado dentro de la pestaña de proveedores en el detalle de la Parte. |
 
-> 📷 **Vista del Backlog en GitHub Projects:**
+> **Vista del Backlog en GitHub Projects:**
 > ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
 > *Captura que muestra el mapeo de Historias de Usuario y Tareas Técnicas dentro del proyecto.*
 
 ---
 
-## 🔄 3. Seguimiento Diario: Daily Scrum (10 Días)
+## 3. Seguimiento Diario: Daily Scrum (10 Días)
 
 *Nota: Al ser un sprint de 15 días con fines académicos/simulación, se excluyen los fines de semana, documentando los 10 días hábiles de stand-ups.*
 
 
 ---
 
-## 👀 4. Sprint Review (Revisión)
+## 4. Sprint Review (Revisión)
 *   **Resultados:** Se lograron completar exitosamente las Historias de Usuario planificadas para este ciclo. El incremento de software cumple con la definición de terminado (DoD).
 *   **Entregable Demostrado:** [Ejemplo: Panel inicial operativo con simulación de métricas e inicio de sesión seguro].
 *   **Feedback del Product Owner / Stakeholders:** Funcionalidad aprobada. Se sugiere priorizar mejoras visuales menores en el próximo ciclo.
+
+---
+
+## 5. Sprint Retrospective (Retrospectiva)
+
+Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora continua:
 
 ---
 
