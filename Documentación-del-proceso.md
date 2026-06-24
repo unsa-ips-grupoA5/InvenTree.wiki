@@ -254,7 +254,7 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 <summary><h1> SPRINT 2: Configuración global, seguridad y gestión inicial del catálogo </h1></summary>
 
 ## 1. Información General del Sprint
-* Duración: 15 días calendario (10 días laborables de desarrollo).
+* Duración: 14 días calendario (10 días laborables de desarrollo).
 * Fecha de Inicio: 27/05/2026
 * Fecha de Fin: 09/06/2026
 * Objetivo del Sprint: Despliegue de los módulos esenciales de seguridad, dashboard corporativo y la taxonomía base de productos.
@@ -262,6 +262,13 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 ---
 
 ## 2. Sprint Backlog (Historias y Tareas)
+
+| ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
+| :--- | :--- | :--- | :--- | :--- |
+| **ST-201** | [Implementación de inicio de sesión y gestión de tokens] | 4 horas |  Mediano  | - Configurar las clases de autenticación nativas (Token Authentication o JWT) en Django REST Framework (settings.py).<br>- Exponer el endpoint público de login (/api/auth/login/) para recibir credenciales y devolver el token.<br>- Desarrollar en React el contexto de autenticación (AuthContext) que almacene el token recibido en LocalStorage/SessionStorage.<br>- Configurar el interceptor HTTP en el frontend (ej: Axios) para adjuntar automáticamente el header Authorization: Bearer <token> en cada petición. |
+| **ST-202** | [Configuración de roles y validación de permisos granulares] | 8 horas |  Largo  | - Crear un script o migración de datos (data migration) que genere los grupos de usuario base (Administrador, Compras, Producción).<br>- Aplicar permisos a nivel de modelo de Django (Ver, Añadir, Modificar, Eliminar) para cada grupo.<br>- Configurar los ViewSets de la API utilizando DjangoModelPermissions para forzar la validación.<br>- En el frontend, implementar renderizado condicional en la barra de navegación para ocultar enlaces a los que el usuario logueado no tiene acceso. |
+| **ST-203** | [Desarrollo y optimización de widgets para el Dashboard] | 5 horas |  Mediano  | - Crear una vista de API específica para el dashboard que recupere métricas (usando métodos como Count() o aggregate() de Django ORM).<br>- Optimizar la consulta agregando caché (@method_decorator(cache_page)) si los cálculos de agregación resultan pesados.<br>- Maquetar la interfaz del dashboard en React utilizando tarjetas (Cards) estilizadas para mostrar los números retornados por la API.<br>- Añadir redirección (Links de react-router-dom) en cada widget para navegar a las listas detalladas. |
+| **ST-204** | [Implementación de modelo jerárquico (MPTT) para Categorías] | 8 horas |  Largo | - Instalar e integrar la librería django-mptt.<br>- Crear el modelo PartCategory heredando de MPTTModel, configurando el campo parent como ForeignKey a sí mismo (recursivo).<br>- Definir el comportamiento en cascada estricto (utilizando ProtectedError) para impedir borrado de categorías con subcategorías activas.<br>- Crear un serializador recursivo en DRF que permita devolver la estructura de árbol completa o los descendientes de un nodo en una sola petición.<br>- Implementar el componente visual de árbol (Tree View interactivo expandible) en la interfaz gráfica. |
 
 
 
