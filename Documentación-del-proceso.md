@@ -12,18 +12,14 @@ A continuación, se detalla exhaustivamente cómo llevamos este proceso de la te
 Adaptamos el framework Scrum estrictamente a nuestro contexto estudiantil, respetando sus pilares de Transparencia, Inspección y Adaptación.
 
 ### Los 3 Roles
-* **Product Owner (PO):** Asumió el rol de cliente y analista de negocio. Fue el encargado de explorar InvenTree, redactar las HU en el Product Backlog y priorizarlas según la lógica de un despliegue incremental (ej. no podemos tener historias de ventas si primero no hay historias de creación de usuarios e inventario base).
-* **Scrum Master (SM):** Actuó como facilitador. Configuró el tablero Kanban en GitHub Projects, aseguró que los Sprints duraran exactamente dos semanas, eliminó bloqueos (por ejemplo, cuando alguien tenía problemas con Docker) y guio las ceremonias.
-* **Developers (Equipo de Desarrollo):** El resto del equipo. Nos encargamos de tomar las tareas del Sprint Backlog, levantar los contenedores, ejecutar las migraciones, auditar el código fuente y configurar los flujos de trabajo automatizados.
-
-* **Product Owner (PO):** [Ingresar Nombre del Alumno]
+* **Product Owner (PO):** [Elkin Eder Brais Ramos Ochochoque]
   > Es el encargado de analizar las necesidades del sistema, definir las Historias de Usuario (HU) a partir de la interfaz de InvenTree, priorizar el Product Backlog y maximizar el valor del producto que entregamos.
-* **Scrum Master (SM):** [Ingresar Nombre del Alumno]
+* **Scrum Master (SM):** [Jaime Daniel Igreda Alvarado]
   > Facilita los eventos de Scrum, asegura que el equipo siga las prácticas ágiles, elimina nuestros bloqueos técnicos (como errores de entorno o dependencias) y administra el tablero Kanban en GitHub Projects.
 * **Developers (Equipo de Desarrollo):** 
-  > * Desarrollador 1: [Ingresar Nombre del Alumno]
-  > * Desarrollador 2: [Ingresar Nombre del Alumno]
-  > * Desarrollador 3: [Ingresar Nombre del Alumno]
+  > * Desarrollador 1: [Jhon Deyvis Cuyo Ccapa] - Frontend
+  > * Desarrollador 2: [Diego Sebastian Santa Cruz Villa] - Backend
+  > * Desarrollador 3: [Wilber Jesus Guerra Pilco] - Tester
   > Somos los responsables de construir el Incremento. Tomamos las Historias de Usuario, las desglosamos en tareas técnicas, configuramos los entornos, escribimos los tests y aseguramos la integración continua.
 
 
