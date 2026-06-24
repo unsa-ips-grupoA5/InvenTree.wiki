@@ -122,7 +122,6 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 
 
 
-
 ---
 
 ## 3. Seguimiento Diario: Daily Scrum (10 Días)
@@ -248,6 +247,53 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 > Captura que muestra las tareas ST-101, ST-102, ST-103 y ST-104 en la columna Done.
 
 ---
+
+## 4. Sprint Review (Revisión del Sprint)
+
+La reunión de Sprint Review se llevó a cabo al finalizar la iteración para evaluar el incremento del producto frente al Objetivo del Sprint y demostrar los entregables técnicos a los interesados.
+
+### Logros y Entregables Demostrados
+* **Entorno de Desarrollo Funcional:** Se realizó el despliegue local exitoso de InvenTree conectando Django con PostgreSQL, asegurando que todos los desarrolladores compartan el mismo esquema base de la base de datos tras las migraciones.
+* **Contenerización Completa:** Se demostró el encendido de los servicios locales mediante Docker Compose (Backend, Base de Datos y Redis), mitigando el problema clásico de *"en mi máquina no funciona"*.
+* **Automatización CI/CD:** Se presentó el correcto funcionamiento del pipeline de GitHub Actions, el cual intercepta los Pull Requests, ejecuta la suite de pruebas automatizadas y bloquea código defectuoso antes de mezclarse con la rama principal.
+* **Base de Conocimiento:** Se consolidó la arquitectura inicial del ERP en la Wiki de GitHub, proporcionando claridad sobre el enrutamiento en React y los Serializers en Django.
+
+### Estado de los Elementos del Backlog
+
+| ID Elemento | Título de la Tarea | Estado Scrum | Resultado de la Revisión |
+| :--- | :--- | :--- | :--- |
+| **ST-101** | Configuración del entorno local y base de datos | **Done** | **Aceptado:** Cumple con el DoD y la base de datos está operativa. |
+| **ST-102** | Configuración de Docker y Docker Compose | **Done** | **Aceptado:** Los contenedores se levantan y persisten datos correctamente. |
+| **ST-103** | Configuración del pipeline CI/CD | **Done** | **Aceptado:** Los linters y pruebas bloquean/permiten merges en GitHub. |
+| **ST-104** | Análisis arquitectónico y documentación | **Done** | **Aceptado:** Documentación aprobada y disponible en la Wiki. |
+
+* **Métricas de Cumplimiento:** 100% de las tareas técnicas planificadas fueron completadas con éxito, alcanzando plenamente el **Objetivo del Sprint**.
+
+---
+
+## 5. Sprint Retrospective (Retrospectiva del Sprint)
+
+El equipo de desarrollo se reunió para analizar la dinámica de trabajo interna, las herramientas de infraestructura implementadas y definir acciones concretas de mejora para el Sprint 2.
+
+### 🟢 ¿Qué salió bien durante el Sprint?
+* **Alta Disponibilidad de Infraestructura:** Configurar Docker y el pipeline de CI/CD desde el primer día redujo drásticamente el tiempo de integración de código de los miembros del equipo.
+* **Estandarización del Formato de Issues:** El uso de plantillas atómicas con tareas técnicas explícitas en GitHub facilitó la asignación de responsabilidades y el seguimiento diario.
+* **Compromiso Cohesivo:** Excelente comunicación y apoyo cruzado entre el equipo de Backend y Frontend para acordar los estándares de la arquitectura de InvenTree.
+
+### 🔴 ¿Qué problemas surgieron y qué no salió tan bien?
+* **Curva de Aprendizaje con Docker/Django MPTT:** Algunos desarrolladores experimentaron contratiempos menores instalando dependencias nativas del sistema operativo antes de transicionar por completo a los contenedores Docker.
+* **Subestimación del Tiempo en Redes de Docker:** La configuración inicial de los puentes de red y volúmenes persistentes en Docker Compose tomó un par de horas más de lo proyectado originalmente.
+
+### 🛠️ Plan de Acción / Compromisos de Mejora para el Próximo Sprint
+
+| Categoría | Acción / Compromiso Específico | Responsable | Seguimiento |
+| :--- | :--- | :--- | :--- |
+| **Técnico** | Migrar todo el flujo de ejecución local obligatoriamente a los contenedores Docker para evitar discrepancias de versiones de Python entre sistemas operativos. | Todo el Equipo | Daily Scrum |
+| **Proceso** | Integrar alertas automáticas de GitHub en el canal de comunicación del equipo (Slack/Discord) para agilizar las revisiones de código de las Pull Requests pendientes. | Scrum Master / DevOps | Sprint 2 |
+| **Estimación** | Añadir un margen de contingencia técnica (+1 o 2 horas) al estimar tareas complejas que involucren configuraciones de red, seguridad o permisos relacionales. | Equipo de Desarrollo | Sprint Planning 2 |
+
+---
+
 </details>
 
 <details>
