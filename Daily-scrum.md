@@ -1,15 +1,26 @@
 <details>
-<summary> # SPRINT 1: Preparación de infraestructura, despliegue local y configuración DevOps</summary>
+# SPRINT 1
 
 ## 1. Información General del Sprint
-* Duración: 15 días calendario (10 días laborables de desarrollo).
-* Fecha de Inicio: 13/05/2026
-* Fecha de Fin: 26/05/2026
-* Objetivo del Sprint: Preparación de infraestructura, despliegue local y configuración DevOps.
+*   **Duración:** 14 días calendario (10 días laborables de desarrollo).
+*   **Fecha de Inicio:** 13/04/2026  
+*   **Fecha de Fin:** 26/04/2026
+*   **Objetivo del Sprint:** Preparación de infraestructura, despliegue local y configuración DevOps
 
 ---
 
 ## 2. Sprint Backlog (Historias y Tareas)
+
+A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
+
+| ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
+| :--- | :--- | :--- | :--- | :--- |
+| **ST-101** | [Configuración del entorno de desarrollo local y base de datos] | 5 horas | Largo | - Clonar el repositorio del proyecto.<br>- Configurar el entorno virtual de Python (venv) e instalar las dependencias de requirements.txt<br>- Crear el archivo .env configurando las variables de acceso a PostgreSQL local<br>- Ejecutar el comando python manage.py migrate para generar el esquema de la base de datos<br>- Crear el superusuario administrador inicial (createsuperuser). |
+| **ST-102** | [Configuración de Docker y Docker Compose para entornos] | 8 horas | Largo | - Crear o adaptar el Dockerfile para la imagen de backend (Django).<br>- Construir el archivo docker-compose.yml declarando los servicios: web (Django), db (PostgreSQL) y redis (Caché/Workers).<br>- Mapear los volúmenes para asegurar la persistencia de datos de PostgreSQL y los archivos estáticos/multimedia (media/, static/).<br>- Configurar el puente de red (network) entre contenedores. |
+| **ST-103** | [Configuración del pipeline CI/CD en GitHub Actions] | 5 horas | Mediano | - Crear la estructura de directorios .github/workflows/.<br>- Escribir el archivo ci.yml configurando los triggers para push y pull_request hacia la rama main.<br>- Añadir los pasos (steps) para levantar un servicio de PostgreSQL efímero en la ejecución del Action.<br>- Configurar el paso de ejecución de pruebas unitarias (pytest) y verificación de estilo (flake8 / black).<br>- Configurar en los ajustes del repositorio de GitHub la regla de bloqueo de merge si el Action falla. |
+| **ST-104** | [Análisis arquitectónico y documentación de API y React] | 3 horas | Pequeño | - Analizar el registro de URLs raíz del backend para identificar la versión y base de la API REST (/api/v1/...).<br>- Documentar en la Wiki del proyecto la estructura de los ModelSerializers utilizados en Django REST Framework.<br>- Identificar y documentar el punto de entrada y enrutamiento del frontend en React (react-router-dom).<br>- Generar un pequeño diagrama o lista de directrices técnicas para los desarrolladores. |
+
+---
 
 
 
