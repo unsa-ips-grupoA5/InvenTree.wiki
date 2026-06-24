@@ -2,215 +2,158 @@
 
 ---
 
-## Sprint 1: Infraestructura y Configuración DevOps
+## Sprint 1: Infraestructura y Configuracion DevOps
 
-**Fecha:** 13/05/2026 - 26/05/2026
-
-### Objetivo
-Preparar la infraestructura necesaria para el despliegue y desarrollo del sistema.
-
-### Historias y tareas
-
-- **ST-101:** Realizar fork del repositorio oficial de InvenTree  
-- **ST-102:** Configurar PostgreSQL y ejecutar migraciones iniciales  
-- **ST-103:** Configurar Docker y Docker Compose  
-- **ST-104:** Configurar GitHub Actions para CI/CD  
-- **ST-105:** Elaborar documentación arquitectónica del sistema  
+| Historia | Actividades / Tareas |
+|----------|----------------------|
+| ST-101 | Realizar fork del repositorio oficial de InvenTree |
+| ST-102 | Configurar PostgreSQL y ejecutar migraciones iniciales |
+| ST-103 | Configurar Docker y Docker Compose |
+| ST-104 | Configurar GitHub Actions para CI/CD |
+| ST-105 | Elaborar documentacion arquitectonica del sistema |
 
 ### Entregables
 
-- Fork del repositorio  
-- PostgreSQL configurado  
-- Docker y Docker Compose operativos  
-- GitHub Actions configurado  
-- Documentación arquitectónica  
+| Entregables |
+|-------------|
+| Fork del repositorio |
+| PostgreSQL configurado |
+| Docker y Docker Compose operativos |
+| GitHub Actions configurado |
+| Documentacion arquitectonica |
 
 ---
 
-## Sprint 2: Configuración Global, Seguridad y Gestión Inicial del Catálogo
+## Sprint 2: Configuracion Global, Seguridad y Gestion Inicial del Catalogo
 
-**Fecha:** 27/05/2026 - 09/06/2026
-
-### Objetivo
-Implementar el dashboard principal, la gestión de permisos y la estructura jerárquica de categorías.
-
-### Historias y tareas
-
-- **US-01 Dashboard Principal**
-  - Desarrollar endpoint DRF para agregar métricas de resumen
-  - Implementar componentes de interfaz (Cards/Widgets)
-  - Añadir navegación mediante react-router
-
-- **US-02 Roles y Permisos**
-  - Configurar grupos predeterminados en la base de datos
-  - Aplicar decoradores de permisos y clases base en vistas DRF
-  - Condicionar el renderizado de la barra lateral según permisos
-
-- **US-03 Categorías de Partes**
-  - Definir modelo PartCategory heredando de MPTTModel
-  - Crear validadores de borrado mediante ProtectedError
-  - Implementar árbol interactivo expandible y colapsable  
+| Historia | Actividades / Tareas |
+|----------|----------------------|
+| US-01 Dashboard Principal | Desarrollar endpoint DRF para agregar metricas de resumen |
+| US-01 Dashboard Principal | Implementar componentes de interfaz (Cards/Widgets) |
+| US-01 Dashboard Principal | Añadir navegacion mediante react-router |
+| US-02 Roles y Permisos | Configurar grupos predeterminados en la base de datos |
+| US-02 Roles y Permisos | Aplicar decoradores de permisos y clases base en vistas DRF |
+| US-02 Roles y Permisos | Condicionar el renderizado de la barra lateral segun permisos |
+| US-03 Categorias de Partes | Definir modelo PartCategory heredando de MPTTModel |
+| US-03 Categorias de Partes | Crear validadores de borrado mediante ProtectedError |
+| US-03 Categorias de Partes | Implementar arbol interactivo expandible y colapsable |
 
 ### Entregables
 
-- Dashboard funcional  
-- Gestión de usuarios y permisos  
-- Categorías MPTT implementadas  
+| Entregables |
+|-------------|
+| Dashboard funcional |
+| Gestion de usuarios y permisos |
+| Categorias MPTT implementadas |
 
 ---
 
-## Sprint 3: Gestión Integral del Inventario Físico
+## Sprint 3: Gestion Integral del Inventario Fisico
 
-**Fecha:** 10/06/2026 - 23/06/2026
-
-### Objetivo
-Implementar catálogo de partes, parámetros técnicos y gestión básica de inventario.
-
-### Historias y tareas
-
-- **US-04 Registrar Parte**
-  - Crear modelo Part y serializador API
-  - Diseñar vista de detalle con pestañas
-  - Implementar subida y redimensionado de imágenes
-
-- **US-05 Parámetros de Partes**
-  - Crear modelos PartParameterTemplate y PartParameter
-  - Desarrollar API anidada para parámetros
-  - Implementar filtrado por parámetros técnicos
-
-- **US-06 Ubicaciones**
-  - Desarrollar modelo StockLocation
-  - Implementar generación PDF con QR o código de barras
-  - Crear vista de árbol de ubicaciones
-
-- **US-07 Ingreso de Stock**
-  - Crear modelo StockItem asociado a Part y StockLocation
-  - Implementar validadores de cantidades negativas
-  - Crear endpoint para recepción manual de stock  
+| Historia | Actividades / Tareas |
+|----------|----------------------|
+| US-04 Registrar Parte | Crear modelo Part y serializador API |
+| US-04 Registrar Parte | Disenar vista de detalle con pestañas |
+| US-04 Registrar Parte | Implementar subida y redimensionado de imagenes |
+| US-05 Parametros de Partes | Crear modelos PartParameterTemplate y PartParameter |
+| US-05 Parametros de Partes | Desarrollar API anidada para parametros |
+| US-05 Parametros de Partes | Implementar filtrado por parametros tecnicos |
+| US-06 Ubicaciones | Desarrollar modelo StockLocation |
+| US-06 Ubicaciones | Implementar generacion PDF con QR o codigo de barras |
+| US-06 Ubicaciones | Crear vista de arbol de ubicaciones |
+| US-07 Ingreso de Stock | Crear modelo StockItem asociado a Part y StockLocation |
+| US-07 Ingreso de Stock | Implementar validadores de cantidades negativas |
+| US-07 Ingreso de Stock | Crear endpoint para recepcion manual de stock |
 
 ### Entregables
 
-- Registro de partes operativo  
-- Parámetros técnicos configurables  
-- Ubicaciones jerárquicas  
-- Ingreso de stock funcional  
+| Entregables |
+|-------------|
+| Registro de partes operativo |
+| Parametros tecnicos configurables |
+| Ubicaciones jerarquicas |
+| Ingreso de stock funcional |
 
 ---
 
-## Sprint 4: Gestión de Proveedores y Abastecimiento
+## Sprint 4: Gestion de Proveedores y Abastecimiento
 
-**Fecha:** 24/06/2026 - 07/07/2026
-
-### Objetivo
-Implementar movimientos de inventario, trazabilidad y gestión de proveedores.
-
-### Historias y tareas
-
-- **US-08 Transferencia de Stock**
-  - Crear lógica transaccional Split & Move
-  - Desarrollar modal para movimiento de stock
-  - Generar registros de tracking
-
-- **US-09 Tracking**
-  - Definir modelo StockItemTracking
-  - Implementar señales post_save
-  - Crear API de consulta de historial
-
-- **US-10 Gestión de Proveedores**
-  - Diseñar CRUD de Company y Contact
-  - Mostrar estadísticas del proveedor
-
-- **US-11 Supplier Parts**
-  - Crear modelos SupplierPart y SupplierPriceBreak
-  - Adaptar interfaz comparativa de proveedores  
+| Historia | Actividades / Tareas |
+|----------|----------------------|
+| US-08 Transferencia de Stock | Crear logica transaccional Split & Move |
+| US-08 Transferencia de Stock | Desarrollar modal para movimiento de stock |
+| US-08 Transferencia de Stock | Generar registros de tracking |
+| US-09 Tracking | Definir modelo StockItemTracking |
+| US-09 Tracking | Implementar senales post_save |
+| US-09 Tracking | Crear API de consulta de historial |
+| US-10 Gestion de Proveedores | Disenar CRUD de Company y Contact |
+| US-10 Gestion de Proveedores | Mostrar estadisticas del proveedor |
+| US-11 Supplier Parts | Crear modelos SupplierPart y SupplierPriceBreak |
+| US-11 Supplier Parts | Adaptar interfaz comparativa de proveedores |
 
 ### Entregables
 
-- Transferencias de stock  
-- Sistema de trazabilidad  
-- Gestión de proveedores  
-- Catálogo de partes de proveedor  
+| Entregables |
+|-------------|
+| Transferencias de stock |
+| Sistema de trazabilidad |
+| Gestion de proveedores |
+| Catalogo de partes de proveedor |
 
 ---
 
-## Sprint 5: Manufactura y Planificación de Producción
+## Sprint 5: Manufactura y Planificacion de Produccion
 
-**Fecha:** 08/07/2026 - 21/07/2026
-
-### Objetivo
-Implementar compras y listas de materiales para producción.
-
-### Historias y tareas
-
-- **US-12 Órdenes de Compra**
-  - Crear modelos PurchaseOrder y PurchaseOrderLineItem
-  - Integrar exportación PDF con WeasyPrint
-  - Implementar máquina de estados
-
-- **US-13 Recepción de Compras**
-  - Crear endpoint receive_po
-  - Implementar validaciones contra recepciones dobles
-  - Generar trazabilidad enlazada a la orden
-
-- **US-14 BOM**
-  - Definir modelo BomItem
-  - Desarrollar algoritmo DAG para evitar ciclos
-  - Implementar importación y exportación CSV  
+| Historia | Actividades / Tareas |
+|----------|----------------------|
+| US-12 Ordenes de Compra | Crear modelos PurchaseOrder y PurchaseOrderLineItem |
+| US-12 Ordenes de Compra | Integrar exportacion PDF con WeasyPrint |
+| US-12 Ordenes de Compra | Implementar maquina de estados |
+| US-13 Recepcion de Compras | Crear endpoint receive_po |
+| US-13 Recepcion de Compras | Implementar validaciones contra recepciones dobles |
+| US-13 Recepcion de Compras | Generar trazabilidad enlazada a la orden |
+| US-14 BOM | Definir modelo BomItem |
+| US-14 BOM | Desarrollar algoritmo DAG para evitar ciclos |
+| US-14 BOM | Implementar importacion y exportacion CSV |
 
 ### Entregables
 
-- Órdenes de compra  
-- Recepción automatizada de mercancía  
-- Listas de materiales (BOM)  
+| Entregables |
+|-------------|
+| Ordenes de compra |
+| Recepcion automatizada de mercancia |
+| Listas de materiales (BOM) |
 
 ---
 
-## Sprint 6: Producción Final, Ventas y Automatización CI/CD
+## Sprint 6: Produccion Final, Ventas y Automatizacion CI/CD
 
-**Fecha:** 22/07/2026 - 04/08/2026
-
-### Objetivo
-Completar manufactura, ventas y automatización del ciclo de entrega.
-
-### Historias y tareas
-
-- **US-15 Build Orders**
-  - Crear modelo Build
-  - Desarrollar análisis de viabilidad de stock
-  - Implementar vista con barra de progreso
-
-- **US-16 Asignación de Stock**
-  - Definir modelo BuildItem
-  - Crear validación de sobreasignación
-  - Desarrollar asistente de asignación guiada
-
-- **US-17 Completar Fabricación**
-  - Implementar lógica transaccional Atomic Commit
-  - Registrar trazabilidad de consumo y producto final
-
-- **US-18 Gestión de Clientes**
-  - Extender interfaz para múltiples direcciones
-  - Crear filtros API para clientes
-
-- **US-19 Órdenes de Venta**
-  - Definir modelos SalesOrder y SalesOrderLineItem
-  - Desarrollar interfaz de creación y cálculo de subtotales
-
-- **US-20 Despachos**
-  - Crear modelos SalesOrderShipment y SalesOrderAllocation
-  - Implementar validación automática de cierre
-  - Generar Packing Slip en PDF
-
-- **CI/CD**
-  - Automatizar pruebas mediante GitHub Actions
-  - Automatizar construcción de imágenes Docker  
+| Historia | Actividades / Tareas |
+|----------|----------------------|
+| US-15 Build Orders | Crear modelo Build |
+| US-15 Build Orders | Desarrollar analisis de viabilidad de stock |
+| US-15 Build Orders | Implementar vista con barra de progreso |
+| US-16 Asignacion de Stock | Definir modelo BuildItem |
+| US-16 Asignacion de Stock | Crear validacion de sobreasignacion |
+| US-16 Asignacion de Stock | Desarrollar asistente de asignacion guiada |
+| US-17 Completar Fabricacion | Implementar logica transaccional Atomic Commit |
+| US-17 Completar Fabricacion | Registrar trazabilidad de consumo y producto final |
+| US-18 Gestion de Clientes | Extender interfaz para multiples direcciones |
+| US-18 Gestion de Clientes | Crear filtros API para clientes |
+| US-19 Ordenes de Venta | Definir modelos SalesOrder y SalesOrderLineItem |
+| US-19 Ordenes de Venta | Desarrollar interfaz de creacion y calculo de subtotales |
+| US-20 Despachos | Crear modelos SalesOrderShipment y SalesOrderAllocation |
+| US-20 Despachos | Implementar validacion automatica de cierre |
+| US-20 Despachos | Generar Packing Slip en PDF |
 
 ### Entregables
 
-- Órdenes de fabricación  
-- Asignación de stock para producción  
-- Fabricación completada  
-- Gestión de clientes  
-- Órdenes de venta  
-- Despachos  
-- Automatización CI/CD completa  
+| Entregables |
+|-------------|
+| Ordenes de fabricacion |
+| Asignacion de stock para produccion |
+| Fabricacion completada |
+| Gestion de clientes |
+| Ordenes de venta |
+| Despachos |
+| Automatizacion CI/CD completa |
