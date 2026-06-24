@@ -6,21 +6,20 @@
 
 | Historia | Actividades / Tareas |
 |----------|----------------------|
-| ST-101 | - Realizar fork del repositorio oficial de InvenTree |
-| ST-102 | - Configurar PostgreSQL y ejecutar migraciones iniciales |
-| ST-103 | - Configurar Docker y Docker Compose |
-| ST-104 | - Configurar GitHub Actions para CI/CD |
-| ST-105 | - Elaborar documentacion arquitectonica del sistema |
+| ST-101 | - Inicializar entorno de desarrollo local<br>- Clonar repositorio oficial de InvenTree<br>- Levantar PostgreSQL como motor de base de datos<br>- Ejecutar migraciones base de Django para dejar el sistema funcional |
+| ST-102 | - Containerizar el stack tecnologico con Docker<br>- Configurar Docker Compose para entorno unificado<br>- Levantar backend, base de datos y cache en un solo entorno |
+| ST-103 | - Configurar pipeline CI/CD en GitHub Actions<br>- Automatizar ejecucion de pruebas unitarias<br>- Integrar analisis de calidad de codigo (linters)<br>- Validar integracion segura hacia rama principal |
+| ST-104 | - Realizar analisis arquitectonico del sistema InvenTree<br>- Documentar API backend y estructura del frontend React<br>- Definir patrones de enrutamiento y serializacion |
 
 ### Entregables
 
 | Entregables |
 |-------------|
-| Fork del repositorio |
-| PostgreSQL configurado |
-| Docker y Docker Compose operativos |
-| GitHub Actions configurado |
-| Documentacion arquitectonica |
+| Entorno de desarrollo local funcional |
+| Base de datos PostgreSQL configurada |
+| Stack Docker y Docker Compose operativo |
+| Pipeline CI/CD con GitHub Actions configurado |
+| Documentacion arquitectonica del sistema |
 
 ---
 
