@@ -49,19 +49,6 @@ Implementar una simulación completa del marco Scrum sobre el proyecto InvenTree
 
 ---
 
-## Estado de Avance
-
-| Sprint | Estado |
-|----------|----------|
-| Sprint 1 | Completado |
-| Sprint 2 | Completado |
-| Sprint 3 | En ejecución |
-| Sprint 4 | Pendiente |
-| Sprint 5 | Pendiente |
-| Sprint 6 | Pendiente |
-
----
-
 ## Roadmap Visual
 
 ```text
