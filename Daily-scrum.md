@@ -1,5 +1,5 @@
 <details>
-<summary> # SPRINT 1 <summary>
+<summary> # SPRINT 1 </summary>
 
 ## 1. Información General del Sprint
 *   **Duración:** 14 días calendario (10 días laborables de desarrollo).
