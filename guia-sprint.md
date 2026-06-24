@@ -1,4 +1,4 @@
-# 🏃‍♂️ SPRINT X: [Nombre del Sprint]
+# 🏃‍♂️ SPRINT 1: [Nombre del Sprint]
 
 ## 📋 1. Información General del Sprint
 *   **Duración:** 15 días calendario (10 días laborables de desarrollo).
@@ -97,3 +97,275 @@ A continuación se detallan los elementos comprometidos para este Sprint según 
 ## 🧠 5. Sprint Retrospective (Retrospectiva)
 
 Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora continua:
+
+* * *
+
+# 🏃‍♂️ SPRINT 2: [Nombre del Sprint]
+
+## 📋 1. Información General del Sprint
+*   **Duración:** 15 días calendario (10 días laborables de desarrollo).
+*   **Fecha de Inicio:** DD/MM/2026  
+*   **Fecha de Fin:** DD/MM/2026
+*   **Objetivo del Sprint:** [Ejemplo: Configuración global, seguridad de accesos y estructura base del catálogo]
+
+---
+
+## 🎯 2. Sprint Backlog (Historias y Tareas)
+
+A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
+
+| ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
+| :--- | :--- | :--- | :--- | :--- |
+| **ST-X01** | [Título de la Tarea Técnica vinculada] | X horas | Mediano | <ul><li>Tarea técnica backend</li><li>Tarea técnica frontend</li></ul> |
+| **ST-X02** | [Título de la Tarea Técnica vinculada] | X horas | Pequeño | <ul><li>Diseñar componente UI</li><li>Escribir pruebas unitarias</li></ul> |
+
+> 📷 **Vista del Backlog en GitHub Projects:**
+> ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
+> *Captura que muestra el mapeo de Historias de Usuario y Tareas Técnicas dentro del proyecto.*
+
+---
+
+## 🔄 3. Seguimiento Diario: Daily Scrum (10 Días)
+
+*Nota: Al ser un sprint de 15 días con fines académicos/simulación, se excluyen los fines de semana, documentando los 10 días hábiles de stand-ups.*
+
+
+---
+
+## 👀 4. Sprint Review (Revisión)
+*   **Resultados:** Se lograron completar exitosamente las Historias de Usuario planificadas para este ciclo. El incremento de software cumple con la definición de terminado (DoD).
+*   **Entregable Demostrado:** [Ejemplo: Panel inicial operativo con simulación de métricas e inicio de sesión seguro].
+*   **Feedback del Product Owner / Stakeholders:** Funcionalidad aprobada. Se sugiere priorizar mejoras visuales menores en el próximo ciclo.
+
+---
+
+## 🧠 5. Sprint Retrospective (Retrospectiva)
+
+Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora continua:
+
+* * *
+
+# 🏃‍♂️ SPRINT 3: [Nombre del Sprint]
+
+## 📋 1. Información General del Sprint
+*   **Duración:** 15 días calendario (10 días laborables de desarrollo).
+*   **Fecha de Inicio:** DD/MM/2026  
+*   **Fecha de Fin:** DD/MM/2026
+*   **Objetivo del Sprint:** [Ejemplo: Configuración global, seguridad de accesos y estructura base del catálogo]
+
+---
+
+## 🎯 2. Sprint Backlog (Historias y Tareas)
+
+A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
+
+| ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
+| :--- | :--- | :--- | :--- | :--- |
+| **ST-X01** | [Título de la Tarea Técnica vinculada] | X horas | Mediano | <ul><li>Tarea técnica backend</li><li>Tarea técnica frontend</li></ul> |
+| **ST-X02** | [Título de la Tarea Técnica vinculada] | X horas | Pequeño | <ul><li>Diseñar componente UI</li><li>Escribir pruebas unitarias</li></ul> |
+
+> 📷 **Vista del Backlog en GitHub Projects:**
+> ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
+> *Captura que muestra el mapeo de Historias de Usuario y Tareas Técnicas dentro del proyecto.*
+
+---
+
+## 🔄 3. Seguimiento Diario: Daily Scrum (10 Días)
+
+*Nota: Al ser un sprint de 15 días con fines académicos/simulación, se excluyen los fines de semana, documentando los 10 días hábiles de stand-ups.*
+
+
+---
+
+## 👀 4. Sprint Review (Revisión)
+*   **Resultados:** Se lograron completar exitosamente las Historias de Usuario planificadas para este ciclo. El incremento de software cumple con la definición de terminado (DoD).
+*   **Entregable Demostrado:** [Ejemplo: Panel inicial operativo con simulación de métricas e inicio de sesión seguro].
+*   **Feedback del Product Owner / Stakeholders:** Funcionalidad aprobada. Se sugiere priorizar mejoras visuales menores en el próximo ciclo.
+
+---
+
+## 🧠 5. Sprint Retrospective (Retrospectiva)
+
+Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora continua:
+
+* * *
+
+# 🏃‍♂️ SPRINT 4: [Nombre del Sprint]
+
+## 📋 1. Información General del Sprint
+*   **Duración:** 15 días calendario (10 días laborables de desarrollo).
+*   **Fecha de Inicio:** DD/MM/2026  
+*   **Fecha de Fin:** DD/MM/2026
+*   **Objetivo del Sprint:** [Ejemplo: Configuración global, seguridad de accesos y estructura base del catálogo]
+
+---
+
+## 🎯 2. Sprint Backlog (Historias y Tareas)
+
+A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
+
+| ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
+| :--- | :--- | :--- | :--- | :--- |
+| **ST-X01** | [Título de la Tarea Técnica vinculada] | X horas | Mediano | <ul><li>Tarea técnica backend</li><li>Tarea técnica frontend</li></ul> |
+| **ST-X02** | [Título de la Tarea Técnica vinculada] | X horas | Pequeño | <ul><li>Diseñar componente UI</li><li>Escribir pruebas unitarias</li></ul> |
+
+> 📷 **Vista del Backlog en GitHub Projects:**
+> ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
+> *Captura que muestra el mapeo de Historias de Usuario y Tareas Técnicas dentro del proyecto.*
+
+---
+
+## 🔄 3. Seguimiento Diario: Daily Scrum (10 Días)
+
+*Nota: Al ser un sprint de 15 días con fines académicos/simulación, se excluyen los fines de semana, documentando los 10 días hábiles de stand-ups.*
+
+
+---
+
+## 👀 4. Sprint Review (Revisión)
+*   **Resultados:** Se lograron completar exitosamente las Historias de Usuario planificadas para este ciclo. El incremento de software cumple con la definición de terminado (DoD).
+*   **Entregable Demostrado:** [Ejemplo: Panel inicial operativo con simulación de métricas e inicio de sesión seguro].
+*   **Feedback del Product Owner / Stakeholders:** Funcionalidad aprobada. Se sugiere priorizar mejoras visuales menores en el próximo ciclo.
+
+---
+
+## 🧠 5. Sprint Retrospective (Retrospectiva)
+
+Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora continua:
+
+* * *
+
+# 🏃‍♂️ SPRINT 5: [Nombre del Sprint]
+
+## 📋 1. Información General del Sprint
+*   **Duración:** 15 días calendario (10 días laborables de desarrollo).
+*   **Fecha de Inicio:** DD/MM/2026  
+*   **Fecha de Fin:** DD/MM/2026
+*   **Objetivo del Sprint:** [Ejemplo: Configuración global, seguridad de accesos y estructura base del catálogo]
+
+---
+
+## 🎯 2. Sprint Backlog (Historias y Tareas)
+
+A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
+
+| ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
+| :--- | :--- | :--- | :--- | :--- |
+| **ST-X01** | [Título de la Tarea Técnica vinculada] | X horas | Mediano | <ul><li>Tarea técnica backend</li><li>Tarea técnica frontend</li></ul> |
+| **ST-X02** | [Título de la Tarea Técnica vinculada] | X horas | Pequeño | <ul><li>Diseñar componente UI</li><li>Escribir pruebas unitarias</li></ul> |
+
+> 📷 **Vista del Backlog en GitHub Projects:**
+> ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
+> *Captura que muestra el mapeo de Historias de Usuario y Tareas Técnicas dentro del proyecto.*
+
+---
+
+## 🔄 3. Seguimiento Diario: Daily Scrum (10 Días)
+
+*Nota: Al ser un sprint de 15 días con fines académicos/simulación, se excluyen los fines de semana, documentando los 10 días hábiles de stand-ups.*
+
+
+---
+
+## 👀 4. Sprint Review (Revisión)
+*   **Resultados:** Se lograron completar exitosamente las Historias de Usuario planificadas para este ciclo. El incremento de software cumple con la definición de terminado (DoD).
+*   **Entregable Demostrado:** [Ejemplo: Panel inicial operativo con simulación de métricas e inicio de sesión seguro].
+*   **Feedback del Product Owner / Stakeholders:** Funcionalidad aprobada. Se sugiere priorizar mejoras visuales menores en el próximo ciclo.
+
+---
+
+## 🧠 5. Sprint Retrospective (Retrospectiva)
+
+Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora continua:
+
+* * *
+
+# 🏃‍♂️ SPRINT 6: [Nombre del Sprint]
+
+## 📋 1. Información General del Sprint
+*   **Duración:** 15 días calendario (10 días laborables de desarrollo).
+*   **Fecha de Inicio:** DD/MM/2026  
+*   **Fecha de Fin:** DD/MM/2026
+*   **Objetivo del Sprint:** [Ejemplo: Configuración global, seguridad de accesos y estructura base del catálogo]
+
+---
+
+## 🎯 2. Sprint Backlog (Historias y Tareas)
+
+A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
+
+| ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
+| :--- | :--- | :--- | :--- | :--- |
+| **ST-X01** | [Título de la Tarea Técnica vinculada] | X horas | Mediano | <ul><li>Tarea técnica backend</li><li>Tarea técnica frontend</li></ul> |
+| **ST-X02** | [Título de la Tarea Técnica vinculada] | X horas | Pequeño | <ul><li>Diseñar componente UI</li><li>Escribir pruebas unitarias</li></ul> |
+
+> 📷 **Vista del Backlog en GitHub Projects:**
+> ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
+> *Captura que muestra el mapeo de Historias de Usuario y Tareas Técnicas dentro del proyecto.*
+
+---
+
+## 🔄 3. Seguimiento Diario: Daily Scrum (10 Días)
+
+*Nota: Al ser un sprint de 15 días con fines académicos/simulación, se excluyen los fines de semana, documentando los 10 días hábiles de stand-ups.*
+
+
+---
+
+## 👀 4. Sprint Review (Revisión)
+*   **Resultados:** Se lograron completar exitosamente las Historias de Usuario planificadas para este ciclo. El incremento de software cumple con la definición de terminado (DoD).
+*   **Entregable Demostrado:** [Ejemplo: Panel inicial operativo con simulación de métricas e inicio de sesión seguro].
+*   **Feedback del Product Owner / Stakeholders:** Funcionalidad aprobada. Se sugiere priorizar mejoras visuales menores en el próximo ciclo.
+
+---
+
+## 🧠 5. Sprint Retrospective (Retrospectiva)
+
+Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora continua:
+
+* * *
+
+# 🏃‍♂️ SPRINT X: [Nombre del Sprint]
+
+## 📋 1. Información General del Sprint
+*   **Duración:** 15 días calendario (10 días laborables de desarrollo).
+*   **Fecha de Inicio:** DD/MM/2026  
+*   **Fecha de Fin:** DD/MM/2026
+*   **Objetivo del Sprint:** [Ejemplo: Configuración global, seguridad de accesos y estructura base del catálogo]
+
+---
+
+## 🎯 2. Sprint Backlog (Historias y Tareas)
+
+A continuación se detallan los elementos comprometidos para este Sprint según el Product Backlog.
+
+| ID Elemento | Descripción / Título | Estimación | Tamaño | Subtareas |
+| :--- | :--- | :--- | :--- | :--- |
+| **ST-X01** | [Título de la Tarea Técnica vinculada] | X horas | Mediano | <ul><li>Tarea técnica backend</li><li>Tarea técnica frontend</li></ul> |
+| **ST-X02** | [Título de la Tarea Técnica vinculada] | X horas | Pequeño | <ul><li>Diseñar componente UI</li><li>Escribir pruebas unitarias</li></ul> |
+
+> 📷 **Vista del Backlog en GitHub Projects:**
+> ![Evidencia del Backlog en GitHub](ruta_a_tu_imagen_o_referencia_a_imagen_5e3460.jpg)
+> *Captura que muestra el mapeo de Historias de Usuario y Tareas Técnicas dentro del proyecto.*
+
+---
+
+## 🔄 3. Seguimiento Diario: Daily Scrum (10 Días)
+
+*Nota: Al ser un sprint de 15 días con fines académicos/simulación, se excluyen los fines de semana, documentando los 10 días hábiles de stand-ups.*
+
+
+---
+
+## 👀 4. Sprint Review (Revisión)
+*   **Resultados:** Se lograron completar exitosamente las Historias de Usuario planificadas para este ciclo. El incremento de software cumple con la definición de terminado (DoD).
+*   **Entregable Demostrado:** [Ejemplo: Panel inicial operativo con simulación de métricas e inicio de sesión seguro].
+*   **Feedback del Product Owner / Stakeholders:** Funcionalidad aprobada. Se sugiere priorizar mejoras visuales menores en el próximo ciclo.
+
+---
+
+## 🧠 5. Sprint Retrospective (Retrospectiva)
+
+Mapeo de la dinámica del equipo utilizando la estructura clásica de mejora continua:
+
+
