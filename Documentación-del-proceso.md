@@ -31,15 +31,6 @@ Adaptamos el framework Scrum estrictamente a nuestro contexto estudiantil, respe
 ### Sprint Planning (Planificación)
 
 
-### Daily Scrum (Reuniones Diarias)
-Para mantener el ritmo del proyecto en paralelo a nuestras clases, establecimos los **Daily Scrums virtuales**. 
-* **Formato:** Nos conectábamos mediante un canal de voz en Discord (o Google Meet) estrictamente por 15 minutos, usualmente al final del día (ej. 8:00 PM).
-* **Dinámica:** El Scrum Master compartía la pantalla con el tablero Kanban. Cada miembro respondía las 3 preguntas clásicas:
-  1. *¿Qué hice ayer para ayudar al objetivo del Sprint?* (Ej: "Ayer logré levantar el contenedor de PostgreSQL").
-  2. *¿Qué haré hoy?* (Ej: "Hoy revisaré el modelo MPTT de las categorías").
-  3. *¿Hay algún impedimento?* (Ej: "Tengo un conflicto de dependencias con las librerías de Python").
-Esta práctica fue vital para evitar que el trabajo se acumulara para el final del Sprint.
-
 ---
 
 ## 4. Ejecución del Cronograma: Del Fork a la Actualidad
