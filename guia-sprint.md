@@ -1,10 +1,10 @@
-# 🏃‍♂️ SPRINT 1
+# SPRINT 1
 
-## 📋 1. Información General del Sprint
+## 1. Información General del Sprint
 *   **Duración:** 14 días calendario (10 días laborables de desarrollo).
 *   **Fecha de Inicio:** 13/04/2026  
 *   **Fecha de Fin:** 26/04/2026
-*   **Objetivo del Sprint:** [Ejemplo: Configuración global, seguridad de accesos y estructura base del catálogo]
+*   **Objetivo del Sprint:** Preparación de infraestructura, despliegue local y configuración DevOps
 
 ---
 
