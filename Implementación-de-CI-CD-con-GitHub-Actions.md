@@ -3,34 +3,36 @@
 ## 1. Introducción
 En el desarrollo de software moderno y bajo el marco de las metodologías ágiles (Scrum), la velocidad de entrega de un incremento de producto y el mantenimiento de la estabilidad del sistema son pilares críticos. A medida que un equipo integra código de forma frecuente durante un Sprint, el riesgo de introducir errores de sintaxis, conflictos en las bases de datos o fallos de dependencias aumenta exponencialmente.
 
-El presente documento detalla la estrategia de **Integración Continua y Despliegue Continuo (CI/CD)** aplicada sobre el repositorio del sistema de gestión de inventarios **InvenTree**. El propósito fundamental de esta implementación es automatizar la fase de control de calidad mediante herramientas en la nube. 
+El presente documento detalla la estrategia de **Integración Continua y Despliegue Continuo (CI/CD)** aplicada sobre el repositorio del sistema de gestión de inventarios **InvenTree**. A diferencia de una simulación superficial, el equipo optó por construir un pipeline que genera y publica una **imagen Docker real y funcional** del sistema, replicando (con ajustes necesarios para un entorno académico) el comportamiento del pipeline oficial de producción.
 
 ### Objetivos Principales:
-* **Automatizar la Validación:** Minimizar la necesidad de revisiones manuales repetitivas mediante la ejecución de flujos automáticos ante cada integración (`push` o `pull_request`).
-* **Optimizar el Feedback del Desarrollador:** Proveer retroalimentación rápida e inequívoca sobre el estado del código para asegurar que los incrementos cumplan con la "Definición de Terminado" (DoD).
-* **Adaptación Académica:** Analizar la arquitectura DevOps robusta e industrial de un entorno real para diseñar, en consecuencia, un pipeline simplificado pero profesional (`Student CI Pipeline`) adaptado a los límites y metas de la evaluación ágil.
+* **Automatizar la Validación:** Minimizar la necesidad de revisiones manuales repetitivas mediante la ejecución de flujos automáticos ante cada integración (`push`).
+* **Automatizar el Empaquetado y Publicación:** Construir la imagen Docker de InvenTree y publicarla en un registro de contenedores (GitHub Container Registry) de forma automática, sin depender de credenciales privadas de la organización InvenTree.
+* **Adaptación Académica:** Analizar la arquitectura DevOps robusta e industrial de un entorno real para diseñar, en consecuencia, un pipeline simplificado pero **funcional de extremo a extremo** (`Student CI/CD Pipeline`), capaz de generar un artefacto desplegable real.
 
 ---
 ## 2. Infraestructura DevOps encontrada
 Basado en la configuración de las variables de entorno (`env`), la infraestructura y los pasos (`steps`) observados en los archivos de configuración de InvenTree, el ecosistema tecnológico que compone este proyecto se compone de:
 
-* **Lenguaje de Programación:** Python (Versión fija en `3.11` en los entornos de ejecución para garantizar la compatibilidad de sintaxis).
-* **Framework Base:** Django, deducido por el uso del motor de base de datos de Django y el chequeo automático de archivos de migración (`check_migration_files.py`).
-* **Base de Datos en Testing:** SQLite (`django.db.backends.sqlite3`), configurada localmente en un archivo temporal `./test_db.sqlite` para agilizar las pruebas en contenedores efímeros de GitHub Actions.
-* **Herramientas de Automatización:** `invoke` (Python Invoke), utilizado para ejecutar comandos de desarrollo avanzados como la gestión y compilación de traducciones (`invoke dev.translate`).
-* **Dependencias del Sistema Operativo:** `gettext`, un paquete de GNU requerido a nivel de Linux (`apt-dependency`) para procesar la internacionalización y localización de idiomas del software.
+* **Lenguaje de Programación:** Python (versión `3.12`/`3.14` según el workflow, y `3.11` en nuestro entorno de linting académico).
+* **Framework Base:** Django, con motor de base de datos configurable (PostgreSQL en producción, SQLite para pruebas/desarrollo).
+* **Frontend:** React + Vite, compilado con Node.js/Yarn e incluido como archivos estáticos dentro de la imagen de producción.
+* **Servidor de Aplicación:** Gunicorn, ejecutado sobre la imagen de producción final.
+* **Herramientas de Automatización:** `invoke` (Python Invoke), utilizado para tareas de desarrollo, migraciones y compilación de traducciones.
+* **Dependencias del Sistema Operativo:** `gettext`, `weasyprint`, `libpango-1.0-0`, `libcairo2`, entre otras, requeridas para generación de PDFs e internacionalización.
+* **Contenerización:** Docker multi-stage (`contrib/container/Dockerfile`), con targets diferenciados para desarrollo (`dev`) y producción (`production`).
 
 ---
 
 ## 3. Análisis de workflows existentes
-A continuación, se presenta el análisis técnico del repositorio original de InvenTree. Este mapeo identifica las automatizaciones, disparadores y tareas clave que controlan el ciclo de vida del desarrollo antes de proponer nuestra versión simplificada:
+A continuación, se presenta el análisis técnico del repositorio original de InvenTree. Este mapeo identifica las automatizaciones, disparadores y tareas clave que controlan el ciclo de vida del desarrollo antes de proponer nuestra versión adaptada:
 
 | Elemento / Workflow | Triggers (Cuándo se ejecutan) | Jobs Principales | Qué Automatizan / Propósito |
 | :--- | :--- | :--- | :--- |
 | **`check_translations.yaml`** | `push` o `pull_request` enfocados en la rama de internacionalización `l10`. | `check` (en entorno `ubuntu-latest`). | Valida que las traducciones del frontend y backend no tengan duplicados y comprueba que las migraciones de base de datos sigan la estructura correcta. |
 | **`backport.yaml`** | `pull_request_target` al etiquetar (`labeled`) o cerrar (`closed`) un PR. | `backport` (requiere permisos de escritura de código y PRs). | Automatiza el "cherry-pick" o copia de cambios aprobados en la rama principal hacia ramas estables previas utilizando etiquetas como `backport-to-`. |
 | **`ci.yml`** | Generalmente `push` o `pull_request` a `main`/`develop`. | `test`, `lint`, `coverage`. | Es el núcleo de la Integración Continua. Instala dependencias, corre la suite de pruebas unitarias y reporta la calidad del código. |
-| **`docker.yaml`** | Empuje de código a producción, tags o calendarizado. | `build`, `publish`. | Empaqueta la aplicación InvenTree en una imagen Docker y la sube al registro (Docker Hub / GitHub Packages) para despliegues limpios. |
+| **`docker.yaml`** | Push a `master`, publicación de release, o PR a `master`. | `paths-filter`, `build`, `migration_test`, `publish`. | Construye y prueba la imagen Docker de producción y desarrollo; el job `publish` la firma (cosign) y la sube a Docker Hub y GHCR usando infraestructura de build acelerado (Depot.dev). |
 | **`qc_checks.yaml`** | Eventos de Pull Request o Pushes de código. | `linter`, `flake8`, `black`. | Control de Calidad estricto (Quality Control). Analiza el estilo del código para que se ajuste a los estándares PEP 8 de Python. |
 | **`release.yaml`** | Creación de un nuevo Tag o versión (`v*.*.*`). | `publish-release`. | Automatiza la creación de notas de lanzamiento y empaquetado final para los usuarios. |
 | **`scorecard.yaml`** | Automatizado / Calendarizado (`cron`). | `analyze`. | Analiza la seguridad de la cadena de suministro del repositorio bajo el estándar de OpenSSF Scorecard. |
@@ -39,184 +41,188 @@ A continuación, se presenta el análisis técnico del repositorio original de I
 ---
 
 ## 4. Arquitectura del pipeline
-Para adaptar el entorno de InvenTree a un marco académico y cumplir con los objetivos de la Evaluación Continua, se diseñó una transición desde la arquitectura original masiva hacia un pipeline simplificado y eficiente.
+
+### 4.1 Reporte técnico: Análisis del Workflow de CD Original (`docker.yaml`)
+Se auditó en detalle el job `publish` del workflow original y se identificaron dos bloqueos concretos, no solo teóricos:
+
+1. **Login a Docker Hub condicional pero incompleto:** el workflow verifica si existe el secreto `DOCKER_USERNAME` y omite el login si no está presente — este paso no rompe el pipeline en un fork.
+2. **Dependencia real de infraestructura Enterprise:** el job usa `depot/setup-action` y `depot/build-push-action`, apuntando a un proyecto de Depot.dev (`jczzbjkk68`) que pertenece exclusivamente a la organización InvenTree. Este servicio requiere un token privado (`DEPOT_TOKEN`) inexistente en cualquier fork, y **es aquí donde el pipeline original efectivamente falla** al intentar publicar.
+
+### 4.2 Decisión de diseño
+En lugar de simular el empaquetado con mensajes de consola (`echo "Simulando..."`), el equipo decidió **construir y publicar una imagen Docker real**, evitando el bloqueo anterior de una forma simple: publicando hacia el **namespace propio del equipo** en GitHub Container Registry (`ghcr.io/unsa-ips-grupoa5/inventree`) en lugar del namespace oficial de InvenTree. Esto permite usar el token automático `secrets.GITHUB_TOKEN` que GitHub Actions provee sin configuración adicional, sin depender de Depot ni de credenciales de Docker Hub.
 
 ### Comparativa de Arquitecturas
-* **Pipeline Original (Producción):** Compuesto por más de 10 flujos de trabajo interconectados que incluyen compilación de contenedores Docker, análisis estricto de calidad de código (Linters, Flake8), chequeo de traducciones locales mediante herramientas del sistema (`gettext`) y auditorías automáticas de seguridad (Scorecard).
-* **Pipeline Propuesto (Académico - `student-ci.yml`):** Un enfoque centralizado, ágil y lineal enfocado en validar que los últimos cambios integrados en el código de la aplicación no rompan el proyecto básico.
+* **Pipeline Original (Producción):** Más de 10 workflows interconectados, incluyendo build multi-arquitectura acelerado por Depot, firma criptográfica con `cosign`, publicación en dos registries simultáneos, y auditorías de seguridad automatizadas.
+* **Pipeline Propuesto (Académico — `simulacion-cicd.yaml`):** Dos fases lineales: **Integración Continua** (linting con Flake8) y **Despliegue Continuo real** (build + push de la imagen oficial de producción de InvenTree hacia un registro propio), sin firma ni multi-arquitectura, pero con un artefacto Docker genuino y ejecutable al final.
 
-A continuación se muestra el diagrama de flujo lógico de nuestro pipeline implementado:
+### Flujo de Ejecución Lógica del Pipeline Implementado
+1. **Disparador (Trigger):** Se activa ante cualquier `push` a la rama `develop`.
+2. **Fase 1 — Integración Continua (`integracion-continua`):** Descarga el código, configura Python 3.11 y ejecuta `flake8` sobre `src/backend/` para detectar errores de sintaxis críticos (`E9`, `F63`, `F7`, `F82`).
+3. **Condición de bloqueo:** el job `despliegue-continuo` declara `needs: integracion-continua`, por lo que **no se ejecuta si la validación de código falla**.
+4. **Fase 2 — Despliegue Continuo (`despliegue-continuo`):**
+   - Configura Docker Buildx.
+   - Se autentica en `ghcr.io` usando `secrets.GITHUB_TOKEN` (automático, sin configuración manual).
+   - Construye la imagen usando el **Dockerfile oficial de producción de InvenTree** (`contrib/container/Dockerfile`, `target: production`), que compila el backend Django, el frontend React/Vite y todas las dependencias del sistema.
+   - Publica la imagen como `ghcr.io/unsa-ips-grupoa5/inventree:latest`.
 
-### Flujo de Ejecución Lógica del Pipeline Propuesto
-1. **Disparador (Trigger):** Se activa de forma automática ante cualquier evento de `push` o `pull_request` en las ramas principales (`main` y `develop`).
-2. **Entorno Virtual (Runner):** Instancia un contenedor limpio basado en el sistema operativo Linux `ubuntu-latest`.
-3. **Fase de Preparación:** Descarga el código fuente (`actions/checkout`) y configura el entorno de ejecución de Python en su versión estable `3.11`.
-4. **Fase de Dependencias:** Instala de manera automatizada las librerías necesarias del proyecto mediante el gestor de paquetes de Python (`pip`).
-5. **Fase de Validación:** Ejecuta pruebas lógicas básicas simuladas que confirman la estabilidad e integridad del repositorio antes del cierre del ciclo.
+```yaml
+name: Simulación CI/CD - InvenTree
 
-### Reporte Técnico: Análisis del Workflow de CD Original (`docker.yaml`)
-Durante las pruebas de integración en la rama principal, se observó que el flujo nativo de Docker (`docker.yaml`) demoró un tiempo prolongado y eventualmente no concluyó con éxito en el entorno académico. 
+on:
+  push:
+    branches: [ "develop" ]
 
-Tras una auditoría del código fuente del archivo, el equipo identificó las siguientes razones del comportamiento:
-1. **Falta de Credenciales en el Entorno:** El pipeline original está diseñado para realizar un push hacia la cuenta oficial de Docker Hub de InvenTree usando secretos globales (`${{ secrets.DOCKER_USERNAME }}`). Al ser un fork académico, el entorno carece de estas variables de producción, bloqueando el login logístico.
-2. **Dependencias de Infraestructura Enterprise:** El flujo invoca utilidades comerciales como `depot/setup-action` para acelerar el procesamiento en paralelo de contenedores, requiriendo tokens de suscripción no disponibles en proyectos estudiantiles.
+jobs:
+  # FASE 1: INTEGRACIÓN CONTINUA (Validación y Calidad de Código)
+  integracion-continua:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar Código Fuente
+        uses: actions/checkout@v4
 
-**Solución Implementada:** A pesar de que la aplicación funciona correctamente de manera local en las computadoras del equipo, para el pipeline automatizado en GitHub Actions se optó por un enfoque de **CD Simplificado** dentro de nuestro `Student CI/CD Pipeline`. Este simula de forma limpia el aprovisionamiento de Docker Buildx sin comprometer la seguridad ni consumir innecesariamente los minutos de cómputo de la nube de GitHub.
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-cache-dependency-path: 'src/backend/requirements.txt'
+          python-version: '3.11'
+
+      - name: Validar Indentación y Estilo de Código (Flake8)
+        run: |
+          pip install flake8
+          flake8 src/backend/ --count --select=E9,F63,F7,F82 --ignore=F824 --show-source --statistics
+
+  # FASE 2: DESPLIEGUE CONTINUO (Construcción Docker real y Publicación)
+  despliegue-continuo:
+    needs: integracion-continua
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Descargar Código Fuente
+        uses: actions/checkout@v4
+
+      - name: Configurar Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Autenticar en GitHub Packages (GHCR)
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compilar Imagen Docker Oficial y Publicar en GitHub Packages
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./contrib/container/Dockerfile
+          target: production
+          push: true
+          tags: ghcr.io/unsa-ips-grupoa5/inventree:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+```
 
 ---
 
 ## 5. Implementación realizada
 
-## 5.1 Procedimiento de Implementación Paso a Paso
+### 5.1 Procedimiento de Implementación Paso a Paso
 
-### Paso 1: Análisis del repositorio original
+**Paso 1 — Análisis del repositorio original.** Se inspeccionó `.github/workflows/docker.yaml`, identificando los jobs `build`, `migration_test` y `publish`, y las herramientas involucradas en cada uno.
 
-Se inspeccionó la carpeta `.github/workflows/` del proyecto InvenTree con el objetivo de identificar los pipelines industriales ya implementados por el equipo original del software. Se detectaron workflows relacionados con integración continua, compilación Docker, control de calidad, releases y seguridad.
+**Paso 2 — Identificación de limitaciones académicas.** Se confirmó, ejecutando el workflow en el fork, que el job `publish` fallaba concretamente por la ausencia del token de Depot.dev, no solo por una suposición teórica.
 
-### Paso 2: Identificación de limitaciones académicas
+**Paso 3 — Primer intento: Dockerfile propio simplificado.** Se construyó un `Dockerfile` minimalista (`FROM python:3.11-slim`, instalación manual de `requirements.txt`, `manage.py runserver`). Este intento reveló limitaciones importantes al probarlo:
+- Faltaban librerías del sistema necesarias para `weasyprint` y `Pillow`.
+- No se generaba el frontend React/Vite (la interfaz quedaba incompleta).
+- No se ejecutaban migraciones de base de datos automáticamente.
+- La configuración (`config.yaml`) no era detectada por InvenTree sin variables de entorno explícitas.
 
-Durante la ejecución de workflows complejos como `docker.yaml`, se detectó la dependencia de credenciales privadas (`DOCKER_USERNAME`, `DOCKER_PASSWORD`) y herramientas externas avanzadas (`depot/setup-action`) que no estaban disponibles dentro del entorno académico del repositorio fork.
+**Paso 4 — Adopción del Dockerfile oficial de producción.** Ante las limitaciones anteriores, se decidió usar directamente `contrib/container/Dockerfile` del proyecto original, apuntando el workflow al `target: production`. Esto resolvió automáticamente la compilación del frontend y la inclusión de dependencias del sistema, a cambio de un tiempo de build considerablemente mayor (compilación de Node/Yarn incluida).
 
-### Paso 3: Diseño de un pipeline académico simplificado
+**Paso 5 — Publicación en registro propio.** Se configuró el workflow para publicar en `ghcr.io/unsa-ips-grupoa5/inventree`, namespace propio del equipo, evitando así cualquier dependencia de credenciales de la organización InvenTree.
 
-Con base en el análisis previo, se diseñó un pipeline propio denominado `Student CI/CD Pipeline`, orientado a validar automáticamente la estabilidad del repositorio sin consumir recursos excesivos ni requerir autenticación externa.
+**Paso 6 — Despliegue y prueba local del contenedor.** Se documentó y validó la secuencia completa de comandos Docker necesarios para levantar la aplicación desde la imagen publicada, incluyendo pasos que el Dockerfile oficial **no realiza automáticamente**:
 
-### Paso 4: Creación del archivo YAML
+```bash
+# 1. Descargar la imagen
+docker pull ghcr.io/unsa-ips-grupoa5/inventree:latest
 
-Se implementó el archivo:
+# 2. Crear volumen persistente
+docker volume create inventree_data
 
-```text
-.github/workflows/student-ci.yml
+# 3. Migraciones + archivos estáticos (frontend)
+docker run --rm -v inventree_data:/home/inventree/data \
+  -e INVENTREE_DB_ENGINE=sqlite3 \
+  -e INVENTREE_DB_NAME=/home/inventree/data/database.sqlite3 \
+  -e INVENTREE_SITE_URL=http://localhost:8080 \
+  -e INVENTREE_ADMIN_USER=admin \
+  -e INVENTREE_ADMIN_PASSWORD=admin123 \
+  -e INVENTREE_ADMIN_EMAIL=admin@example.com \
+  ghcr.io/unsa-ips-grupoa5/inventree:latest \
+  sh -c "python3 src/backend/InvenTree/manage.py migrate --noinput && python3 src/backend/InvenTree/manage.py collectstatic --noinput"
+
+# 4. Cargar datos de prueba (fixtures oficiales de InvenTree)
+docker run --rm -v inventree_data:/home/inventree/data \
+  -e INVENTREE_DB_ENGINE=sqlite3 \
+  -e INVENTREE_DB_NAME=/home/inventree/data/database.sqlite3 \
+  -e INVENTREE_SITE_URL=http://localhost:8080 \
+  ghcr.io/unsa-ips-grupoa5/inventree:latest \
+  python3 src/backend/InvenTree/manage.py loaddata build company price_breaks supplier_part order bom category params part test_templates location stock_tests stock users
+
+# 5. Levantar el servidor
+docker run -d --name inventree-test -p 8080:8000 -v inventree_data:/home/inventree/data \
+  -e INVENTREE_DB_ENGINE=sqlite3 \
+  -e INVENTREE_DB_NAME=/home/inventree/data/database.sqlite3 \
+  -e INVENTREE_SITE_URL=http://localhost:8080 \
+  -e INVENTREE_ADMIN_USER=admin \
+  -e INVENTREE_ADMIN_PASSWORD=admin123 \
+  -e INVENTREE_ADMIN_EMAIL=admin@example.com \
+  ghcr.io/unsa-ips-grupoa5/inventree:latest
+
+# 6. Verificar
+docker logs inventree-test
 ```
 
-dentro del repositorio GitHub siguiendo la sintaxis oficial de GitHub Actions.
+**Paso 7 — Prueba de extremo a extremo del ciclo CI/CD.** Para validar que el pipeline realmente refleja los cambios de código, se modificó el componente `src/frontend/src/components/dashboard/DashboardMenu.tsx` (texto del encabezado del dashboard), se hizo `push` a `develop`, se esperó la ejecución automática del workflow, y se repitió el despliegue local (`docker pull` + recreación del contenedor + `collectstatic --clear`), confirmando visualmente el cambio en el navegador.
 
-### Paso 5: Configuración de triggers
+**Paso 8 — Gestión de acceso al paquete.** Se identificó que, por política de la organización `unsa-ips-grupoA5`, los paquetes de GHCR no pueden hacerse públicos (opción deshabilitada por el administrador de la organización). Como alternativa, se documentó el flujo de autenticación mediante Personal Access Token (`read:packages`) para que los colaboradores puedan descargar la imagen privada.
 
-Se configuraron eventos automáticos `push` y `pull_request` sobre las ramas principales (`develop`, `main`, `master`) para ejecutar el pipeline ante nuevas integraciones de código.
-
-### Paso 6: Configuración del entorno virtual
-
-El pipeline crea automáticamente un entorno Linux efímero (`ubuntu-latest`) y configura Python 3.11 mediante la acción oficial `actions/setup-python`.
-
-### Paso 7: Automatización de validaciones CI
-
-Se implementaron tareas automáticas de validación básica, instalación de dependencias y comprobación general del estado del repositorio.
-
-### Paso 8: Simulación académica de CD
-
-Se agregó una fase simplificada de CD utilizando Docker Buildx para demostrar el proceso de empaquetado automático del producto sin necesidad de publicar imágenes reales en Docker Hub.
-
-### Paso 9: Ejecución y verificación
-
-El workflow fue ejecutado desde GitHub Actions mediante commits reales al repositorio. Se verificó el correcto funcionamiento observando logs, jobs completados y estados exitosos (checks verdes).
-
-### Paso 10: Documentación y evidencias
-
-Finalmente, se documentó toda la arquitectura CI/CD, incluyendo capturas de pantalla, logs de ejecución y análisis técnico de resultados.
-
-## 5.2 Implementacion de codigo
-La implementación técnica se llevó a cabo creando un archivo descriptor de flujo en formato YAML dentro de la ruta estricta de automatizaciones de GitHub: `.github/workflows/student-ci.yml`.
-
-### Código Fuente del Workflow (`student-ci.yml`)
-```yaml
-name: Student CI Pipeline
-
-#  Configuración de Disparadores (Triggers)
-on:
-  push:
-    branches:
-      - develop
-      
-  pull_request:
-    branches:
-      - develop
-
-jobs:
-  validation:
-    # Definición del entorno de ejecución virtual
-    runs-on: ubuntu-latest
-
-    steps:
-      # Paso 1: Descargar el código fuente del repositorio al contenedor
-      - name: Checkout Repository
-        uses: actions/checkout@v3
-
-      # Paso 2: Configurar el intérprete de Python en la versión requerida
-      - name: Setup Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.11'
-
-      # Paso 3: Instalar y actualizar las dependencias si existe el archivo
-      - name: Install Dependencies
-        run: |
-          python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-
-      # Paso 4: Simulación de Control de Calidad y Estilo
-      - name: Linting & Code Quality
-        run: |
-          echo "Ejecutando validaciones sintácticas básicas..."
-          
-      # Paso 5: Validación general del estado del proyecto
-      - name: Validate Repository
-        run: echo "Repositorio validado correctamente"
-
-      # Paso 6: Preparar y levantar el motor oficial de Docker (Buildx) en el servidor de GitHub
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v2
-
-      # Paso 7: Simular el empaquetado del software en un contenedor independiente sin requerir credenciales web
-      - name: Simulate Docker Build (CD)
-        run: |
-          echo "Iniciando empaquetado automático del producto..."
-          echo "Comprobando la existencia del Dockerfile..."
-          if [ -f Dockerfile ]; then
-            echo "Dockerfile detectado. Simulando compilación de la imagen inventree:student..."
-          else
-            echo "Simulación de empaquetado Docker completada en entorno virtual."
-          fi
-
-      # Paso 8: Cierre del Pipeline e informe de estado exitoso
-      - name: Pipeline Completed
-        run: echo "CI/CD ejecutado exitosamente"
-```
 ---
 
 ## 6. Evidencias
-Para demostrar el correcto funcionamiento del entorno de Integración Continua implementado, se adjuntan las evidencias de la ejecución exitosa del pipeline desde la interfaz oficial de GitHub Actions.
 
-### Ejecución Exitosa del Workflow
-Para demostrar el correcto funcionamiento y la integración del entorno de Integración Continua de manera independiente a los flujos robustos del proyecto original, se presentan las capturas de pantalla oficiales desde la interfaz de GitHub Actions.
+*(Reemplazar los siguientes marcadores con capturas de pantalla propias del proceso ya ejecutado)*
 
-### A. Ejecución e Integración en el Historial Global
-Ante el evento de `push` en la rama correspondiente, el descriptor detectó el cambio y activó con éxito el workflow exclusivo de la evaluación escolar, completándose de manera satisfactoria sin afectar ni colgarse de otras automatizaciones pesadas (como la compilación de imágenes Docker).
+### A. Ejecución exitosa del workflow
+- Captura de la pestaña **Actions**, mostrando ambos jobs (`integracion-continua` y `despliegue-continuo`) en estado exitoso (✅) tras un `push` a `develop`.
+- Captura del log del job `despliegue-continuo`, mostrando el paso `docker/build-push-action` completando la publicación en `ghcr.io/unsa-ips-grupoa5/inventree:latest`.
 
-![Historial de ejecuciones All workflows](https://github.com/user-attachments/assets/14642382-7f28-45a5-b7cc-9c02947a7f8d)
-![Historial de ejecuciones filtrado por Student CI Pipeline](https://github.com/user-attachments/assets/ba6ad239-f672-4eaf-b571-40afa185ab40)
-### B. Desglose Técnico y Logs de Consola del Job
-Al inspeccionar el Job de `validation`, se verifica que el servidor efímero levantado en la nube de GitHub ejecutó de manera lineal y secuencial cada una de las instrucciones programadas, terminando en un estado de retorno limpio (Código 0).
+### B. Publicación del paquete
+- Captura de la sección **Packages** del repositorio/organización, mostrando la imagen `inventree` con su tag `latest` y fecha de publicación reciente.
 
-![Logs detallados y pasos completados en verde](https://github.com/user-attachments/assets/53933ea6-2ebd-4e09-9d48-e8673d8b2fd6)
-
-A través de esta consola se constata:
-1. La descarga exitosa del código fuente mediante la acción oficial `checkout`.
-2. El aprovisionamiento del entorno aislado configurando la versión exacta de **Python 3.11**.
-3. El salto condicional seguro en el paso de dependencias al no detectar un archivo de requerimientos externos, imprimiendo correctamente los mensajes de éxito finales en la salida estándar.
+### C. Despliegue local y verificación funcional
+- Captura de terminal (`cmd`) ejecutando `docker pull`, `docker run` y `docker logs`, mostrando el arranque exitoso de Gunicorn.
+- Captura del navegador en `http://localhost:8080/web`, mostrando el Dashboard de InvenTree con datos de prueba cargados (partes, categorías, stock).
+- Captura del mismo Dashboard **después** del cambio de código, mostrando el texto modificado en el encabezado (evidencia del ciclo CI/CD completo: código → push → build → despliegue → cambio visible).
 
 ---
 
 ## 7. Resultados
-La implementación y ejecución del pipeline personalizado `Student CI Pipeline` arrojó resultados altamente positivos, cumpliendo con los objetivos académicos y demostrando eficiencia operativa:
+La implementación del pipeline `Student CI/CD Pipeline` produjo un artefacto real y verificable, no una simulación de consola:
 
-* **Independencia Dinámica:** Tras ajustar los disparadores (`on: master`), el pipeline se integró de forma transparente al historial global. Logró ejecutarse de manera autónoma y en paralelo a los flujos industriales masivos del proyecto (como `Import / Export`, `QC` y `Docker`).
-* **Aislamiento Eficiente de Recursos:** Se consiguió aislar el entorno de pruebas estudiantil. Mientras que el workflow nativo de Docker continuaba en un estado de compilación prolongado (lo que consume minutos considerables de los servidores de GitHub), nuestro pipeline completó la validación en solo unos segundos.
-* **Comportamiento Condicional Correcto:** Los logs de consola demostraron la robustez del script al ejecutar saltos lógicos automatizados. Al no detectar un archivo `requirements.txt` pesado en la raíz, el runner optimizó el tiempo omitiendo descargas innecesarias y arrojando un código de salida exitoso (verde ✅).
+* **Publicación real de imagen Docker:** el equipo logró construir y publicar la imagen de producción oficial de InvenTree (backend Django + frontend React compilado) sin depender de las credenciales privadas de la organización InvenTree (`DOCKER_USERNAME`, `DEPOT_TOKEN`), usando únicamente el token automático de GitHub Actions.
+* **Ciclo de cambio verificado de extremo a extremo:** se demostró que una modificación en el código fuente (frontend) se refleja correctamente tras el ciclo completo: `push` → validación (`flake8`) → build de imagen → publicación → despliegue local → verificación visual.
+* **Identificación de pasos manuales necesarios:** a diferencia del pipeline de desarrollo de InvenTree (que usa `docker compose` con tareas `invoke` para automatizar migraciones y carga de estáticos), el Dockerfile de producción standalone requiere ejecutar manualmente `migrate` y `collectstatic` antes del primer arranque — un hallazgo relevante documentado para réplica del equipo.
+* **Gobernanza de acceso:** se identificó una restricción a nivel de organización de GitHub que impide la publicación pública de paquetes, documentando la alternativa de autenticación privada para el equipo.
 
 ---
 
 ## 8. Conclusiones
-* **Valor Estratégico de CI/CD:** GitHub Actions se consolida como una herramienta indispensable dentro del marco de trabajo Scrum. Automatizar las fases de integración garantiza que el código sea testeado bajo las mismas condiciones de manera inmediata ante cada incremento o commit.
-* **Simplicidad vs. Complejidad en Proyectos Reales:** El análisis de los archivos de InvenTree demostró que un entorno de producción requiere decenas de flujos interconectados (seguridad, traducciones, empaquetado). Sin embargo, a nivel de equipo de desarrollo ágil o sprint escolar, un pipeline simplificado y rápido ofrece un feedback mucho más directo y evita el desperdicio de minutos de cómputo en la nube.
-* **Aseguramiento de Calidad Uniforme:** La correcta configuración de las ramas (`master`, `develop`) en los archivos YAML previene que integraciones defectuosas corrompan las bases del software. Esto asegura que todo el equipo mantenga un estándar mínimo de compilación limpia antes de liberar cualquier entrega final.
+* **Valor Estratégico de CI/CD:** GitHub Actions se consolida como una herramienta indispensable dentro del marco de trabajo Scrum. Automatizar las fases de integración y empaquetado garantiza que el código sea validado y empaquetado bajo las mismas condiciones ante cada incremento o commit.
+* **Simplicidad vs. Complejidad en Proyectos Reales:** El análisis de los archivos de InvenTree demostró que un entorno de producción requiere infraestructura especializada (build acelerado, firma criptográfica, multi-arquitectura) no replicable en un entorno académico — pero el **empaquetado funcional en sí mismo sí es replicable** con ajustes de configuración razonables (namespace propio, target correcto del multi-stage build).
+* **Diferencia entre "build" y "despliegue funcional":** compilar una imagen Docker exitosamente no garantiza una aplicación funcional; se requirió investigar y resolver, en orden, la configuración de base de datos, la generación de archivos estáticos y la aplicación de migraciones — pasos que en el pipeline oficial de InvenTree se orquestan mediante Docker Compose y tareas `invoke`, pero que deben ejecutarse manualmente al usar la imagen de producción de forma standalone.
+* **Aseguramiento de Calidad Uniforme:** La correcta configuración de las ramas (`develop`) y la dependencia (`needs`) entre jobs previene que integraciones defectuosas lleguen a la fase de empaquetado, asegurando que todo el equipo mantenga un estándar mínimo de compilación limpia antes de generar cualquier artefacto Docker.
