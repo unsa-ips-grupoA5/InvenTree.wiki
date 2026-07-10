@@ -192,19 +192,18 @@ docker logs inventree-test
 ## 6. Evidencias
 
 ### A. Ejecución exitosa del workflow
-- Captura de la pestaña **Actions**, mostrando ambos jobs (`integracion-continua` y `despliegue-continuo`) en estado exitoso (✅) tras un `push` a `develop`.
-- Captura del log del job `despliegue-continuo`, mostrando el paso `docker/build-push-action` completando la publicación en `ghcr.io/unsa-ips-grupoa5/inventree:latest`.
 
 <img width="883" height="368" alt="image" src="https://github.com/user-attachments/assets/13ec65df-7ff2-40e4-9f15-17b2692ffc90" />
 
+<img width="737" height="297" alt="image" src="https://github.com/user-attachments/assets/c6e98925-4eb3-4524-a4cc-80c98a17d49f" />
 
 ### B. Publicación del paquete
-- Captura de la sección **Packages** del repositorio/organización, mostrando la imagen `inventree` con su tag `latest` y fecha de publicación reciente.
+<img width="707" height="305" alt="image" src="https://github.com/user-attachments/assets/03bb0e2f-a9a1-41e1-b224-2e03844bcf32" />
+
 
 ### C. Despliegue local y verificación funcional
-- Captura de terminal (`cmd`) ejecutando `docker pull`, `docker run` y `docker logs`, mostrando el arranque exitoso de Gunicorn.
-- Captura del navegador en `http://localhost:8080/web`, mostrando el Dashboard de InvenTree con datos de prueba cargados (partes, categorías, stock).
-- Captura del mismo Dashboard **después** del cambio de código, mostrando el texto modificado en el encabezado (evidencia del ciclo CI/CD completo: código → push → build → despliegue → cambio visible).
+<img width="1279" height="622" alt="image" src="https://github.com/user-attachments/assets/94a84df2-c3c9-478c-a5d6-3131d6dd771b" />
+
 
 ---
 
