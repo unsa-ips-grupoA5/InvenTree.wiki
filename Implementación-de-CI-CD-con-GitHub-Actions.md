@@ -187,19 +187,16 @@ docker run -d --name inventree-test -p 8080:8000 -v inventree_data:/home/inventr
 docker logs inventree-test
 ```
 
-**Paso 7 — Prueba de extremo a extremo del ciclo CI/CD.** Para validar que el pipeline realmente refleja los cambios de código, se modificó el componente `src/frontend/src/components/dashboard/DashboardMenu.tsx` (texto del encabezado del dashboard), se hizo `push` a `develop`, se esperó la ejecución automática del workflow, y se repitió el despliegue local (`docker pull` + recreación del contenedor + `collectstatic --clear`), confirmando visualmente el cambio en el navegador.
-
-**Paso 8 — Gestión de acceso al paquete.** Se identificó que, por política de la organización `unsa-ips-grupoA5`, los paquetes de GHCR no pueden hacerse públicos (opción deshabilitada por el administrador de la organización). Como alternativa, se documentó el flujo de autenticación mediante Personal Access Token (`read:packages`) para que los colaboradores puedan descargar la imagen privada.
-
 ---
 
 ## 6. Evidencias
 
-*(Reemplazar los siguientes marcadores con capturas de pantalla propias del proceso ya ejecutado)*
-
 ### A. Ejecución exitosa del workflow
 - Captura de la pestaña **Actions**, mostrando ambos jobs (`integracion-continua` y `despliegue-continuo`) en estado exitoso (✅) tras un `push` a `develop`.
 - Captura del log del job `despliegue-continuo`, mostrando el paso `docker/build-push-action` completando la publicación en `ghcr.io/unsa-ips-grupoa5/inventree:latest`.
+
+<img width="883" height="368" alt="image" src="https://github.com/user-attachments/assets/13ec65df-7ff2-40e4-9f15-17b2692ffc90" />
+
 
 ### B. Publicación del paquete
 - Captura de la sección **Packages** del repositorio/organización, mostrando la imagen `inventree` con su tag `latest` y fecha de publicación reciente.
