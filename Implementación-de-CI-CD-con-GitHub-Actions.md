@@ -8,7 +8,7 @@ El presente documento detalla la estrategia de **Integración Continua y Desplie
 ### Objetivos Principales:
 * **Automatizar la Validación:** Minimizar la necesidad de revisiones manuales repetitivas mediante la ejecución de flujos automáticos ante cada integración (`push`).
 * **Automatizar el Empaquetado y Publicación:** Construir la imagen Docker de InvenTree y publicarla en un registro de contenedores (GitHub Container Registry) de forma automática, sin depender de credenciales privadas de la organización InvenTree.
-* **Adaptación Académica:** Analizar la arquitectura DevOps robusta e industrial de un entorno real para diseñar, en consecuencia, un pipeline simplificado pero **funcional de extremo a extremo** (`Student CI/CD Pipeline`), capaz de generar un artefacto desplegable real.
+* **Adaptación Académica:** Analizar la arquitectura DevOps robusta e industrial de un entorno real para diseñar, en consecuencia, un pipeline simplificado pero **funcional de extremo a extremo** (`simulacion-cicd Pipeline`), capaz de generar un artefacto desplegable real.
 
 ---
 ## 2. Infraestructura DevOps encontrada
@@ -212,7 +212,7 @@ docker logs inventree-test
 ---
 
 ## 7. Resultados
-La implementación del pipeline `Student CI/CD Pipeline` produjo un artefacto real y verificable, no una simulación de consola:
+La implementación del pipeline `simulacion-cicd Pipeline` produjo un artefacto real y verificable, no una simulación de consola:
 
 * **Publicación real de imagen Docker:** el equipo logró construir y publicar la imagen de producción oficial de InvenTree (backend Django + frontend React compilado) sin depender de las credenciales privadas de la organización InvenTree (`DOCKER_USERNAME`, `DEPOT_TOKEN`), usando únicamente el token automático de GitHub Actions.
 * **Ciclo de cambio verificado de extremo a extremo:** se demostró que una modificación en el código fuente (frontend) se refleja correctamente tras el ciclo completo: `push` → validación (`flake8`) → build de imagen → publicación → despliegue local → verificación visual.
