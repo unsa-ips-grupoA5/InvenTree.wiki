@@ -66,10 +66,10 @@ Adaptamos el framework Scrum estrictamente a nuestro contexto estudiantil, respe
 |---------|---------|-----------|----------------------|-------------|
 | Sprint 1 | 13/05/2026 - 26/05/2026 | Preparación de infraestructura, despliegue local y configuración DevOps | Infraestructura Técnica (ST-101 a ST-104) | Fork del repositorio, PostgreSQL configurado, Docker y Docker Compose operativos, GitHub Actions configurado, documentación arquitectónica del sistema |
 | Sprint 2 | 27/05/2026 - 09/06/2026 | Configuración global, seguridad y gestión inicial del catálogo | US-01, US-02, US-03 | Dashboard funcional, gestión de usuarios y permisos, categorías MPTT implementadas, registro de partes y parámetros técnicos operativos |
-| Sprint 3 | 10/06/2026 - 23/06/2026 | Gestión integral del inventario físico | US-04, US-05, US-06, US-07 | Ubicaciones jerárquicas, ingreso de stock, transferencias entre ubicaciones y sistema completo de trazabilidad |
+| Sprint 3 | 10/06/2026 - 23/06/2026 | Gestión integral del inventario físico | US-04, US-05, US-06, US-07 | Ubicaciones jerárquicas, categorias, partes, ingreso de stock, transferencias entre ubicaciones y sistema completo de trazabilidad |
 | Sprint 4 | 24/06/2026 - 07/07/2026 | Gestión de proveedores y abastecimiento | US-08, US-09, US-10, US-11 | Gestión de proveedores, catálogo de partes de proveedor, órdenes de compra y recepción automatizada de mercancía |
 | Sprint 5 | 08/07/2026 - 21/07/2026 | Manufactura y planificación de producción | US-12, US-13, US-14 | Listas de materiales (BOM), órdenes de fabricación y asignación de stock para producción |
-| Sprint 6 | 22/07/2026 - 04/08/2026 | Producción final, ventas y automatización CI/CD | US-15, US-16, US-17, US-18, US-19, US-20 | Fabricación completada, gestión de clientes, órdenes de venta, despachos, pruebas continuas automatizadas y construcción automática de imágenes Docker |
+| Sprint 6 | 22/07/2026 - 04/08/2026 | Producción final, ventas. | US-15, US-16, US-17, US-18, US-19, US-20 | Fabricación completada, gestión de clientes, órdenes de venta, despachos, pruebas continuas automatizadas y construcción automática de imágenes Docker |
 
 ---
 
@@ -86,7 +86,7 @@ Junio 2026
 
 Julio 2026
 ├── Sprint 5: Manufactura
-└── Sprint 6: Ventas y Automatización
+└── Sprint 6: Ventas 
 
 Agosto 2026
 └── Cierre y Presentación Final
@@ -1096,13 +1096,13 @@ El equipo de desarrollo analizó los flujos matemáticos y algorítmicos impleme
 </details>
 
 <details>
-<summary><h1> SPRINT 6: Producción final, ventas y automatización CI/CD </h1></summary>
+<summary><h1> SPRINT 6: Producción final, ventas </h1></summary>
 
 ## 1. Información General del Sprint
 * Duración: 15 días calendario (10 días laborables de desarrollo).
 * Fecha de Inicio: 22/07/2026
 * Fecha de Fin: 04/08/2026
-* Objetivo del Sprint: Completar el ciclo de vida de producción, incorporar el módulo de colocación de órdenes de venta, salida y empaque de productos, y perfeccionar los pipelines avanzados de automatización DevOps.
+* Objetivo del Sprint: Completar el ciclo de vida de producción, incorporar el módulo de colocación de órdenes de venta, salida y empaque de productos.
 
 ---
 
